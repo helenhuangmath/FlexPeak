@@ -3,6 +3,8 @@ myst:
   enable_extensions: [colon_fence, dollarmath, deflist, html_image]
 ---
 
+# FlexPeak
+
 ```{include} ../README.md
 :relative-docs: docs/
 :relative-images:

@@ -8,3 +8,14 @@ body:has(.rst-content #flexpeak-methods) .wy-menu-vertical a.current[href="#"] >
 body:has(.rst-content #flexpeak-methods) .wy-menu-vertical a.current[href="#"] + ul {
     display: none;
 }
+
+.rst-content .homepage-subtitle {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-top: -0.5rem;
+}
+
+@media screen {
+    .wy-breadcrumbs-aside.homepage-github { display: list-item; }
+}
