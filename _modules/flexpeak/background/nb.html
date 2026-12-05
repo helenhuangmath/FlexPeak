@@ -1,0 +1,1052 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>flexpeak.background.nb &mdash; FlexPeak 1.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=abce92b8" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FlexPeak
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#conda-environment">Conda environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#verify-the-installation">Verify the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#chip-seq-with-an-input-control">ChIP-seq with an input control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#cut-run-or-cut-tag-without-a-control">CUT&amp;RUN or CUT&amp;Tag without a control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#from-a-bigwig-with-a-preset">From a bigWig, with a preset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#several-workers-an-exclusion-list-and-the-qc-page">Several workers, an exclusion list and the QC page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#atac-seq">ATAC-seq</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#what-a-run-writes">What a run writes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#from-python">From Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../TUTORIAL.html">Tutorial: A Tiny Reproducible FlexPeak Run</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#run">Run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#inspect-qc">Inspect QC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../commands.html">Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#callpeak">callpeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#scan">scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#diff">diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#tune">tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#qc">qc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#stats">stats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../input_output.html">Input and output</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../input_output.html#input">Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../input_output.html#call-set">Call set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../input_output.html#quality-control-report">Quality-control report</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parameters.html">Parameters and presets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../parameters.html#main-options-of-callpeak">Main options of <code class="docutils literal notranslate"><span class="pre">callpeak</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parameters.html#presets">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parameters.html#low-depth-libraries">Low-depth libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parameters.html#parallel-execution">Parallel execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../atac.html">ATAC-seq</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../atac.html#what-the-preset-changes">What the preset changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../atac.html#quality-control">Quality control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../differential.html">Differential calling</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../differential.html#method">Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../differential.html#output">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">Command-line reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#flexpeak-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#flexpeak-named-arguments">Named Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#Sub-commands">Sub-commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-callpeak">callpeak</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-tune">tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-qc">qc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-stats">stats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-scan">scan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-diff">diff</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Methods and evaluation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../DESIGN.html">FlexPeak — Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#overview">1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#signal-representation">2. Signal representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#background-model">3. Background model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../DESIGN.html#local-background">3.1 Local background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../DESIGN.html#depth-aware-background">3.2 Depth-aware background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../DESIGN.html#dispersion">3.3 Dispersion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#segmentation">4. Segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#region-testing-and-fdr">5. Region testing and FDR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#sub-peaks-and-nested-output">6. Sub-peaks and nested output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#self-tuning">7. Self-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#differential-calling">8. Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#quality-control">9. Quality control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#implementation-and-performance">10. Implementation and performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#evaluation">11. Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#limitations">12. Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmark.html">Benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#loading-signal">Loading signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.load_signal"><code class="docutils literal notranslate"><span class="pre">load_signal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.Coverage"><code class="docutils literal notranslate"><span class="pre">Coverage</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#calling-peaks">Calling peaks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.call_peaks"><code class="docutils literal notranslate"><span class="pre">call_peaks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.CallParams"><code class="docutils literal notranslate"><span class="pre">CallParams</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.preset_params"><code class="docutils literal notranslate"><span class="pre">preset_params()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.BackgroundModel"><code class="docutils literal notranslate"><span class="pre">BackgroundModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#self-tuning-and-scanning">Self-tuning and scanning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.tune"><code class="docutils literal notranslate"><span class="pre">tune()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.TuneResult"><code class="docutils literal notranslate"><span class="pre">TuneResult</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.TuningObjective"><code class="docutils literal notranslate"><span class="pre">TuningObjective</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.scan_file"><code class="docutils literal notranslate"><span class="pre">scan_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.scan_coverage"><code class="docutils literal notranslate"><span class="pre">scan_coverage()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.ScanProfile"><code class="docutils literal notranslate"><span class="pre">ScanProfile</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#call-sets">Call sets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.NestedPeakSet"><code class="docutils literal notranslate"><span class="pre">NestedPeakSet</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.Region"><code class="docutils literal notranslate"><span class="pre">Region</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.SubPeak"><code class="docutils literal notranslate"><span class="pre">SubPeak</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.peaks.read_nested_tsv"><code class="docutils literal notranslate"><span class="pre">read_nested_tsv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#simulation">Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.simulate.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../citation.html">Citation and license</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../citation.html#citing-flexpeak">Citing FlexPeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../citation.html#support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../citation.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../citation.html#package-information">Package information</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FlexPeak</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">flexpeak.background.nb</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for flexpeak.background.nb</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Negative binomial background model.</span>
+
+<span class="sd">DESIGN.md section 3.  MACS2's local Poisson lambda assumes mean == variance.</span>
+<span class="sd">Real ChIP/CUT&amp;RUN background is overdispersed, so on noisy or shallow libraries</span>
+<span class="sd">a Poisson test reports wildly inflated significance and the reported FDR stops</span>
+<span class="sd">meaning anything.  Replacing it with a negative binomial whose dispersion is</span>
+<span class="sd">estimated from the data is the single highest-value component in the plan, and</span>
+<span class="sd">it involves no machine learning at all.</span>
+
+<span class="sd">The testable consequence is p-value calibration on negative controls</span>
+<span class="sd">(input-vs-input should yield ~0 peaks, with uniform p-values): see</span>
+<span class="sd">``tests/test_background.py::test_null_calibration``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.ndimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">uniform_filter1d</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..signal.coverage</span><span class="w"> </span><span class="kn">import</span> <span class="n">Coverage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..stats.nbtest</span><span class="w"> </span><span class="kn">import</span> <span class="n">autocorrelation_inflation</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BackgroundModel"</span><span class="p">,</span> <span class="s2">"estimate_dispersion"</span><span class="p">,</span> <span class="s2">"local_lambda"</span><span class="p">,</span>
+           <span class="s2">"check_window_scale"</span><span class="p">,</span> <span class="s2">"exclusion_smoothing_bp"</span><span class="p">,</span> <span class="s2">"effective_windows"</span><span class="p">]</span>
+
+
+<span class="c1">#: Bins used to fit the dispersion trend and the autocorrelation inflation.</span>
+<span class="n">_FIT_MAX_BINS</span> <span class="o">=</span> <span class="mi">4_000_000</span>
+
+<span class="c1">#: Chromosomes shorter than this many bins are fitted at full resolution</span>
+<span class="c1">#: (see the block-mean fit in ``local_lambda``): nothing to gain, and small</span>
+<span class="c1">#: test genomes keep their exact per-bin estimate.</span>
+<span class="n">_COARSEN_MIN_BINS</span> <span class="o">=</span> <span class="mi">1_000_000</span>
+
+<span class="c1">#: Bins a per-chromosome summary statistic (a median, a quantile) is read</span>
+<span class="c1">#: from; longer arrays are strided down to about this many.</span>
+<span class="n">_STAT_MAX_BINS</span> <span class="o">=</span> <span class="mi">2_000_000</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_median</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="n">_STAT_MAX_BINS</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="p">[::</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">_STAT_MAX_BINS</span><span class="p">))]</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+
+
+<span class="c1">#: Cap on the trimming-bias correction.  A larger value than this means the</span>
+<span class="c1">#: exclusion is removing most of the distribution, not its signal tail.</span>
+<span class="n">_MAX_TRIM_CORRECTION</span> <span class="o">=</span> <span class="mf">3.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_trim_correction</span><span class="p">(</span><span class="n">plain</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">masked</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">den</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+                     <span class="n">quiet_quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">,</span>
+                     <span class="n">quiet_min_den</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Undo the downward bias that one-sided exclusion introduces.</span>
+
+<span class="sd">    Excluding only bins *above* a threshold trims one tail, so the mean of what</span>
+<span class="sd">    is left sits below the true mean even when there is no signal at all.  Left</span>
+<span class="sd">    uncorrected that is not a small effect: on simulated null data at dispersion</span>
+<span class="sd">    0.5 it took the false-positive territory from 1.3% of the genome to 12.9%,</span>
+<span class="sd">    because every window's background had been quietly deflated.</span>
+
+<span class="sd">    The size of the bias is measurable from the sample.  Windows where the</span>
+<span class="sd">    exclusion removed the least are the ones with the least signal in them, so</span>
+<span class="sd">    there the plain mean is already a good background estimate and the ratio</span>
+<span class="sd">    ``plain / masked`` is the trimming bias and nothing else.  Its median over</span>
+<span class="sd">    those windows is the correction, applied everywhere.  On pure noise every</span>
+<span class="sd">    window is a quiet window, the correction lands at exactly the bias, and the</span>
+<span class="sd">    estimator collapses back to the plain mean -- which is what keeps the null</span>
+<span class="sd">    calibration intact.</span>
+<span class="sd">    """</span>
+    <span class="c1"># The correction is one number per chromosome: a strided sample of a</span>
+    <span class="c1"># few million bins fixes it to three digits, and the quantile / median</span>
+    <span class="c1"># over every bin of a 10 bp chromosome was a third of the whole fit.</span>
+    <span class="k">if</span> <span class="n">den</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="n">_STAT_MAX_BINS</span><span class="p">:</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">den</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">_STAT_MAX_BINS</span><span class="p">))</span>
+        <span class="n">plain</span><span class="p">,</span> <span class="n">masked</span><span class="p">,</span> <span class="n">den</span> <span class="o">=</span> <span class="n">plain</span><span class="p">[::</span><span class="n">step</span><span class="p">],</span> <span class="n">masked</span><span class="p">[::</span><span class="n">step</span><span class="p">],</span> <span class="n">den</span><span class="p">[::</span><span class="n">step</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">quiet_min_den</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Absolute rather than relative quietness.  At megabase windows on a</span>
+        <span class="c1"># domain mark no window is free of signal, and "the quietest quarter"</span>
+        <span class="c1"># still had a fifth of its bins held out as real enrichment: the</span>
+        <span class="c1"># ratio then measured the signal fraction, not the trimming bias</span>
+        <span class="c1"># (GSE285245 H3K27me3 chr11, 5 Mb: 2.2x, which lifted the whole</span>
+        <span class="c1"># background to 2-3x the true level).  Only windows that lost at most</span>
+        <span class="c1"># 1 - quiet_min_den of their bins estimate the bias; none -&gt; no</span>
+        <span class="c1"># correction (with a 5 kb judging scale, noise almost never crosses</span>
+        <span class="c1"># 2x, so the bias it would measure is ~1 anyway).</span>
+        <span class="n">quiet</span> <span class="o">=</span> <span class="n">den</span> <span class="o">&gt;=</span> <span class="n">quiet_min_den</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">quiet</span> <span class="o">=</span> <span class="n">den</span> <span class="o">&gt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">den</span><span class="p">,</span> <span class="n">quiet_quantile</span><span class="p">)</span>
+    <span class="n">usable</span> <span class="o">=</span> <span class="n">quiet</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">masked</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">masked</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">plain</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">usable</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">plain</span><span class="p">[</span><span class="n">usable</span><span class="p">]</span> <span class="o">/</span> <span class="n">masked</span><span class="p">[</span><span class="n">usable</span><span class="p">]))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">ratio</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">_MAX_TRIM_CORRECTION</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_window_max</span><span class="p">(</span><span class="n">arr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                <span class="n">windows</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">floor</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+                <span class="n">min_weight</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+                <span class="n">quiet_min_den</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Max over window scales of the (optionally weighted) local mean."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">floor</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">windows</span><span class="p">:</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">w</span> <span class="o">/</span> <span class="n">bin_size</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="o">&gt;=</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sm</span> <span class="o">=</span> <span class="n">uniform_filter1d</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">plain</span> <span class="o">=</span> <span class="n">uniform_filter1d</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+            <span class="n">num</span> <span class="o">=</span> <span class="n">uniform_filter1d</span><span class="p">(</span><span class="n">arr</span> <span class="o">*</span> <span class="n">weights</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+            <span class="n">den</span> <span class="o">=</span> <span class="n">uniform_filter1d</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+            <span class="c1"># A window with almost nothing left unmasked carries no usable</span>
+            <span class="c1"># background estimate; fall back to the floor rather than to the</span>
+            <span class="c1"># ratio of two near-zero numbers.</span>
+            <span class="n">sm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">den</span> <span class="o">&gt;</span> <span class="n">min_weight</span><span class="p">,</span> <span class="n">num</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">den</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">),</span> <span class="n">floor</span><span class="p">)</span>
+            <span class="n">sm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">sm</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="n">floor</span><span class="p">,</span> <span class="n">posinf</span><span class="o">=</span><span class="n">floor</span><span class="p">,</span> <span class="n">neginf</span><span class="o">=</span><span class="n">floor</span><span class="p">)</span>
+            <span class="n">sm</span> <span class="o">=</span> <span class="n">sm</span> <span class="o">*</span> <span class="n">_trim_correction</span><span class="p">(</span><span class="n">plain</span><span class="p">,</span> <span class="n">sm</span><span class="p">,</span> <span class="n">den</span><span class="p">,</span> <span class="n">quiet_min_den</span><span class="o">=</span><span class="n">quiet_min_den</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">sm</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">out</span><span class="o">=</span><span class="n">out</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_window_median</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">windows</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+                   <span class="n">floor</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">blocks_per_window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Max over window scales of a running median, per bin.</span>
+
+<span class="sd">    Approximated as the median of block medians (``blocks_per_window`` blocks</span>
+<span class="sd">    per window, a running median of ``blocks_per_window + 1`` blocks),</span>
+<span class="sd">    interpolated between block centres: O(n) and seconds on a whole genome,</span>
+<span class="sd">    where an exact running median over a 1 Mb window is not.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.ndimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">median_filter</span>
+
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">floor</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">windows</span><span class="p">:</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">w</span> <span class="o">/</span> <span class="n">bin_size</span><span class="p">))),</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">//</span> <span class="n">blocks_per_window</span><span class="p">)</span>
+        <span class="n">nb</span> <span class="o">=</span> <span class="n">n</span> <span class="o">//</span> <span class="n">B</span>
+        <span class="k">if</span> <span class="n">nb</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="n">out</span><span class="o">=</span><span class="n">out</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">blk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span> <span class="n">nb</span> <span class="o">*</span> <span class="n">B</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">B</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">centres</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">B</span>
+        <span class="k">if</span> <span class="n">nb</span> <span class="o">*</span> <span class="n">B</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+            <span class="n">blk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">blk</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">nb</span> <span class="o">*</span> <span class="n">B</span><span class="p">:]))</span>
+            <span class="n">centres</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">centres</span><span class="p">,</span> <span class="p">(</span><span class="n">nb</span> <span class="o">*</span> <span class="n">B</span> <span class="o">+</span> <span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+        <span class="n">sm</span> <span class="o">=</span> <span class="n">median_filter</span><span class="p">(</span><span class="n">blk</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">blocks_per_window</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">centres</span><span class="p">,</span> <span class="n">sm</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">out</span><span class="o">=</span><span class="n">out</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">exclusion_smoothing_bp</span><span class="p">(</span><span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">windows</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+                           <span class="n">max_bp</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Scale at which signal is judged before being excluded from the background.</span>
+
+<span class="sd">    Thresholding single bins is what makes one-sided exclusion dangerous: at</span>
+<span class="sd">    realistic dispersion a large slice of pure noise sits above twice its own</span>
+<span class="sd">    mean, so the mask eats the background's upper tail and deflates it.  Judging</span>
+<span class="sd">    a *smoothed* signal removes that: averaging over n bins shrinks the noise's</span>
+<span class="sd">    standard deviation by sqrt(n) while leaving a genuine domain at its true</span>
+<span class="sd">    fold, so noise stops crossing the threshold and enrichment still does.</span>
+
+<span class="sd">    The scale is a tenth of the narrowest background window -- small enough to</span>
+<span class="sd">    stay far below the background estimate's own resolution, wide enough to</span>
+<span class="sd">    average noise down -- floored at a few bins and capped so a megabase-window</span>
+<span class="sd">    preset does not smooth away the features it is trying to find.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">windows</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">windows</span><span class="p">)</span> <span class="o">//</span> <span class="mi">10</span><span class="p">,</span> <span class="n">max_bp</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">local_lambda</span><span class="p">(</span>
+    <span class="n">arr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">windows</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">),</span>
+    <span class="n">genome_mean</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">exclude_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+    <span class="n">exclude_iters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">exclude_smooth_bp</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">robust_start</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">unit</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">noise_z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span>
+    <span class="n">info</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">coarsen</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""MACS-style local background: max over several window scales.</span>
+
+<span class="sd">    ``unit`` is the signal one fragment contributes (the track's total over</span>
+<span class="sd">    its fragment count; ~fragment length / bin size for a pileup).  It makes</span>
+<span class="sd">    the signal exclusion and the background floor count-aware -- see</span>
+<span class="sd">    ``_signal_threshold`` and the floor below.  None (a normalised track of</span>
+<span class="sd">    unknown depth) keeps the plain fold rule.  ``info``, if given, receives</span>
+<span class="sd">    ``held_out`` (bins the final pass set aside as signal) and ``n``.</span>
+
+<span class="sd">    Taking the maximum is deliberately conservative -- it is what stops a caller</span>
+<span class="sd">    from turning a broad swell of background into thousands of "peaks".</span>
+
+<span class="sd">    ``exclude_fold`` fixes the failure that the plain windowed mean has when the</span>
+<span class="sd">    background is estimated from the treatment: **a peak otherwise defines its</span>
+<span class="sd">    own background.**  A window is a mean over its bins, so a peak that fills an</span>
+<span class="sd">    appreciable fraction of the window raises the very number it is about to be</span>
+<span class="sd">    divided by, and its fold enrichment collapses toward 1.  The wider the</span>
+<span class="sd">    feature, the worse it gets -- which is exactly backwards for a caller whose</span>
+<span class="sd">    reason to exist is broad marks.</span>
+
+<span class="sd">    So the estimate is iterated: fit, mark bins above ``exclude_fold`` times the</span>
+<span class="sd">    current estimate as apparent signal, refit the window means from the</span>
+<span class="sd">    remaining bins only, repeat.  Two or three passes is enough; it converges</span>
+<span class="sd">    quickly because each pass can only lower the estimate.  Set</span>
+<span class="sd">    ``exclude_fold=0`` for the plain unmasked mean.</span>
+
+<span class="sd">    Measured on CUT&amp;RUN H3K27ac and H3K27me3 samples: median fold enrichment in</span>
+<span class="sd">    the top 5% of bins rose 2.5x -&gt; 8.0x (H3K27ac) and 3.6x -&gt; 26.6x (H3K27me3),</span>
+<span class="sd">    and H3K27me3 domains stopped being shredded into ~800 bp fragments.</span>
+
+<span class="sd">    ``robust_start`` anchors the exclusion on a running median of the</span>
+<span class="sd">    smoothed track: bins are held out above ``exclude_fold`` x min(current</span>
+<span class="sd">    estimate, median), so the threshold can fall but never rise above twice</span>
+<span class="sd">    the median.  The plain iteration has a self-consistent fixed point on a</span>
+<span class="sd">    mark with a lot of moderate enrichment: everything below twice the</span>
+<span class="sd">    estimate is kept, which lifts the estimate, which keeps more.  Measured</span>
+<span class="sd">    on GSE285245 H3K27me3 chr11 (100 bp, 1 Mb / 5 Mb): the gap next to</span>
+<span class="sd">    Havcr2 is at 2.4 and the chromosome median bin 3.0, but the background</span>
+<span class="sd">    converged to 5.8 there (chromosome median 7.8), so a 23 kb block at 9.7</span>
+<span class="sd">    -- 4x the true level -- read 1.7x.  A median does not move until</span>
+<span class="sd">    enrichment fills half the window.  On background alone the smoothed</span>
+<span class="sd">    track is near-symmetric, median ~ mean, nothing crosses the threshold</span>
+<span class="sd">    either way, and the masked mean with its trimming correction is still</span>
+<span class="sd">    the estimate.</span>
+<span class="sd">    """</span>
+    <span class="n">arr32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">floor</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">genome_mean</span><span class="p">),</span> <span class="mf">1e-9</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">exclude_fold</span> <span class="ow">or</span> <span class="n">exclude_fold</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">exclude_iters</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_window_max</span><span class="p">(</span><span class="n">arr32</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">windows</span><span class="p">,</span> <span class="n">floor</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">exclude_smooth_bp</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">exclude_smooth_bp</span> <span class="o">=</span> <span class="n">exclusion_smoothing_bp</span><span class="p">(</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">windows</span><span class="p">)</span>
+    <span class="n">k_s</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">exclude_smooth_bp</span> <span class="o">/</span> <span class="n">bin_size</span><span class="p">)))</span>
+
+    <span class="c1"># Nothing below resolves anything finer than the judging scale: signal</span>
+    <span class="c1"># is judged on a k_s-bin mean and the background is a mean over windows</span>
+    <span class="c1"># at least ten times that.  On a long chromosome the fit is therefore</span>
+    <span class="c1"># run on block means of half the judging scale and interpolated back --</span>
+    <span class="c1"># the same estimate, k_s/2 times fewer bins through a dozen filters and</span>
+    <span class="c1"># six exclusion passes (a 10 bp human genome: 280 s of the call, serial).</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">k_s</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="k">if</span> <span class="n">coarsen</span> <span class="ow">and</span> <span class="n">c</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">arr32</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;=</span> <span class="n">_COARSEN_MIN_BINS</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">arr32</span><span class="o">.</span><span class="n">size</span>
+        <span class="n">nb</span> <span class="o">=</span> <span class="n">n</span> <span class="o">//</span> <span class="n">c</span>
+        <span class="n">blocks</span> <span class="o">=</span> <span class="n">arr32</span><span class="p">[:</span> <span class="n">nb</span> <span class="o">*</span> <span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">nb</span> <span class="o">*</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+            <span class="n">blocks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">blocks</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">arr32</span><span class="p">[</span><span class="n">nb</span> <span class="o">*</span> <span class="n">c</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+        <span class="n">lam_c</span> <span class="o">=</span> <span class="n">local_lambda</span><span class="p">(</span>
+            <span class="n">blocks</span><span class="p">,</span> <span class="n">bin_size</span> <span class="o">*</span> <span class="n">c</span><span class="p">,</span> <span class="n">windows</span><span class="p">,</span> <span class="n">genome_mean</span><span class="p">,</span>
+            <span class="n">exclude_fold</span><span class="o">=</span><span class="n">exclude_fold</span><span class="p">,</span> <span class="n">exclude_iters</span><span class="o">=</span><span class="n">exclude_iters</span><span class="p">,</span>
+            <span class="n">exclude_smooth_bp</span><span class="o">=</span><span class="n">exclude_smooth_bp</span><span class="p">,</span> <span class="n">robust_start</span><span class="o">=</span><span class="n">robust_start</span><span class="p">,</span>
+            <span class="c1"># per-fragment signal, in units of the block MEAN</span>
+            <span class="n">unit</span><span class="o">=</span><span class="p">(</span><span class="n">unit</span> <span class="o">/</span> <span class="n">c</span><span class="p">)</span> <span class="k">if</span> <span class="n">unit</span> <span class="k">else</span> <span class="n">unit</span><span class="p">,</span> <span class="n">noise_z</span><span class="o">=</span><span class="n">noise_z</span><span class="p">,</span> <span class="n">info</span><span class="o">=</span><span class="n">info</span><span class="p">,</span>
+            <span class="n">coarsen</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">centres</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">lam_c</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">c</span> <span class="o">-</span> <span class="mf">0.5</span>
+        <span class="k">if</span> <span class="n">nb</span> <span class="o">*</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+            <span class="n">centres</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">nb</span> <span class="o">*</span> <span class="n">c</span> <span class="o">+</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">centres</span><span class="p">,</span> <span class="n">lam_c</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">judged</span> <span class="o">=</span> <span class="p">(</span><span class="n">uniform_filter1d</span><span class="p">(</span><span class="n">arr32</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">k_s</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+              <span class="k">if</span> <span class="n">k_s</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">arr32</span><span class="p">)</span>
+
+    <span class="c1"># The floor is meant to be "the background level", the guard that stops</span>
+    <span class="c1"># peaks being called in anomalously quiet regions.  Three statistics were</span>
+    <span class="c1"># measured for it on GSE285245 H3K27me3 (chr11, 100 bp; median bin 2.3,</span>
+    <span class="c1"># lower quartile 0.6) and a per-replicate CUT&amp;RUN CTCF bigWig at 10 bp:</span>
+    <span class="c1">#</span>
+    <span class="c1"># * the mean of the bins a 2x exclusion keeps: 7.4 on H3K27me3, so a 4x</span>
+    <span class="c1">#   domain at Havcr2 measured 1.1x and was never called;</span>
+    <span class="c1"># * a 5-SD sigma-clipped centre of the smoothed track: 8.2 on H3K27me3</span>
+    <span class="c1">#   -- a broad mark's domains sit well inside 5 SD, so the clip removes</span>
+    <span class="c1">#   nothing and returns the mean of background plus domains; and on the</span>
+    <span class="c1">#   sparse CTCF track it slid into the zero mass (chrX: 0.58 against a</span>
+    <span class="c1">#   rate of 6.3, with 113 Mb of chrX then "called").  Re-reading it on</span>
+    <span class="c1">#   the kept bins at every exclusion pass made that a runaway (chr1:</span>
+    <span class="c1">#   5.2 -&gt; 0.001);</span>
+    <span class="c1"># * the median of the smoothed track, read at the first smoothing scale</span>
+    <span class="c1">#   at which the track is not zero-inflated (median &gt; 0): 2-3 on</span>
+    <span class="c1">#   H3K27me3, the rate on the sparse track.  That is the number the</span>
+    <span class="c1">#   other two were being judged against, so it is the floor.</span>
+    <span class="c1">#</span>
+    <span class="c1"># The exclusion then iterates the window means against this fixed floor.</span>
+    <span class="c1">#</span>
+    <span class="c1"># "Not zero-inflated" needs more than a positive median on a sparse</span>
+    <span class="c1"># library.  Measured on a 7.5M-fragment ATAC library (hg38, 10 bp; 2.4</span>
+    <span class="c1"># fragments per kb): the median first turns positive at a smoothing</span>
+    <span class="c1"># scale holding about one fragment, where it reads 0.2 against a rate of</span>
+    <span class="c1"># 0.5 -- the median of a count with mean ~1 is not its mean.  With</span>
+    <span class="c1"># ``unit`` known the scale is widened until the median window holds</span>
+    <span class="c1"># ``_FLOOR_MIN_FRAGMENTS`` fragments, where median and mean agree to a</span>
+    <span class="c1"># few percent.</span>
+    <span class="n">k_f</span><span class="p">,</span> <span class="n">judged_f</span> <span class="o">=</span> <span class="n">k_s</span><span class="p">,</span> <span class="n">judged</span>
+    <span class="n">cap</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">windows</span><span class="p">)</span> <span class="o">//</span> <span class="n">bin_size</span><span class="p">))</span> <span class="k">if</span> <span class="n">windows</span> <span class="k">else</span> <span class="n">k_s</span>
+    <span class="k">if</span> <span class="n">unit</span><span class="p">:</span>
+        <span class="n">cap</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">cap</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">_FLOOR_MIN_FRAGMENTS</span> <span class="o">*</span> <span class="n">unit</span>
+                                   <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">genome_mean</span><span class="p">),</span> <span class="mf">1e-9</span><span class="p">))))</span>
+        <span class="n">cap</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">cap</span><span class="p">,</span> <span class="n">arr32</span><span class="o">.</span><span class="n">size</span> <span class="o">//</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">need</span> <span class="o">=</span> <span class="n">_FLOOR_MIN_FRAGMENTS</span> <span class="o">*</span> <span class="n">unit</span> <span class="k">if</span> <span class="n">unit</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">med</span> <span class="o">=</span> <span class="n">_median</span><span class="p">(</span><span class="n">judged_f</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">k_f</span> <span class="o">&lt;</span> <span class="n">cap</span> <span class="ow">and</span> <span class="p">(</span><span class="n">med</span> <span class="o">&lt;=</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">med</span> <span class="o">*</span> <span class="n">k_f</span> <span class="o">&lt;</span> <span class="n">need</span><span class="p">):</span>
+        <span class="n">k_f</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">k_f</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">cap</span><span class="p">)</span>
+        <span class="n">judged_f</span> <span class="o">=</span> <span class="n">uniform_filter1d</span><span class="p">(</span><span class="n">arr32</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">k_f</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+        <span class="n">med</span> <span class="o">=</span> <span class="n">_median</span><span class="p">(</span><span class="n">judged_f</span><span class="p">)</span>
+    <span class="n">floor</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">floor</span><span class="p">,</span> <span class="n">med</span><span class="p">),</span> <span class="mf">1e-9</span><span class="p">)</span>
+    <span class="n">anchor</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">robust_start</span><span class="p">:</span>
+        <span class="n">anchor</span> <span class="o">=</span> <span class="n">_window_median</span><span class="p">(</span><span class="n">judged</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">windows</span><span class="p">,</span> <span class="n">floor</span><span class="p">)</span>
+        <span class="n">lam</span> <span class="o">=</span> <span class="n">anchor</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">lam</span> <span class="o">=</span> <span class="n">_window_max</span><span class="p">(</span><span class="n">arr32</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">windows</span><span class="p">,</span> <span class="n">floor</span><span class="p">)</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">exclude_iters</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="n">thr</span> <span class="o">=</span> <span class="n">lam</span> <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">anchor</span><span class="p">)</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="p">(</span><span class="n">judged</span> <span class="o">&lt;=</span> <span class="n">_signal_threshold</span><span class="p">(</span><span class="n">thr</span><span class="p">,</span> <span class="n">exclude_fold</span><span class="p">,</span> <span class="n">k_s</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">noise_z</span><span class="p">)</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="n">_window_max</span><span class="p">(</span><span class="n">arr32</span><span class="p">,</span> <span class="n">keep</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">windows</span><span class="p">,</span> <span class="n">floor</span><span class="p">,</span>
+                          <span class="n">quiet_min_den</span><span class="o">=</span><span class="mf">0.95</span> <span class="k">if</span> <span class="n">robust_start</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">done</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+        <span class="n">lam</span> <span class="o">=</span> <span class="n">new</span>
+        <span class="k">if</span> <span class="n">done</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">if</span> <span class="n">info</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">keep</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">info</span><span class="p">[</span><span class="s2">"held_out"</span><span class="p">]</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"held_out"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">keep</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="n">keep</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="n">info</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">keep</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">lam</span>
+
+
+<span class="c1">#: Fragments the median smoothing window must hold before that median is read</span>
+<span class="c1">#: as the background level (see the floor in ``local_lambda``).</span>
+<span class="n">_FLOOR_MIN_FRAGMENTS</span> <span class="o">=</span> <span class="mf">10.0</span>
+
+<span class="c1">#: Fragments a local-background window must be expected to hold (see</span>
+<span class="c1">#: ``effective_windows``).</span>
+<span class="n">_WINDOW_MIN_FRAGMENTS</span> <span class="o">=</span> <span class="mf">20.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_signal_threshold</span><span class="p">(</span><span class="n">level</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">fold</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">k_s</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                      <span class="n">unit</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">noise_z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Level above which the ``k_s``-bin smoothed track is held out as signal.</span>
+
+<span class="sd">    ``fold`` x the background alone is a statement about enrichment only when</span>
+<span class="sd">    the judged window holds enough fragments for noise not to reach it.  On a</span>
+<span class="sd">    sparse library it does not: at 2.4 fragments per kb a 100 bp window</span>
+<span class="sd">    expects 0.65 overlapping fragments, so ONE fragment is already twice the</span>
+<span class="sd">    background, every covered stretch is "signal", and the background is</span>
+<span class="sd">    fitted on the empty bins alone.  Measured on SNU449 ATAC (7-8M fragments,</span>
+<span class="sd">    hg38, 10 bp bins, 1/5/10 kb windows): 15-18% of the genome held out, the</span>
+<span class="sd">    fitted background at a median of 0.2 against a rate of 0.5, and the</span>
+<span class="sd">    genome then reads as 1.7-2x "domains" 10-600 kb wide.</span>
+
+<span class="sd">    So the threshold is the larger of the fold rule and the level plus</span>
+<span class="sd">    ``noise_z`` standard deviations of the judged mean under Poisson</span>
+<span class="sd">    fragments: a window of n expected fragments has sd sqrt(n) fragments,</span>
+<span class="sd">    i.e. ``sqrt(unit * level / k_s)`` in track units.  With nine or more</span>
+<span class="sd">    fragments in the window the fold rule is the larger one and nothing</span>
+<span class="sd">    changes; below that, what is held out has to be more than one fragment</span>
+<span class="sd">    of luck.</span>
+<span class="sd">    """</span>
+    <span class="n">level</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">thr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">fold</span><span class="p">)</span> <span class="o">*</span> <span class="n">level</span>
+    <span class="k">if</span> <span class="n">unit</span> <span class="ow">and</span> <span class="n">noise_z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">noisy</span> <span class="o">=</span> <span class="n">level</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">noise_z</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">unit</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">k_s</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+        <span class="n">thr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">thr</span><span class="p">,</span> <span class="n">noisy</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">thr</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">effective_windows</span><span class="p">(</span><span class="n">windows</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">fragments_per_bp</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+                      <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                      <span class="n">min_fragments</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">_WINDOW_MIN_FRAGMENTS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The background windows widened to hold enough fragments to be a mean.</span>
+
+<span class="sd">    A local window is a rate estimate, and its error is set by the fragments</span>
+<span class="sd">    in it, not by its width in bp.  The 1 / 5 / 10 kb ladder is MACS's, sized</span>
+<span class="sd">    for a control library tens of millions of reads deep; MACS itself drops</span>
+<span class="sd">    the 1 kb window when there is no control.  At 2.4 fragments per kb a 1 kb</span>
+<span class="sd">    window holds two or three fragments: its mean is 0, 0.4, 0.8 ... x the</span>
+<span class="sd">    rate, and the max over windows takes whichever is highest, so the</span>
+<span class="sd">    background is noise that follows the reads.  Every window is therefore</span>
+<span class="sd">    raised to the width expected to hold ``min_fragments`` fragments at the</span>
+<span class="sd">    library's own rate; windows that collapse onto each other (within 25%)</span>
+<span class="sd">    are merged.  A deep library is unchanged.</span>
+<span class="sd">    """</span>
+    <span class="n">wins</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">windows</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">wins</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">fragments_per_bp</span> <span class="ow">or</span> <span class="n">fragments_per_bp</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">wins</span>
+    <span class="n">w_min</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">min_fragments</span> <span class="o">/</span> <span class="n">fragments_per_bp</span> <span class="o">/</span> <span class="n">bin_size</span><span class="p">))</span> <span class="o">*</span> <span class="n">bin_size</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">w_min</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">wins</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">out</span> <span class="ow">or</span> <span class="n">w</span> <span class="o">&gt;</span> <span class="mf">1.25</span> <span class="o">*</span> <span class="n">out</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">w</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">estimate_dispersion</span><span class="p">(</span>
+    <span class="n">counts</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">mu</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">n_quantiles</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span>
+    <span class="n">background_quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+    <span class="n">min_bins_per_group</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Fit a parametric mean-dispersion trend on background bins.</span>
+
+<span class="sd">    Model (DESeq2's parametric trend):  ``var = mu + alpha(mu) * mu^2``  with</span>
+<span class="sd">    ``alpha(mu) = a0 + a1 / mu``.</span>
+
+<span class="sd">    Fitting only on bins below ``background_quantile`` keeps genuine enrichment</span>
+<span class="sd">    from inflating the dispersion estimate -- otherwise strong peaks make the</span>
+<span class="sd">    background look noisy and the caller loses sensitivity.</span>
+
+<span class="sd">    Returns ``(a0, a1)``.  Both are clipped to be non-negative.</span>
+<span class="sd">    """</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">finite</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">mu</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">counts</span><span class="p">,</span> <span class="n">mu</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">finite</span><span class="p">],</span> <span class="n">mu</span><span class="p">[</span><span class="n">finite</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">counts</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="n">min_bins_per_group</span> <span class="o">*</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span>
+
+    <span class="n">cutoff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">background_quantile</span><span class="p">)</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">counts</span> <span class="o">&lt;=</span> <span class="n">cutoff</span>
+    <span class="k">if</span> <span class="n">keep</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">min_bins_per_group</span> <span class="o">*</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">c</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">mu</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
+
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+    <span class="n">c</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
+    <span class="n">groups</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array_split</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+                            <span class="nb">max</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">n_quantiles</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">size</span> <span class="o">//</span> <span class="n">min_bins_per_group</span><span class="p">)))</span>
+
+    <span class="n">mus</span><span class="p">,</span> <span class="n">alphas</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">g</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="n">min_bins_per_group</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">gm</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="n">g</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+        <span class="n">gv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">g</span><span class="p">]</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">gm</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">gv</span> <span class="o">-</span> <span class="n">gm</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">gm</span> <span class="o">*</span> <span class="n">gm</span><span class="p">)</span>
+        <span class="n">mus</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gm</span><span class="p">)</span>
+        <span class="n">alphas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mus</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">gm</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+        <span class="n">gv</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">gv</span> <span class="o">-</span> <span class="n">gm</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">gm</span> <span class="o">*</span> <span class="n">gm</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">gm</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.1</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)),</span> <span class="mf">0.0</span>
+
+    <span class="n">mus_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mus</span><span class="p">)</span>
+    <span class="n">alphas_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">alphas</span><span class="p">)</span>
+    <span class="c1"># alpha = a0 + a1 * (1/mu)  -- ordinary least squares in 1/mu</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">mus_a</span><span class="p">),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">mus_a</span><span class="p">])</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">coef</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">alphas_a</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="n">a0</span><span class="p">,</span> <span class="n">a1</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">coef</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">coef</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+        <span class="n">a0</span><span class="p">,</span> <span class="n">a1</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">alphas_a</span><span class="p">)),</span> <span class="mf">0.0</span>
+
+    <span class="n">a0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">a0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">))</span>
+    <span class="n">a1</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">a0</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">a1</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="n">a0</span> <span class="o">=</span> <span class="mf">1e-4</span>  <span class="c1"># keep it strictly NB; a pure Poisson fallback is a decision, not an accident</span>
+    <span class="k">return</span> <span class="n">a0</span><span class="p">,</span> <span class="n">a1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_window_scale</span><span class="p">(</span><span class="n">windows</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">feature_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                       <span class="n">has_control</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">exclude_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Warn when local-background windows are too small for the target features.</span>
+
+<span class="sd">    In no-control mode the background is estimated from the treatment itself, so</span>
+<span class="sd">    a window narrower than the feature absorbs the feature: fold enrichment</span>
+<span class="sd">    collapses toward 1 and broad domains silently disappear.  The rule of thumb</span>
+<span class="sd">    is that the largest window should exceed the widest expected feature by at</span>
+<span class="sd">    least 3x.</span>
+
+<span class="sd">    Signal exclusion (``local_lambda(exclude_fold=...)``) is what actually</span>
+<span class="sd">    defends against this, and it defends against clustered features too, which</span>
+<span class="sd">    no window size can.  With it on, this stays as a scale sanity check rather</span>
+<span class="sd">    than the only line of defence, so it is not raised.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">has_control</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">windows</span> <span class="ow">or</span> <span class="n">feature_width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">exclude_fold</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">largest</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">windows</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">largest</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">feature_width</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"local background windows (max </span><span class="si">{</span><span class="n">largest</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> bp) are not much larger "</span>
+            <span class="sa">f</span><span class="s2">"than the features being called (</span><span class="si">{</span><span class="n">feature_width</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> bp) and there is "</span>
+            <span class="sa">f</span><span class="s2">"no control: the background estimate will absorb the signal and "</span>
+            <span class="sa">f</span><span class="s2">"broad regions may be missed. Use windows &gt;= </span><span class="si">{</span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">feature_width</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> bp, "</span>
+            <span class="sa">f</span><span class="s2">"or supply a control."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<div class="viewcode-block" id="BackgroundModel">
+<a class="viewcode-back" href="../../../api.html#flexpeak.BackgroundModel">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BackgroundModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Per-bin expected background ``mu`` plus a mean-dispersion trend.</span>
+
+<span class="sd">    Fitted per chromosome but with a genome-wide dispersion trend, so sparse</span>
+<span class="sd">    chromosomes borrow strength from the whole genome.</span>
+<span class="sd">    """</span>
+
+    <span class="n">mu</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
+    <span class="n">a0</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">a1</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">genome_mean</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">windows</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">used_control</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">covariate_coef</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">autocorr_inflation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="w">    </span><span class="sd">"""Global AR(1) variance inflation, estimated on background bins."""</span>
+    <span class="n">meta</span><span class="p">:</span> <span class="n">Dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">alpha</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mu</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Dispersion at a given mean, from the fitted trend."""</span>
+        <span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="mf">1e-9</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">a0</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">a1</span> <span class="o">/</span> <span class="n">mu</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fold_enrichment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cov</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="n">c</span><span class="p">:</span> <span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mu</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="mf">1e-9</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cov</span><span class="o">.</span><span class="n">bins</span>
+        <span class="p">}</span>
+
+<div class="viewcode-block" id="BackgroundModel.fit">
+<a class="viewcode-back" href="../../../api.html#flexpeak.BackgroundModel.fit">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">treatment</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">,</span>
+        <span class="n">control</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">windows</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">),</span>
+        <span class="n">covariates</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">min_mu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-3</span><span class="p">,</span>
+        <span class="n">exclude_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+        <span class="n">exclude_iters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="n">exclude_smooth_bp</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">robust_start</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">depth_aware</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">n_jobs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"BackgroundModel"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fit the background.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        control : matched input/IgG.  Optional by design -- no-control mode is</span>
+<span class="sd">            first class, because most CUT&amp;Tag data has no matched input</span>
+<span class="sd">            (DESIGN.md section 3).</span>
+<span class="sd">        covariates : ``{chrom: {name: array}}`` aligned to the treatment bins,</span>
+<span class="sd">            e.g. mappability or GC.  Fitted by log-linear regression on</span>
+<span class="sd">            background bins and applied multiplicatively.</span>
+<span class="sd">        depth_aware : size the windows and the signal exclusion by the</span>
+<span class="sd">            fragments they hold (``effective_windows``, ``_signal_threshold``)</span>
+<span class="sd">            when the track is a fragment pileup of known depth.  Off restores</span>
+<span class="sd">            the windows and the plain fold rule exactly as given (ablation).</span>
+<span class="sd">        n_jobs : worker processes, one chromosome each (``&lt;= 0``: every CPU</span>
+<span class="sd">            allocated to this process; None/1: serial).</span>
+<span class="sd">        """</span>
+        <span class="n">gmean</span> <span class="o">=</span> <span class="n">treatment</span><span class="o">.</span><span class="n">mean_signal</span><span class="p">()</span>
+        <span class="n">ctrl</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">scaled_to</span><span class="p">(</span><span class="n">treatment</span><span class="p">)</span> <span class="k">if</span> <span class="n">control</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+
+        <span class="c1"># The track the background is read from: the control where there is</span>
+        <span class="c1"># one, else the treatment.  Its depth decides how wide a window has</span>
+        <span class="c1"># to be and what one fragment looks like in track units.</span>
+        <span class="n">requested</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">windows</span><span class="p">)</span>
+        <span class="n">src</span> <span class="o">=</span> <span class="n">ctrl</span> <span class="k">if</span> <span class="n">ctrl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">treatment</span>
+        <span class="n">unit</span> <span class="o">=</span> <span class="n">frag_rate</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">depth_aware</span> <span class="ow">and</span> <span class="n">src</span><span class="o">.</span><span class="n">is_count</span> <span class="ow">and</span> <span class="n">src</span><span class="o">.</span><span class="n">n_fragments</span><span class="p">:</span>
+            <span class="n">tot</span><span class="p">,</span> <span class="n">gbp</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">total_signal</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">effective_genome_size</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">tot</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">gbp</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">unit</span> <span class="o">=</span> <span class="n">tot</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">n_fragments</span><span class="p">)</span>
+                <span class="n">frag_rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">n_fragments</span><span class="p">)</span> <span class="o">/</span> <span class="n">gbp</span>
+        <span class="n">windows</span> <span class="o">=</span> <span class="n">effective_windows</span><span class="p">(</span><span class="n">requested</span><span class="p">,</span> <span class="n">frag_rate</span><span class="p">,</span> <span class="n">treatment</span><span class="o">.</span><span class="n">bin_size</span><span class="p">)</span>
+        <span class="c1"># The exclusion's judging scale follows the windows the caller asked</span>
+        <span class="c1"># for, not the widened ones: it is what keeps a held-out peak tight.</span>
+        <span class="k">if</span> <span class="n">exclude_smooth_bp</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">exclude_smooth_bp</span> <span class="o">=</span> <span class="n">exclusion_smoothing_bp</span><span class="p">(</span><span class="n">treatment</span><span class="o">.</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">requested</span><span class="p">)</span>
+
+        <span class="c1"># With a control, the local background comes from the CONTROL, never</span>
+        <span class="c1"># from the treatment.  Deriving it from the treatment makes every</span>
+        <span class="c1"># region its own background: for a domain wider than the largest</span>
+        <span class="c1"># window the estimate converges on the domain's own level and the</span>
+        <span class="c1"># fold enrichment collapses to ~1.  That is exactly how broad marks</span>
+        <span class="c1"># get lost.  In no-control mode the treatment is the only estimate</span>
+        <span class="c1"># available, so the windows MUST be substantially wider than the</span>
+        <span class="c1"># features being called; presets for broad marks set them</span>
+        <span class="c1"># accordingly, and ``check_window_scale`` warns when they do not.</span>
+        <span class="k">global</span> <span class="n">_FIT_STATE</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="p">)</span>
+        <span class="n">_FIT_STATE</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+            <span class="n">treatment</span><span class="o">=</span><span class="n">treatment</span><span class="p">,</span> <span class="n">ctrl</span><span class="o">=</span><span class="n">ctrl</span><span class="p">,</span> <span class="n">windows</span><span class="o">=</span><span class="n">windows</span><span class="p">,</span> <span class="n">gmean</span><span class="o">=</span><span class="n">gmean</span><span class="p">,</span>
+            <span class="n">kw</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">exclude_fold</span><span class="o">=</span><span class="n">exclude_fold</span><span class="p">,</span> <span class="n">exclude_iters</span><span class="o">=</span><span class="n">exclude_iters</span><span class="p">,</span>
+                    <span class="n">exclude_smooth_bp</span><span class="o">=</span><span class="n">exclude_smooth_bp</span><span class="p">,</span> <span class="n">robust_start</span><span class="o">=</span><span class="n">robust_start</span><span class="p">,</span>
+                    <span class="n">unit</span><span class="o">=</span><span class="n">unit</span><span class="p">),</span>
+            <span class="n">min_mu</span><span class="o">=</span><span class="n">min_mu</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">jobs</span> <span class="o">=</span> <span class="n">_fit_jobs</span><span class="p">(</span><span class="n">n_jobs</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">jobs</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mp</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProcessPoolExecutor</span>
+
+                <span class="n">todo</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="o">-</span><span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+                <span class="k">with</span> <span class="n">ProcessPoolExecutor</span><span class="p">(</span><span class="n">max_workers</span><span class="o">=</span><span class="n">jobs</span><span class="p">,</span>
+                                         <span class="n">mp_context</span><span class="o">=</span><span class="n">mp</span><span class="o">.</span><span class="n">get_context</span><span class="p">(</span><span class="s2">"fork"</span><span class="p">))</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+                    <span class="n">done</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">todo</span><span class="p">,</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">_fit_chrom</span><span class="p">,</span> <span class="n">todo</span><span class="p">)))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">done</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">_fit_chrom</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span><span class="p">}</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">_FIT_STATE</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">mu</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">done</span><span class="p">[</span><span class="n">c</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span><span class="p">}</span>
+        <span class="n">held</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">done</span><span class="p">[</span><span class="n">c</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"held_out"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span><span class="p">)</span>
+        <span class="n">held_n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">done</span><span class="p">[</span><span class="n">c</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span><span class="p">)</span>
+
+        <span class="n">coef</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">covariates</span><span class="p">:</span>
+            <span class="n">mu</span><span class="p">,</span> <span class="n">coef</span> <span class="o">=</span> <span class="n">_apply_covariates</span><span class="p">(</span><span class="n">treatment</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">covariates</span><span class="p">)</span>
+
+        <span class="n">counts_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="p">)])</span>
+        <span class="n">mu_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">mu</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">mu</span><span class="p">)])</span>
+        <span class="k">if</span> <span class="n">robust_start</span> <span class="ow">and</span> <span class="n">exclude_fold</span> <span class="ow">and</span> <span class="n">exclude_fold</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># The dispersion is a property of the background, so with the</span>
+            <span class="c1"># anchored estimate it is fitted on the bins the exclusion kept.</span>
+            <span class="c1"># Fitted on everything below the 95th percentile, as otherwise,</span>
+            <span class="c1"># the moderate enrichment the lower background now stands under</span>
+            <span class="c1"># is read as noise: GSE285245 H3K27me3 a0 went 0.0 -&gt; 1.29, the</span>
+            <span class="c1"># HMM's weak and background states blurred, and a 23 kb block at</span>
+            <span class="c1"># 3x (Havcr2) was not entered.</span>
+            <span class="n">ks</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">((</span><span class="n">exclude_smooth_bp</span> <span class="ow">or</span> <span class="n">exclusion_smoothing_bp</span><span class="p">(</span>
+                <span class="n">treatment</span><span class="o">.</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">windows</span><span class="p">))</span> <span class="o">/</span> <span class="n">treatment</span><span class="o">.</span><span class="n">bin_size</span><span class="p">)))</span>
+            <span class="n">kept</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="p">):</span>
+                <span class="n">a</span> <span class="o">=</span> <span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+                <span class="n">j</span> <span class="o">=</span> <span class="n">uniform_filter1d</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">ks</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span> <span class="k">if</span> <span class="n">ks</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">a</span>
+                <span class="n">kept</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">j</span> <span class="o">&lt;=</span> <span class="n">_signal_threshold</span><span class="p">(</span><span class="n">mu</span><span class="p">[</span><span class="n">c</span><span class="p">][:</span> <span class="n">j</span><span class="o">.</span><span class="n">size</span><span class="p">],</span> <span class="n">exclude_fold</span><span class="p">,</span> <span class="n">ks</span><span class="p">,</span> <span class="n">unit</span><span class="p">))</span>
+            <span class="n">kept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">kept</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="mi">10_000</span><span class="p">:</span>
+                <span class="n">counts_bg</span><span class="p">,</span> <span class="n">mu_bg</span> <span class="o">=</span> <span class="n">counts_all</span><span class="p">[</span><span class="n">kept</span><span class="p">],</span> <span class="n">mu_all</span><span class="p">[</span><span class="n">kept</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">counts_bg</span><span class="p">,</span> <span class="n">mu_bg</span> <span class="o">=</span> <span class="n">counts_all</span><span class="p">,</span> <span class="n">mu_all</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">counts_bg</span><span class="p">,</span> <span class="n">mu_bg</span> <span class="o">=</span> <span class="n">counts_all</span><span class="p">,</span> <span class="n">mu_all</span>
+        <span class="c1"># A few million bins settle the mean-dispersion trend and the lag-1</span>
+        <span class="c1"># inflation; fitting them on every bin of a 10 bp mouse genome (263M)</span>
+        <span class="c1"># cost minutes and ~12 GB of float64 temporaries and sort indices.</span>
+        <span class="c1"># The trend uses a strided subsample (adjacency irrelevant); the</span>
+        <span class="c1"># inflation needs contiguous bins, so it takes a central block.</span>
+        <span class="n">n_all</span> <span class="o">=</span> <span class="n">counts_all</span><span class="o">.</span><span class="n">size</span>
+        <span class="k">if</span> <span class="n">counts_bg</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="n">_FIT_MAX_BINS</span><span class="p">:</span>
+            <span class="n">step</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">counts_bg</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">_FIT_MAX_BINS</span><span class="p">))</span>
+            <span class="n">c_fit</span><span class="p">,</span> <span class="n">m_fit</span> <span class="o">=</span> <span class="n">counts_bg</span><span class="p">[::</span><span class="n">step</span><span class="p">],</span> <span class="n">mu_bg</span><span class="p">[::</span><span class="n">step</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">c_fit</span><span class="p">,</span> <span class="n">m_fit</span> <span class="o">=</span> <span class="n">counts_bg</span><span class="p">,</span> <span class="n">mu_bg</span>
+        <span class="k">if</span> <span class="n">n_all</span> <span class="o">&gt;</span> <span class="n">_FIT_MAX_BINS</span><span class="p">:</span>
+            <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">n_all</span> <span class="o">-</span> <span class="n">_FIT_MAX_BINS</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+            <span class="n">c_blk</span><span class="p">,</span> <span class="n">m_blk</span> <span class="o">=</span> <span class="n">counts_all</span><span class="p">[</span><span class="n">mid</span><span class="p">:</span> <span class="n">mid</span> <span class="o">+</span> <span class="n">_FIT_MAX_BINS</span><span class="p">],</span> <span class="n">mu_all</span><span class="p">[</span><span class="n">mid</span><span class="p">:</span> <span class="n">mid</span> <span class="o">+</span> <span class="n">_FIT_MAX_BINS</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">c_blk</span><span class="p">,</span> <span class="n">m_blk</span> <span class="o">=</span> <span class="n">counts_all</span><span class="p">,</span> <span class="n">mu_all</span>
+        <span class="n">a0</span><span class="p">,</span> <span class="n">a1</span> <span class="o">=</span> <span class="n">estimate_dispersion</span><span class="p">(</span><span class="n">c_fit</span><span class="p">,</span> <span class="n">m_fit</span><span class="p">)</span>
+        <span class="n">inflation</span> <span class="o">=</span> <span class="n">autocorrelation_inflation</span><span class="p">(</span><span class="n">c_blk</span><span class="p">,</span> <span class="n">m_blk</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">mu</span><span class="o">=</span><span class="n">mu</span><span class="p">,</span>
+            <span class="n">a0</span><span class="o">=</span><span class="n">a0</span><span class="p">,</span>
+            <span class="n">a1</span><span class="o">=</span><span class="n">a1</span><span class="p">,</span>
+            <span class="n">genome_mean</span><span class="o">=</span><span class="n">gmean</span><span class="p">,</span>
+            <span class="n">windows</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">windows</span><span class="p">),</span>
+            <span class="n">used_control</span><span class="o">=</span><span class="n">ctrl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">covariate_coef</span><span class="o">=</span><span class="n">coef</span><span class="p">,</span>
+            <span class="n">autocorr_inflation</span><span class="o">=</span><span class="n">inflation</span><span class="p">,</span>
+            <span class="n">meta</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"n_bins"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">mu_all</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+                <span class="s2">"bin_size"</span><span class="p">:</span> <span class="n">treatment</span><span class="o">.</span><span class="n">bin_size</span><span class="p">,</span>
+                <span class="s2">"is_count"</span><span class="p">:</span> <span class="n">treatment</span><span class="o">.</span><span class="n">is_count</span><span class="p">,</span>
+                <span class="s2">"exclude_fold"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">exclude_fold</span><span class="p">),</span>
+                <span class="s2">"robust_start"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">robust_start</span><span class="p">),</span>
+                <span class="c1"># What fraction of the genome the background fit set aside as</span>
+                <span class="c1"># apparent signal.  A value near 0 means the exclusion did</span>
+                <span class="c1"># nothing; a value near 1 means it has eaten the background and</span>
+                <span class="c1"># the windows or the fold are wrong.</span>
+                <span class="c1"># Counted on the mask the last exclusion pass actually used</span>
+                <span class="c1"># (the smoothed track against its threshold), not on single</span>
+                <span class="c1"># bins against ``exclude_fold`` x mu: on a sparse library one</span>
+                <span class="c1"># fragment puts a bin over that, and the figure then reported</span>
+                <span class="c1"># the covered fraction of the genome (11-18% on ATAC whose</span>
+                <span class="c1"># open chromatin is 1-3%).</span>
+                <span class="s2">"excluded_fraction"</span><span class="p">:</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">held</span> <span class="o">/</span> <span class="n">held_n</span><span class="p">)</span> <span class="k">if</span> <span class="n">held_n</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="p">(</span><span class="n">c_fit</span> <span class="o">&gt;</span> <span class="n">exclude_fold</span> <span class="o">*</span> <span class="n">m_fit</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+                <span class="p">))</span> <span class="k">if</span> <span class="n">exclude_fold</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+                <span class="s2">"exclude_smooth_bp"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span>
+                    <span class="n">exclude_smooth_bp</span>
+                    <span class="ow">or</span> <span class="n">exclusion_smoothing_bp</span><span class="p">(</span><span class="n">treatment</span><span class="o">.</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">windows</span><span class="p">)</span>
+                <span class="p">)</span> <span class="k">if</span> <span class="n">exclude_fold</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="s2">"requested_windows"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">requested</span><span class="p">),</span>
+                <span class="s2">"windows"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">windows</span><span class="p">),</span>
+                <span class="s2">"signal_per_fragment"</span><span class="p">:</span> <span class="n">unit</span><span class="p">,</span>
+                <span class="s2">"fragments_per_kb"</span><span class="p">:</span> <span class="p">(</span><span class="n">frag_rate</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">frag_rate</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<span class="c1">#: Set in the parent right before the worker pool forks (copy-on-write</span>
+<span class="c1">#: access to the coverage; only the fitted background comes back).</span>
+<span class="n">_FIT_STATE</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fit_chrom</span><span class="p">(</span><span class="n">chrom</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">_FIT_STATE</span>
+    <span class="n">treatment</span><span class="p">,</span> <span class="n">ctrl</span> <span class="o">=</span> <span class="n">st</span><span class="p">[</span><span class="s2">"treatment"</span><span class="p">],</span> <span class="n">st</span><span class="p">[</span><span class="s2">"ctrl"</span><span class="p">]</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">ctrl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">chrom</span> <span class="ow">in</span> <span class="n">ctrl</span><span class="o">.</span><span class="n">bins</span><span class="p">:</span>
+        <span class="n">src</span> <span class="o">=</span> <span class="n">ctrl</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">src</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>  <span class="c1"># defensive: differing chrom lengths</span>
+            <span class="n">src</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">src</span> <span class="o">=</span> <span class="n">arr</span>
+    <span class="n">info</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">local_lambda</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">treatment</span><span class="o">.</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">st</span><span class="p">[</span><span class="s2">"windows"</span><span class="p">],</span> <span class="n">st</span><span class="p">[</span><span class="s2">"gmean"</span><span class="p">],</span>
+                       <span class="n">info</span><span class="o">=</span><span class="n">info</span><span class="p">,</span> <span class="o">**</span><span class="n">st</span><span class="p">[</span><span class="s2">"kw"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">st</span><span class="p">[</span><span class="s2">"min_mu"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">info</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fit_jobs</span><span class="p">(</span><span class="n">n_jobs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">n_chroms</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mp</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+    <span class="k">if</span> <span class="n">n_jobs</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">n_jobs</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">n_chroms</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="s2">"fork"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">mp</span><span class="o">.</span><span class="n">get_all_start_methods</span><span class="p">():</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n_jobs</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">n_jobs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sched_getaffinity</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>  <span class="c1"># pragma: no cover - not Linux</span>
+            <span class="n">n_jobs</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span> <span class="ow">or</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_jobs</span><span class="p">),</span> <span class="n">n_chroms</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_apply_covariates</span><span class="p">(</span>
+    <span class="n">treatment</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">,</span>
+    <span class="n">mu</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="n">covariates</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]],</span>
+    <span class="n">background_quantile</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.90</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Log-linear covariate correction fitted on background bins only."""</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">n</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">covariates</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">d</span><span class="p">})</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">names</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">mu</span><span class="p">,</span> <span class="kc">None</span>
+
+    <span class="n">ys</span><span class="p">,</span> <span class="n">Xs</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">chrom</span><span class="p">,</span> <span class="n">arr</span> <span class="ow">in</span> <span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">cov_c</span> <span class="o">=</span> <span class="n">covariates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">chrom</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">cov_c</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cov_c</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)[:</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">cov_c</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">cut</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">background_quantile</span><span class="p">)</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="p">(</span><span class="n">arr</span> <span class="o">&lt;=</span> <span class="n">cut</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">arr</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">keep</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">ys</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">arr</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">mu</span><span class="p">[</span><span class="n">chrom</span><span class="p">][</span><span class="n">keep</span><span class="p">],</span> <span class="mf">1e-9</span><span class="p">)))</span>
+        <span class="n">Xs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">c</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">]))</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ys</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">mu</span><span class="p">,</span> <span class="kc">None</span>
+
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">ys</span><span class="p">)</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">Xs</span><span class="p">)</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">X</span><span class="p">])</span>
+    <span class="n">good</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">good</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">mu</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">coef</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">good</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">good</span><span class="p">],</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+        <span class="k">return</span> <span class="n">mu</span><span class="p">,</span> <span class="kc">None</span>
+
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">chrom</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mu</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">cov_c</span> <span class="o">=</span> <span class="n">covariates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">chrom</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">cov_c</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">n</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cov_c</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span><span class="p">):</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span>
+            <span class="k">continue</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cov_c</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)[:</span> <span class="n">m</span><span class="o">.</span><span class="n">size</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
+        <span class="n">Xc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">size</span><span class="p">)]</span> <span class="o">+</span> <span class="n">cols</span><span class="p">)</span>
+        <span class="n">adj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">Xc</span> <span class="o">@</span> <span class="n">coef</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">m</span> <span class="o">*</span> <span class="n">adj</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span><span class="p">,</span> <span class="n">coef</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Hua Huang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

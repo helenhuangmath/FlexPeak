@@ -1,0 +1,1010 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python API &mdash; FlexPeak 1.1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=abce92b8" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Citation and license" href="citation.html" />
+    <link rel="prev" title="Benchmark" href="benchmark.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            FlexPeak
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#conda-environment">Conda environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#verify-the-installation">Verify the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#chip-seq-with-an-input-control">ChIP-seq with an input control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#cut-run-or-cut-tag-without-a-control">CUT&amp;RUN or CUT&amp;Tag without a control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#from-a-bigwig-with-a-preset">From a bigWig, with a preset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#several-workers-an-exclusion-list-and-the-qc-page">Several workers, an exclusion list and the QC page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#atac-seq">ATAC-seq</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#what-a-run-writes">What a run writes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#from-python">From Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="TUTORIAL.html">Tutorial: A Tiny Reproducible FlexPeak Run</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#run">Run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#inspect-qc">Inspect QC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#callpeak">callpeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#scan">scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#diff">diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#tune">tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#qc">qc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#stats">stats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="input_output.html">Input and output</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="input_output.html#input">Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_output.html#call-set">Call set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_output.html#quality-control-report">Quality-control report</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters and presets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#main-options-of-callpeak">Main options of <code class="docutils literal notranslate"><span class="pre">callpeak</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#presets">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#low-depth-libraries">Low-depth libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#parallel-execution">Parallel execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="atac.html">ATAC-seq</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="atac.html#what-the-preset-changes">What the preset changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atac.html#quality-control">Quality control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="differential.html">Differential calling</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="differential.html#method">Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differential.html#output">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command-line reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#flexpeak-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#flexpeak-named-arguments">Named Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#Sub-commands">Sub-commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-callpeak">callpeak</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-tune">tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-qc">qc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-stats">stats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-scan">scan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-diff">diff</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Methods and evaluation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DESIGN.html">FlexPeak — Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#overview">1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#signal-representation">2. Signal representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#background-model">3. Background model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="DESIGN.html#local-background">3.1 Local background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DESIGN.html#depth-aware-background">3.2 Depth-aware background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DESIGN.html#dispersion">3.3 Dispersion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#segmentation">4. Segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#region-testing-and-fdr">5. Region testing and FDR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#sub-peaks-and-nested-output">6. Sub-peaks and nested output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#self-tuning">7. Self-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#differential-calling">8. Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#quality-control">9. Quality control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#implementation-and-performance">10. Implementation and performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#evaluation">11. Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#limitations">12. Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark.html">Benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#loading-signal">Loading signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.load_signal"><code class="docutils literal notranslate"><span class="pre">load_signal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.Coverage"><code class="docutils literal notranslate"><span class="pre">Coverage</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#calling-peaks">Calling peaks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.call_peaks"><code class="docutils literal notranslate"><span class="pre">call_peaks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.CallParams"><code class="docutils literal notranslate"><span class="pre">CallParams</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.preset_params"><code class="docutils literal notranslate"><span class="pre">preset_params()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.BackgroundModel"><code class="docutils literal notranslate"><span class="pre">BackgroundModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#self-tuning-and-scanning">Self-tuning and scanning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.tune"><code class="docutils literal notranslate"><span class="pre">tune()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.TuneResult"><code class="docutils literal notranslate"><span class="pre">TuneResult</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.TuningObjective"><code class="docutils literal notranslate"><span class="pre">TuningObjective</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.scan_file"><code class="docutils literal notranslate"><span class="pre">scan_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.scan_coverage"><code class="docutils literal notranslate"><span class="pre">scan_coverage()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.ScanProfile"><code class="docutils literal notranslate"><span class="pre">ScanProfile</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#call-sets">Call sets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.NestedPeakSet"><code class="docutils literal notranslate"><span class="pre">NestedPeakSet</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.Region"><code class="docutils literal notranslate"><span class="pre">Region</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.SubPeak"><code class="docutils literal notranslate"><span class="pre">SubPeak</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.peaks.read_nested_tsv"><code class="docutils literal notranslate"><span class="pre">read_nested_tsv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#simulation">Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak.simulate.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation and license</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#citing-flexpeak">Citing FlexPeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#package-information">Package information</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">FlexPeak</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Python API</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/helenhuangmath/FlexPeak/blob/main/docs/api.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="python-api">
+<h1>Python API<a class="headerlink" href="#python-api" title="Link to this heading"></a></h1>
+<p>The main functions and classes are importable from the top-level package.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">flexpeak</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_signal</span><span class="p">,</span> <span class="n">call_peaks</span><span class="p">,</span> <span class="n">tune</span><span class="p">,</span> <span class="n">CallParams</span>
+</pre></div>
+</div>
+<section id="loading-signal">
+<h2>Loading signal<a class="headerlink" href="#loading-signal" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="flexpeak.load_signal">
+<span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">load_signal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">primary_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/io/load.html#load_signal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.load_signal" title="Link to this definition"></a></dt>
+<dd><p>Load BAM/CRAM or bigWig into a <a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.Coverage"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coverage</span></code></a>, with on-disk caching.</p>
+<p>The cache is what makes re-running with different parameters, and the
+runtime tuning sweep, effectively free – the source file is parsed once.</p>
+<p>With no <code class="docutils literal notranslate"><span class="pre">chroms</span></code> given, only the assembled chromosomes are loaded
+(<code class="xref py py-func docutils literal notranslate"><span class="pre">primary_chromosomes()</span></code>); <code class="docutils literal notranslate"><span class="pre">primary_only=False</span></code> loads every
+sequence in the file except the mitochondrion and EBV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bin_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>chroms</strong> (<em>Sequence</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>fmt</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>cache</strong> (<em>bool</em>)</p></li>
+<li><p><strong>primary_only</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="flexpeak.Coverage">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">Coverage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chrom_sizes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source=''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_count=True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_fragments=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fragment_length=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meta=&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/signal/coverage.html#Coverage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.Coverage" title="Link to this definition"></a></dt>
+<dd><p>Binned signal for one sample.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bins</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>ndarray</em><em>]</em>)</p></li>
+<li><p><strong>bin_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>chrom_sizes</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>source</strong> (<em>str</em>)</p></li>
+<li><p><strong>is_count</strong> (<em>bool</em>)</p></li>
+<li><p><strong>n_fragments</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>fragment_length</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>meta</strong> (<em>Dict</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="flexpeak.Coverage.bins">
+<span class="sig-name descname"><span class="pre">bins</span></span><a class="headerlink" href="#flexpeak.Coverage.bins" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>per-chromosome float32 arrays of binned signal</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="flexpeak.Coverage.bin_size">
+<span class="sig-name descname"><span class="pre">bin_size</span></span><a class="headerlink" href="#flexpeak.Coverage.bin_size" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bp per bin</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="flexpeak.Coverage.chrom_sizes">
+<span class="sig-name descname"><span class="pre">chrom_sizes</span></span><a class="headerlink" href="#flexpeak.Coverage.chrom_sizes" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>full chromosome lengths in bp</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="flexpeak.Coverage.source">
+<span class="sig-name descname"><span class="pre">source</span></span><a class="headerlink" href="#flexpeak.Coverage.source" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>provenance string, echoed into output headers</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="flexpeak.Coverage.is_count">
+<span class="sig-name descname"><span class="pre">is_count</span></span><a class="headerlink" href="#flexpeak.Coverage.is_count" title="Link to this definition"></a></dt>
+<dd><p>already-normalised score (bigWig).  Statistical testing requires counts;
+bigWig input is rescaled to pseudo-counts on load, and this flag records
+that the result is approximate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if values are fragment counts (BAM), False if they are an</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.Coverage.subset">
+<span class="sig-name descname"><span class="pre">subset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chroms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/signal/coverage.html#Coverage.subset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.Coverage.subset" title="Link to this definition"></a></dt>
+<dd><p>Restrict to a chromosome subset – the basis of fast tuning (section 7.5).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>chroms</strong> (<em>Iterable</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.Coverage.rebin">
+<span class="sig-name descname"><span class="pre">rebin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bin_size</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/signal/coverage.html#Coverage.rebin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.Coverage.rebin" title="Link to this definition"></a></dt>
+<dd><p>Coarsen to a larger bin size (must be an integer multiple).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bin_size</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.Coverage.thin">
+<span class="sig-name descname"><span class="pre">thin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fraction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/signal/coverage.html#Coverage.thin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.Coverage.thin" title="Link to this definition"></a></dt>
+<dd><p>Binomial thinning: a depth-subsampled copy of this sample.</p>
+<p>This is what makes the corpus-free tuner possible (DESIGN.md 7): every
+library is deeper than a subsample of itself, so a degraded copy can
+stand in for a shallower experiment without any external reference.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fraction</strong> (<em>float</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.Coverage.split">
+<span class="sig-name descname"><span class="pre">split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/signal/coverage.html#Coverage.split"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.Coverage.split" title="Link to this definition"></a></dt>
+<dd><p>Two disjoint halves of the reads: <code class="docutils literal notranslate"><span class="pre">(A,</span> <span class="pre">B)</span></code> with <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">==</span> <span class="pre">self</span></code>.</p>
+<p>Each count is split binomially at 1/2, so for Poisson read sampling the
+halves are independent draws of the same underlying signal.  That is
+what lets one half validate calls made on the other (see
+<code class="docutils literal notranslate"><span class="pre">tune.objective</span></code>) – unlike two thinned copies, which share reads.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seed</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Tuple</em>[<a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a>, <a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="calling-peaks">
+<h2>Calling peaks<a class="headerlink" href="#calling-peaks" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="flexpeak.call_peaks">
+<span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">call_peaks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">treatment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'flexpeak'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covariates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blacklist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_details</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">segmentation_cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/caller.html#call_peaks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.call_peaks" title="Link to this definition"></a></dt>
+<dd><p>Call nested peaks on binned coverage.</p>
+<p>Returns a <a class="reference internal" href="#flexpeak.NestedPeakSet" title="flexpeak.NestedPeakSet"><code class="xref py py-class docutils literal notranslate"><span class="pre">NestedPeakSet</span></code></a>, or a <code class="xref py py-class docutils literal notranslate"><span class="pre">CallResult</span></code> if
+<code class="docutils literal notranslate"><span class="pre">return_details</span></code> is set (used by QC and by the tuning sweep).</p>
+<p><code class="docutils literal notranslate"><span class="pre">background</span></code> reuses an already fitted model for this exact treatment,
+control and bin size – the tuning sweep varies nothing the background
+depends on, so refitting it at every grid point is pure waste.</p>
+<p><code class="docutils literal notranslate"><span class="pre">segmentation_cache</span></code> is a dict, owned by the caller, that keeps each
+chromosome’s HMM fit keyed on the settings the fit depends on.  The
+posterior cutoff, <code class="docutils literal notranslate"><span class="pre">min_fold</span></code> and everything downstream of the posterior
+leave the fit unchanged, so a sweep over them fits the HMM once instead of
+at every grid point.  Pass one dict per (treatment, background) pair.</p>
+<p><code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> calls the chromosomes in that many worker processes
+(<code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">0</span></code>: every CPU allocated to this process; <code class="docutils literal notranslate"><span class="pre">None</span></code>/1: serial).  The
+result is identical to the serial call.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>treatment</strong> (<a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a>)</p></li>
+<li><p><strong>control</strong> (<a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>params</strong> (<a class="reference internal" href="#flexpeak.CallParams" title="flexpeak.caller.CallParams"><em>CallParams</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>covariates</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>ndarray</em><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>blacklist</strong> (<em>Sequence</em><em>[</em><em>Tuple</em><em>[</em><em>str</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>return_details</strong> (<em>bool</em>)</p></li>
+<li><p><strong>background</strong> (<a class="reference internal" href="#flexpeak.BackgroundModel" title="flexpeak.background.nb.BackgroundModel"><em>BackgroundModel</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>segmentation_cache</strong> (<em>Dict</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="flexpeak.CallParams">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">CallParams</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bin_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1000,</span> <span class="pre">5000,</span> <span class="pre">10000)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandwidths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(50,</span> <span class="pre">150,</span> <span class="pre">500,</span> <span class="pre">1500,</span> <span class="pre">5000)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">posterior_cutoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_gap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gap_fold_fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_fold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qvalue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fdr_scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'genome'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_persistence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subpeak_descent_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subpeak_vs_domain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subpeak_domain_z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subpeak_domain_min_candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_subpeak_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">call_subpeaks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">domain_min_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background_model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'nb'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hmm_stay_background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.995</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hmm_stay_enriched</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.98</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background_exclude_fold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background_exclude_iters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dispersion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">segment_dispersion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background_depth_aware</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background_robust_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weak_domain_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weak_domain_min_fold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background_exclude_smooth_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hmm_fit_fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hmm_fit_state_dispersion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">segment_bin_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dwell_from_autocorrelation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">segment_bins_per_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_segment_bin_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dwell</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_windows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1000,</span> <span class="pre">5000,</span> <span class="pre">10000)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_pass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_max_segment_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_min_fold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_gap_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_test_window_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_scales</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'flank'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">domain_residual_share</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_flank_factors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(10.0,</span> <span class="pre">50.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_min_flank_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_floor_fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_dispersion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'clipped'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focal_fdr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pooled'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/caller.html#CallParams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.CallParams" title="Link to this definition"></a></dt>
+<dd><p>Everything that controls a call.  Serialised into every output header.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bin_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>windows</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>bandwidths</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>posterior_cutoff</strong> (<em>float</em>)</p></li>
+<li><p><strong>min_width</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_gap</strong> (<em>int</em>)</p></li>
+<li><p><strong>gap_fold_fraction</strong> (<em>float</em>)</p></li>
+<li><p><strong>min_fold</strong> (<em>float</em>)</p></li>
+<li><p><strong>qvalue</strong> (<em>float</em>)</p></li>
+<li><p><strong>fdr_scope</strong> (<em>str</em>)</p></li>
+<li><p><strong>min_persistence</strong> (<em>int</em>)</p></li>
+<li><p><strong>subpeak_descent_level</strong> (<em>int</em>)</p></li>
+<li><p><strong>subpeak_vs_domain</strong> (<em>bool</em>)</p></li>
+<li><p><strong>subpeak_domain_z</strong> (<em>float</em>)</p></li>
+<li><p><strong>subpeak_domain_min_candidates</strong> (<em>int</em>)</p></li>
+<li><p><strong>min_subpeak_width</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>call_subpeaks</strong> (<em>bool</em>)</p></li>
+<li><p><strong>domain_min_width</strong> (<em>int</em>)</p></li>
+<li><p><strong>background_model</strong> (<em>str</em>)</p></li>
+<li><p><strong>boundary_fraction</strong> (<em>float</em>)</p></li>
+<li><p><strong>hmm_stay_background</strong> (<em>float</em>)</p></li>
+<li><p><strong>hmm_stay_enriched</strong> (<em>float</em>)</p></li>
+<li><p><strong>background_exclude_fold</strong> (<em>float</em>)</p></li>
+<li><p><strong>background_exclude_iters</strong> (<em>int</em>)</p></li>
+<li><p><strong>dispersion</strong> (<em>Tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>segment_dispersion</strong> (<em>Tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>max_width</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>background_depth_aware</strong> (<em>bool</em>)</p></li>
+<li><p><strong>background_robust_start</strong> (<em>bool</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>weak_domain_bp</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>weak_domain_min_fold</strong> (<em>float</em>)</p></li>
+<li><p><strong>background_exclude_smooth_bp</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>hmm_fit_fraction</strong> (<em>float</em>)</p></li>
+<li><p><strong>hmm_fit_state_dispersion</strong> (<em>bool</em>)</p></li>
+<li><p><strong>segment_bin_size</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>dwell_from_autocorrelation</strong> (<em>bool</em>)</p></li>
+<li><p><strong>segment_bins_per_scale</strong> (<em>int</em>)</p></li>
+<li><p><strong>min_segment_bin_bp</strong> (<em>int</em>)</p></li>
+<li><p><strong>max_dwell</strong> (<em>int</em>)</p></li>
+<li><p><strong>focal_windows</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>focal_pass</strong> (<em>bool</em>)</p></li>
+<li><p><strong>focal_max_segment_bp</strong> (<em>int</em>)</p></li>
+<li><p><strong>focal_min_fold</strong> (<em>float</em>)</p></li>
+<li><p><strong>focal_gap_bins</strong> (<em>int</em>)</p></li>
+<li><p><strong>focal_test_window_bp</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>focal_scales</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>focal_background</strong> (<em>str</em>)</p></li>
+<li><p><strong>domain_residual_share</strong> (<em>float</em>)</p></li>
+<li><p><strong>focal_flank_factors</strong> (<em>Tuple</em><em>[</em><em>float</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>focal_min_flank_bp</strong> (<em>int</em>)</p></li>
+<li><p><strong>focal_floor_fraction</strong> (<em>float</em>)</p></li>
+<li><p><strong>focal_dispersion</strong> (<em>str</em>)</p></li>
+<li><p><strong>focal_fdr</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="flexpeak.preset_params">
+<span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">preset_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">overrides</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/caller.html#preset_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.preset_params" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.CallParams" title="flexpeak.caller.CallParams"><em>CallParams</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="flexpeak.BackgroundModel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">BackgroundModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">used_control</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covariate_coef=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">autocorr_inflation=1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meta=&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/background/nb.html#BackgroundModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.BackgroundModel" title="Link to this definition"></a></dt>
+<dd><p>Per-bin expected background <code class="docutils literal notranslate"><span class="pre">mu</span></code> plus a mean-dispersion trend.</p>
+<p>Fitted per chromosome but with a genome-wide dispersion trend, so sparse
+chromosomes borrow strength from the whole genome.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mu</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>ndarray</em><em>]</em>)</p></li>
+<li><p><strong>a0</strong> (<em>float</em>)</p></li>
+<li><p><strong>a1</strong> (<em>float</em>)</p></li>
+<li><p><strong>genome_mean</strong> (<em>float</em>)</p></li>
+<li><p><strong>windows</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>used_control</strong> (<em>bool</em>)</p></li>
+<li><p><strong>covariate_coef</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>autocorr_inflation</strong> (<em>float</em>)</p></li>
+<li><p><strong>meta</strong> (<em>Dict</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.BackgroundModel.fit">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">treatment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1000,</span> <span class="pre">5000,</span> <span class="pre">10000)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covariates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_fold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_iters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_smooth_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">robust_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth_aware</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/background/nb.html#BackgroundModel.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.BackgroundModel.fit" title="Link to this definition"></a></dt>
+<dd><p>Fit the background.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>control</strong> (<em>matched input/IgG.  Optional by design -- no-control mode is</em>) – first class, because most CUT&amp;Tag data has no matched input
+(DESIGN.md section 3).</p></li>
+<li><p><strong>covariates</strong> (<code class="docutils literal notranslate"><span class="pre">{chrom:</span> <span class="pre">{name:</span> <span class="pre">array}}</span></code> aligned to the treatment bins,) – e.g. mappability or GC.  Fitted by log-linear regression on
+background bins and applied multiplicatively.</p></li>
+<li><p><strong>depth_aware</strong> (<em>size the windows and the signal exclusion by the</em>) – fragments they hold (<code class="docutils literal notranslate"><span class="pre">effective_windows</span></code>, <code class="docutils literal notranslate"><span class="pre">_signal_threshold</span></code>)
+when the track is a fragment pileup of known depth.  Off restores
+the windows and the plain fold rule exactly as given (ablation).</p></li>
+<li><p><strong>n_jobs</strong> (worker processes, one chromosome each (<code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">0</span></code>: every CPU) – allocated to this process; None/1: serial).</p></li>
+<li><p><strong>treatment</strong> (<a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a>)</p></li>
+<li><p><strong>windows</strong> (<em>Sequence</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>min_mu</strong> (<em>float</em>)</p></li>
+<li><p><strong>exclude_fold</strong> (<em>float</em>)</p></li>
+<li><p><strong>exclude_iters</strong> (<em>int</em>)</p></li>
+<li><p><strong>exclude_smooth_bp</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>robust_start</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.BackgroundModel" title="flexpeak.background.nb.BackgroundModel"><em>BackgroundModel</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="self-tuning-and-scanning">
+<h2>Self-tuning and scanning<a class="headerlink" href="#self-tuning-and-scanning" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="flexpeak.tune">
+<span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">tune</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">treatment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_chroms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seeds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replicates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">search</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replicate_split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_largest</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/tune/sweep.html#tune"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.tune" title="Link to this definition"></a></dt>
+<dd><p>Sweep parameters on a chromosome subset and return the plateau setting.</p>
+<p><code class="docutils literal notranslate"><span class="pre">seeds</span></code> gives one random read split per seed; more splits average out the
+split’s own noise at a cost of two calls per split per grid point.</p>
+<p>With two or more <code class="docutils literal notranslate"><span class="pre">replicates</span></code> and <code class="docutils literal notranslate"><span class="pre">replicate_split</span></code> the halves are
+replicate groups instead of read splits (see <code class="docutils literal notranslate"><span class="pre">replicate_halves</span></code>); the
+stability term is then agreement between independent replicates.</p>
+<p><code class="docutils literal notranslate"><span class="pre">search</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;grid&quot;</span></code> evaluates every combination; <code class="docutils literal notranslate"><span class="pre">&quot;coordinate&quot;</span></code> sweeps
+one axis at a time with the others held at their current best (two
+passes), which costs the sum of the axis lengths rather than their
+product and is what lets the grid include the structural settings –
+gap merging, the focal floor, the weak-domain pass – at the price of
+the old 4-point grid.  <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>: grid up to 8 points, else coordinate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>treatment</strong> (<a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a>)</p></li>
+<li><p><strong>control</strong> (<a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>base</strong> (<a class="reference internal" href="#flexpeak.CallParams" title="flexpeak.caller.CallParams"><em>CallParams</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>grid</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Sequence</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>chroms</strong> (<em>Sequence</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>n_chroms</strong> (<em>int</em>)</p></li>
+<li><p><strong>seeds</strong> (<em>Sequence</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>replicates</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>objective</strong> (<a class="reference internal" href="#flexpeak.TuningObjective" title="flexpeak.tune.objective.TuningObjective"><em>TuningObjective</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>tolerance</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_points</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>)</p></li>
+<li><p><strong>search</strong> (<em>str</em>)</p></li>
+<li><p><strong>replicate_split</strong> (<em>bool</em>)</p></li>
+<li><p><strong>skip_largest</strong> (<em>bool</em>)</p></li>
+<li><p><strong>windows</strong> (<em>Sequence</em><em>[</em><em>Tuple</em><em>[</em><em>str</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.TuneResult" title="flexpeak.tune.sweep.TuneResult"><em>TuneResult</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="flexpeak.TuneResult">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">TuneResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params:</span> <span class="pre">'CallParams'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score:</span> <span class="pre">'ObjectiveScore'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">curve:</span> <span class="pre">'List[Tuple[Dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ObjectiveScore]]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroms:</span> <span class="pre">'List[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stable:</span> <span class="pre">'bool'</span> <span class="pre">=</span> <span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notes:</span> <span class="pre">'List[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/tune/sweep.html#TuneResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.TuneResult" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params</strong> (<a class="reference internal" href="#flexpeak.CallParams" title="flexpeak.caller.CallParams"><em>CallParams</em></a>)</p></li>
+<li><p><strong>score</strong> (<em>ObjectiveScore</em>)</p></li>
+<li><p><strong>curve</strong> (<em>List</em><em>[</em><em>Tuple</em><em>[</em><em>Dict</em><em>, </em><em>ObjectiveScore</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>chroms</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>stable</strong> (<em>bool</em>)</p></li>
+<li><p><strong>notes</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.TuneResult.report">
+<span class="sig-name descname"><span class="pre">report</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/tune/sweep.html#TuneResult.report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.TuneResult.report" title="Link to this definition"></a></dt>
+<dd><p>Human-readable summary – this is what makes the tuner auditable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="flexpeak.TuningObjective">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">TuningObjective</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">heldout_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stability_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reproducibility_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">territory_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_territory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_territory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.35</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_regions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/tune/objective.html#TuningObjective"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.TuningObjective" title="Link to this definition"></a></dt>
+<dd><p>Weighted objective over a parameter setting’s calls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>heldout_weight</strong> (<em>float</em>)</p></li>
+<li><p><strong>stability_weight</strong> (<em>float</em>)</p></li>
+<li><p><strong>reproducibility_weight</strong> (<em>float</em>)</p></li>
+<li><p><strong>territory_weight</strong> (<em>float</em>)</p></li>
+<li><p><strong>target_territory</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_territory</strong> (<em>float</em>)</p></li>
+<li><p><strong>min_regions</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="flexpeak.scan_file">
+<span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">scan_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_sizes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(10,</span> <span class="pre">25,</span> <span class="pre">50)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chrom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1000,</span> <span class="pre">5000)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_windows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">load_kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/scan.html#scan_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.scan_file" title="Link to this definition"></a></dt>
+<dd><p>Scan a BAM/bigWig at the GCD of the bin sizes.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">n_windows</span></code> stratified windows (<code class="docutils literal notranslate"><span class="pre">plan_scan_windows</span></code>), read
+directly – only the windowed bases are touched, so a six-chromosome scan
+reads the same 60 Mb the one-chromosome scan did.  <code class="docutils literal notranslate"><span class="pre">chrom</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">n_windows=1</span></code>) scans one chromosome as before.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bin_sizes</strong> (<em>Sequence</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>chrom</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>n_sd</strong> (<em>float</em>)</p></li>
+<li><p><strong>smooth_bp</strong> (<em>Sequence</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>cache</strong> (<em>bool</em>)</p></li>
+<li><p><strong>max_bp</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_windows</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.ScanProfile" title="flexpeak.scan.ScanProfile"><em>ScanProfile</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="flexpeak.scan_coverage">
+<span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">scan_coverage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cov</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_sizes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(10,</span> <span class="pre">25,</span> <span class="pre">50)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chrom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smooth_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1000,</span> <span class="pre">5000)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_bp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_windows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/scan.html#scan_coverage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.scan_coverage" title="Link to this definition"></a></dt>
+<dd><p>Profile an already-loaded coverage at several bin sizes.</p>
+<p><code class="docutils literal notranslate"><span class="pre">chrom</span></code> profiles one window of that chromosome (<code class="docutils literal notranslate"><span class="pre">scan_window</span></code>);
+otherwise <code class="docutils literal notranslate"><span class="pre">n_windows</span></code> stratified windows over the loaded chromosomes
+(<code class="docutils literal notranslate"><span class="pre">plan_scan_windows</span></code>), <code class="docutils literal notranslate"><span class="pre">max_bp</span></code> in total.  <code class="docutils literal notranslate"><span class="pre">cov</span></code> must be binned at a
+divisor of every requested bin size (load at their GCD).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cov</strong> (<a class="reference internal" href="#flexpeak.Coverage" title="flexpeak.signal.coverage.Coverage"><em>Coverage</em></a>)</p></li>
+<li><p><strong>bin_sizes</strong> (<em>Sequence</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>chrom</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>n_sd</strong> (<em>float</em>)</p></li>
+<li><p><strong>smooth_bp</strong> (<em>Sequence</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>max_bp</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_windows</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.ScanProfile" title="flexpeak.scan.ScanProfile"><em>ScanProfile</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="flexpeak.ScanProfile">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">ScanProfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chrom:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chrom_size:</span> <span class="pre">'int'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sd:</span> <span class="pre">'float'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_count:</span> <span class="pre">'bool'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiles:</span> <span class="pre">'Dict[int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">BinProfile]'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elapsed_s:</span> <span class="pre">'float'</span> <span class="pre">=</span> <span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window:</span> <span class="pre">'Tuple[int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">int]'</span> <span class="pre">=</span> <span class="pre">(0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regions:</span> <span class="pre">'List[Tuple[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">int]]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_votes:</span> <span class="pre">'List[Tuple[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bool]]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/scan.html#ScanProfile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.ScanProfile" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chrom</strong> (<em>str</em>)</p></li>
+<li><p><strong>chrom_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>source</strong> (<em>str</em>)</p></li>
+<li><p><strong>n_sd</strong> (<em>float</em>)</p></li>
+<li><p><strong>is_count</strong> (<em>bool</em>)</p></li>
+<li><p><strong>profiles</strong> (<em>Dict</em><em>[</em><em>int</em><em>, </em><em>BinProfile</em><em>]</em>)</p></li>
+<li><p><strong>elapsed_s</strong> (<em>float</em>)</p></li>
+<li><p><strong>window</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>regions</strong> (<em>List</em><em>[</em><em>Tuple</em><em>[</em><em>str</em><em>, </em><em>int</em><em>, </em><em>int</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>window_votes</strong> (<em>List</em><em>[</em><em>Tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>, </em><em>bool</em><em>]</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="call-sets">
+<h2>Call sets<a class="headerlink" href="#call-sets" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">NestedPeakSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">regions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chrom_sizes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet" title="Link to this definition"></a></dt>
+<dd><p>An ordered collection of Regions plus the parameters that produced them.</p>
+<p>Every output format in FlexPeak is a projection of this object, so a tool
+that only understands narrowPeak still gets sensible results.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>regions</strong> (<em>Optional</em><em>[</em><em>Sequence</em><em>[</em><a class="reference internal" href="#flexpeak.Region" title="flexpeak.Region"><em>Region</em></a><em>]</em><em>]</em>)</p></li>
+<li><p><strong>params</strong> (<em>Optional</em><em>[</em><em>Dict</em><em>]</em>)</p></li>
+<li><p><strong>chrom_sizes</strong> (<em>Optional</em><em>[</em><em>Dict</em><em>[</em><em>str</em><em>, </em><em>int</em><em>]</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.total_bp">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">total_bp</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#flexpeak.NestedPeakSet.total_bp" title="Link to this definition"></a></dt>
+<dd><p>Total genomic territory covered. The denominator of the over-merge check.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.filter">
+<span class="sig-name descname"><span class="pre">filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_qvalue_score</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_fold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.filter" title="Link to this definition"></a></dt>
+<dd><p>Return a new set keeping regions passing all thresholds.</p>
+<p><code class="docutils literal notranslate"><span class="pre">min_qvalue_score</span></code> is on the -log10(q) scale, so 2.0 means q &lt;= 0.01.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>min_qvalue_score</strong> (<em>float</em>)</p></li>
+<li><p><strong>min_width</strong> (<em>int</em>)</p></li>
+<li><p><strong>min_fold</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.NestedPeakSet" title="flexpeak.peaks.NestedPeakSet"><em>NestedPeakSet</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.exclude">
+<span class="sig-name descname"><span class="pre">exclude</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">intervals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_overlap_frac</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.exclude"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.exclude" title="Link to this definition"></a></dt>
+<dd><p>Drop regions overlapping <code class="docutils literal notranslate"><span class="pre">intervals</span></code> – blacklist filtering.</p>
+<p><code class="docutils literal notranslate"><span class="pre">min_overlap_frac=0</span></code> drops a region on any overlap at all, which is
+what ENCODE’s own pipelines do (<code class="docutils literal notranslate"><span class="pre">bedtools</span> <span class="pre">intersect</span> <span class="pre">-v</span></code>): an artefact
+region contaminates the whole call it sits in, and a partly-artefactual
+peak is not worth trying to rescue by trimming.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>intervals</strong> (<em>Sequence</em><em>[</em><em>tuple</em><em>]</em>)</p></li>
+<li><p><strong>min_overlap_frac</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.NestedPeakSet" title="flexpeak.peaks.NestedPeakSet"><em>NestedPeakSet</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.name_all">
+<span class="sig-name descname"><span class="pre">name_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'flexpeak'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.name_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.name_all" title="Link to this definition"></a></dt>
+<dd><p>Assign stable hierarchical names: <code class="docutils literal notranslate"><span class="pre">prefix_00001</span></code> / <code class="docutils literal notranslate"><span class="pre">prefix_00001.2</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>prefix</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#flexpeak.NestedPeakSet" title="flexpeak.peaks.NestedPeakSet"><em>NestedPeakSet</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.to_narrowpeak">
+<span class="sig-name descname"><span class="pre">to_narrowpeak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.to_narrowpeak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.to_narrowpeak" title="Link to this definition"></a></dt>
+<dd><p>ENCODE narrowPeak: one line per sub-peak (or per region if it has none).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.to_broadpeak">
+<span class="sig-name descname"><span class="pre">to_broadpeak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.to_broadpeak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.to_broadpeak" title="Link to this definition"></a></dt>
+<dd><p>ENCODE broadPeak: one line per region (domain or standalone peak).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.to_bed12">
+<span class="sig-name descname"><span class="pre">to_bed12</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.to_bed12"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.to_bed12" title="Link to this definition"></a></dt>
+<dd><p>BED12 where each block is a sub-peak – renders the nesting in IGV/UCSC.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.to_nested_tsv">
+<span class="sig-name descname"><span class="pre">to_nested_tsv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.to_nested_tsv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.to_nested_tsv" title="Link to this definition"></a></dt>
+<dd><p>Native format: parent/child link preserved explicitly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.write_all">
+<span class="sig-name descname"><span class="pre">write_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.write_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.write_all" title="Link to this definition"></a></dt>
+<dd><p>Write every projection, MACS-style, and return the paths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>prefix</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Dict</em>[str, str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="flexpeak.NestedPeakSet.jaccard">
+<span class="sig-name descname"><span class="pre">jaccard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.jaccard"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.jaccard" title="Link to this definition"></a></dt>
+<dd><p>Base-pair Jaccard against another set. Used by the tuning objective.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#flexpeak.NestedPeakSet" title="flexpeak.peaks.NestedPeakSet"><em>NestedPeakSet</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="flexpeak.Region">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">Region</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chrom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind='peak'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_log10_p=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_log10_q=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold_enrichment=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean_posterior=0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subpeaks=&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name=''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source='hmm'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#Region"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.Region" title="Link to this definition"></a></dt>
+<dd><p>One called enriched interval, possibly containing sub-peaks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chrom</strong> (<em>str</em>)</p></li>
+<li><p><strong>start</strong> (<em>int</em>)</p></li>
+<li><p><strong>end</strong> (<em>int</em>)</p></li>
+<li><p><strong>kind</strong> (<em>str</em>)</p></li>
+<li><p><strong>score</strong> (<em>float</em>)</p></li>
+<li><p><strong>neg_log10_p</strong> (<em>float</em>)</p></li>
+<li><p><strong>neg_log10_q</strong> (<em>float</em>)</p></li>
+<li><p><strong>fold_enrichment</strong> (<em>float</em>)</p></li>
+<li><p><strong>mean_posterior</strong> (<em>float</em>)</p></li>
+<li><p><strong>subpeaks</strong> (<em>List</em><em>[</em><a class="reference internal" href="#flexpeak.SubPeak" title="flexpeak.peaks.SubPeak"><em>SubPeak</em></a><em>]</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>source</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="flexpeak.SubPeak">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">SubPeak</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chrom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">summit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_log10_p</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_log10_q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fold_enrichment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">persistence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#SubPeak"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.SubPeak" title="Link to this definition"></a></dt>
+<dd><p>A focal maximum inside (or coincident with) a Region.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chrom</strong> (<em>str</em>)</p></li>
+<li><p><strong>start</strong> (<em>int</em>)</p></li>
+<li><p><strong>end</strong> (<em>int</em>)</p></li>
+<li><p><strong>summit</strong> (<em>int</em>)</p></li>
+<li><p><strong>score</strong> (<em>float</em>)</p></li>
+<li><p><strong>neg_log10_p</strong> (<em>float</em>)</p></li>
+<li><p><strong>neg_log10_q</strong> (<em>float</em>)</p></li>
+<li><p><strong>fold_enrichment</strong> (<em>float</em>)</p></li>
+<li><p><strong>persistence</strong> (<em>int</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="flexpeak.peaks.read_nested_tsv">
+<span class="sig-prename descclassname"><span class="pre">flexpeak.peaks.</span></span><span class="sig-name descname"><span class="pre">read_nested_tsv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#read_nested_tsv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.peaks.read_nested_tsv" title="Link to this definition"></a></dt>
+<dd><p>Read back a file written by <code class="xref py py-meth docutils literal notranslate"><span class="pre">NestedPeakSet.to_nested_tsv()</span></code>.</p>
+<p>The nested TSV is the only projection that preserves the parent/child link,
+so it is the only one that round-trips.  This exists so QC and figures can
+be re-run against a call set months later without re-calling peaks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#flexpeak.NestedPeakSet" title="flexpeak.peaks.NestedPeakSet"><em>NestedPeakSet</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="simulation">
+<h2>Simulation<a class="headerlink" href="#simulation" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="flexpeak.simulate.simulate">
+<span class="sig-prename descclassname"><span class="pre">flexpeak.simulate.</span></span><span class="sig-name descname"><span class="pre">simulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chrom_sizes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dispersion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_narrow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_broad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_mixed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">narrow_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">600</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">broad_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">narrow_fold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">broad_fold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixed_subpeak_fold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subpeaks_per_domain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drift_sd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.35</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/simulate.html#simulate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.simulate.simulate" title="Link to this definition"></a></dt>
+<dd><p>Generate a treatment/control pair with known truth.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dispersion</strong> (<em>NB dispersion</em><em> of </em><em>the background.  0 gives Poisson noise; the</em>) – default is a realistically overdispersed library.  Raising it is how the
+“low quality data” scenario is simulated.</p></li>
+<li><p><strong>depth_factor</strong> (<em>multiplies all signal</em><em>, </em><em>simulating sequencing depth.</em>)</p></li>
+<li><p><strong>drift_sd</strong> (<em>relative amplitude</em><em> of </em><em>the slow baseline drift shared by</em>) – treatment and control (0.35 is deliberately harsh: a swell of that
+size at a 2% chromosome scale is what the local background has to
+survive).</p></li>
+<li><p><strong>chrom_sizes</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>int</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>bin_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>background_level</strong> (<em>float</em>)</p></li>
+<li><p><strong>n_narrow</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_broad</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_mixed</strong> (<em>int</em>)</p></li>
+<li><p><strong>narrow_width</strong> (<em>int</em>)</p></li>
+<li><p><strong>broad_width</strong> (<em>int</em>)</p></li>
+<li><p><strong>narrow_fold</strong> (<em>float</em>)</p></li>
+<li><p><strong>broad_fold</strong> (<em>float</em>)</p></li>
+<li><p><strong>mixed_subpeak_fold</strong> (<em>float</em>)</p></li>
+<li><p><strong>subpeaks_per_domain</strong> (<em>int</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>SimulatedDataset</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="benchmark.html" class="btn btn-neutral float-left" title="Benchmark" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="citation.html" class="btn btn-neutral float-right" title="Citation and license" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Hua Huang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

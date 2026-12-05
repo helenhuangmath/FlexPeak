@@ -1,0 +1,709 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>flexpeak.simulate &mdash; FlexPeak 1.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=abce92b8" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FlexPeak
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#conda-environment">Conda environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify-the-installation">Verify the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#chip-seq-with-an-input-control">ChIP-seq with an input control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#cut-run-or-cut-tag-without-a-control">CUT&amp;RUN or CUT&amp;Tag without a control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#from-a-bigwig-with-a-preset">From a bigWig, with a preset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#several-workers-an-exclusion-list-and-the-qc-page">Several workers, an exclusion list and the QC page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#atac-seq">ATAC-seq</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#what-a-run-writes">What a run writes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#from-python">From Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../TUTORIAL.html">Tutorial: A Tiny Reproducible FlexPeak Run</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../TUTORIAL.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../TUTORIAL.html#run">Run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../TUTORIAL.html#inspect-qc">Inspect QC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../commands.html">Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../commands.html#callpeak">callpeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../commands.html#scan">scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../commands.html#diff">diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../commands.html#tune">tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../commands.html#qc">qc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../commands.html#stats">stats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../input_output.html">Input and output</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../input_output.html#input">Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../input_output.html#call-set">Call set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../input_output.html#quality-control-report">Quality-control report</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../parameters.html">Parameters and presets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../parameters.html#main-options-of-callpeak">Main options of <code class="docutils literal notranslate"><span class="pre">callpeak</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parameters.html#presets">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parameters.html#low-depth-libraries">Low-depth libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parameters.html#parallel-execution">Parallel execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../atac.html">ATAC-seq</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../atac.html#what-the-preset-changes">What the preset changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../atac.html#quality-control">Quality control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../differential.html">Differential calling</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../differential.html#method">Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../differential.html#output">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command-line reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#flexpeak-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#flexpeak-named-arguments">Named Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#Sub-commands">Sub-commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cli.html#flexpeak-callpeak">callpeak</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cli.html#flexpeak-tune">tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cli.html#flexpeak-qc">qc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cli.html#flexpeak-stats">stats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cli.html#flexpeak-scan">scan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../cli.html#flexpeak-diff">diff</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Methods and evaluation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../DESIGN.html">FlexPeak — Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#overview">1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#signal-representation">2. Signal representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#background-model">3. Background model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../DESIGN.html#local-background">3.1 Local background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../DESIGN.html#depth-aware-background">3.2 Depth-aware background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../DESIGN.html#dispersion">3.3 Dispersion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#segmentation">4. Segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#region-testing-and-fdr">5. Region testing and FDR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#sub-peaks-and-nested-output">6. Sub-peaks and nested output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#self-tuning">7. Self-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#differential-calling">8. Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#quality-control">9. Quality control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#implementation-and-performance">10. Implementation and performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#evaluation">11. Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DESIGN.html#limitations">12. Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../benchmark.html">Benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../benchmark.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../benchmark.html#limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#loading-signal">Loading signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.load_signal"><code class="docutils literal notranslate"><span class="pre">load_signal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.Coverage"><code class="docutils literal notranslate"><span class="pre">Coverage</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#calling-peaks">Calling peaks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.call_peaks"><code class="docutils literal notranslate"><span class="pre">call_peaks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.CallParams"><code class="docutils literal notranslate"><span class="pre">CallParams</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.preset_params"><code class="docutils literal notranslate"><span class="pre">preset_params()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.BackgroundModel"><code class="docutils literal notranslate"><span class="pre">BackgroundModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#self-tuning-and-scanning">Self-tuning and scanning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.tune"><code class="docutils literal notranslate"><span class="pre">tune()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.TuneResult"><code class="docutils literal notranslate"><span class="pre">TuneResult</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.TuningObjective"><code class="docutils literal notranslate"><span class="pre">TuningObjective</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.scan_file"><code class="docutils literal notranslate"><span class="pre">scan_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.scan_coverage"><code class="docutils literal notranslate"><span class="pre">scan_coverage()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.ScanProfile"><code class="docutils literal notranslate"><span class="pre">ScanProfile</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#call-sets">Call sets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.NestedPeakSet"><code class="docutils literal notranslate"><span class="pre">NestedPeakSet</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.Region"><code class="docutils literal notranslate"><span class="pre">Region</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.SubPeak"><code class="docutils literal notranslate"><span class="pre">SubPeak</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.peaks.read_nested_tsv"><code class="docutils literal notranslate"><span class="pre">read_nested_tsv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#simulation">Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#flexpeak.simulate.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../citation.html">Citation and license</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../citation.html#citing-flexpeak">Citing FlexPeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../citation.html#support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../citation.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../citation.html#package-information">Package information</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FlexPeak</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">flexpeak.simulate</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for flexpeak.simulate</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Synthetic ChIP-like data with known ground truth.</span>
+
+<span class="sd">Used by the test suite and by the worked examples.  It is also the seed of the</span>
+<span class="sd">evaluation harness (DESIGN.md section 11): a simulator where truth is known</span>
+<span class="sd">exactly is the only place where precision and recall are unambiguous, so it is</span>
+<span class="sd">the right place to catch regressions before touching real data.</span>
+
+<span class="sd">Three region types are generated, matching the three cases the caller must</span>
+<span class="sd">handle without being told which it is looking at:</span>
+
+<span class="sd">  narrow  focal peaks, a few hundred bp                  (TF / H3K4me3-like)</span>
+<span class="sd">  broad   wide low-amplitude domains                     (H3K27me3-like)</span>
+<span class="sd">  mixed   a broad domain containing focal sub-peaks      (H3K9me3-like)</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.signal.coverage</span><span class="w"> </span><span class="kn">import</span> <span class="n">Coverage</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"TruthRegion"</span><span class="p">,</span> <span class="s2">"SimulatedDataset"</span><span class="p">,</span> <span class="s2">"simulate"</span><span class="p">,</span> <span class="s2">"write_bam"</span><span class="p">,</span> <span class="s2">"write_bigwig"</span><span class="p">,</span>
+           <span class="s2">"DiffTruth"</span><span class="p">,</span> <span class="s2">"SimulatedDifferential"</span><span class="p">,</span> <span class="s2">"simulate_differential"</span><span class="p">]</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TruthRegion</span><span class="p">:</span>
+    <span class="n">chrom</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># "narrow" | "broad" | "mixed"</span>
+    <span class="n">fold</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">subpeaks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""(start, end, summit) of focal maxima inside a mixed domain."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">width</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimulatedDataset</span><span class="p">:</span>
+    <span class="n">treatment</span><span class="p">:</span> <span class="n">Coverage</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">Coverage</span>
+    <span class="n">truth</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">TruthRegion</span><span class="p">]</span>
+    <span class="n">profile</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""Noise-free expected signal, for debugging and for plotting."""</span>
+    <span class="n">params</span><span class="p">:</span> <span class="n">Dict</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">truth_intervals</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="n">r</span><span class="o">.</span><span class="n">chrom</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">end</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">truth</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">subpeak_intervals</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="n">r</span><span class="o">.</span><span class="n">chrom</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">truth</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">subpeaks</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_gauss</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">center</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">sigma</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="simulate">
+<a class="viewcode-back" href="../../api.html#flexpeak.simulate.simulate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span>
+    <span class="n">chrom_sizes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">25</span><span class="p">,</span>
+    <span class="n">background_level</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">dispersion</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span><span class="p">,</span>
+    <span class="n">n_narrow</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span>
+    <span class="n">n_broad</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="n">n_mixed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="n">narrow_width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">600</span><span class="p">,</span>
+    <span class="n">broad_width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60000</span><span class="p">,</span>
+    <span class="n">narrow_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">12.0</span><span class="p">,</span>
+    <span class="n">broad_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.5</span><span class="p">,</span>
+    <span class="n">mixed_subpeak_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">6.0</span><span class="p">,</span>
+    <span class="n">subpeaks_per_domain</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">depth_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">drift_sd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.35</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulatedDataset</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Generate a treatment/control pair with known truth.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dispersion : NB dispersion of the background.  0 gives Poisson noise; the</span>
+<span class="sd">        default is a realistically overdispersed library.  Raising it is how the</span>
+<span class="sd">        "low quality data" scenario is simulated.</span>
+<span class="sd">    depth_factor : multiplies all signal, simulating sequencing depth.</span>
+<span class="sd">    drift_sd : relative amplitude of the slow baseline drift shared by</span>
+<span class="sd">        treatment and control (0.35 is deliberately harsh: a swell of that</span>
+<span class="sd">        size at a 2% chromosome scale is what the local background has to</span>
+<span class="sd">        survive).</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">chrom_sizes</span> <span class="o">=</span> <span class="n">chrom_sizes</span> <span class="ow">or</span> <span class="p">{</span><span class="s2">"chr1"</span><span class="p">:</span> <span class="mi">4_000_000</span><span class="p">,</span> <span class="s2">"chr2"</span><span class="p">:</span> <span class="mi">2_000_000</span><span class="p">}</span>
+
+    <span class="n">profile</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">baseline</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">truth</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">TruthRegion</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">chrom</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">chrom_sizes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">nb</span> <span class="o">=</span> <span class="n">size</span> <span class="o">//</span> <span class="n">bin_size</span>
+
+        <span class="c1"># Slow undulating background: real coverage is never flat, and a caller</span>
+        <span class="c1"># that assumes it is will call the swells.  The treatment and its input</span>
+        <span class="c1"># control SHARE this drift -- that is the entire point of an input</span>
+        <span class="c1"># control, and simulating independent drift would both flatter</span>
+        <span class="c1"># no-control mode and unfairly penalise control-based background</span>
+        <span class="c1"># estimation.</span>
+        <span class="n">drift</span> <span class="o">=</span> <span class="n">_smooth_noise</span><span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">nb</span> <span class="o">//</span> <span class="mi">50</span><span class="p">))</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">drift_sd</span> <span class="o">*</span> <span class="n">drift</span>
+        <span class="n">baseline</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span> <span class="o">=</span> <span class="n">base</span>
+        <span class="n">prof</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+        <span class="n">placed</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">(</span><span class="n">width_bp</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">tries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">width_bp</span> <span class="o">//</span> <span class="n">bin_size</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tries</span><span class="p">):</span>
+                <span class="n">s</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">nb</span> <span class="o">-</span> <span class="n">w</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)))</span>
+                <span class="n">e</span> <span class="o">=</span> <span class="n">s</span> <span class="o">+</span> <span class="n">w</span>
+                <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">e</span> <span class="o">+</span> <span class="mi">20</span> <span class="o">&lt;</span> <span class="n">ps</span> <span class="ow">or</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">pe</span> <span class="o">+</span> <span class="mi">20</span> <span class="k">for</span> <span class="n">ps</span><span class="p">,</span> <span class="n">pe</span> <span class="ow">in</span> <span class="n">placed</span><span class="p">):</span>
+                    <span class="n">placed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
+                    <span class="k">return</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_narrow</span><span class="p">):</span>
+            <span class="n">got</span> <span class="o">=</span> <span class="n">place</span><span class="p">(</span><span class="n">narrow_width</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">got</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">got</span>
+            <span class="n">center</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">e</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+            <span class="n">sigma</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">e</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="mf">4.0</span><span class="p">)</span>
+            <span class="n">prof</span> <span class="o">+=</span> <span class="p">(</span><span class="n">narrow_fold</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">_gauss</span><span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+            <span class="n">truth</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">TruthRegion</span><span class="p">(</span><span class="n">chrom</span><span class="p">,</span> <span class="n">s</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">e</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="s2">"narrow"</span><span class="p">,</span> <span class="n">narrow_fold</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_broad</span><span class="p">):</span>
+            <span class="n">got</span> <span class="o">=</span> <span class="n">place</span><span class="p">(</span><span class="n">broad_width</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">got</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">got</span>
+            <span class="n">block</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+            <span class="n">block</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">broad_fold</span> <span class="o">-</span> <span class="mf">1.0</span>
+            <span class="c1"># Soften the edges: real domains do not have square boundaries.</span>
+            <span class="n">block</span> <span class="o">=</span> <span class="n">_smooth</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">e</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span> <span class="o">//</span> <span class="mi">20</span><span class="p">))</span>
+            <span class="n">prof</span> <span class="o">+=</span> <span class="n">block</span>
+            <span class="n">truth</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">TruthRegion</span><span class="p">(</span><span class="n">chrom</span><span class="p">,</span> <span class="n">s</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">e</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="s2">"broad"</span><span class="p">,</span> <span class="n">broad_fold</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_mixed</span><span class="p">):</span>
+            <span class="n">got</span> <span class="o">=</span> <span class="n">place</span><span class="p">(</span><span class="n">broad_width</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">got</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">got</span>
+            <span class="n">block</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+            <span class="n">block</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">broad_fold</span> <span class="o">-</span> <span class="mf">1.0</span>
+            <span class="n">block</span> <span class="o">=</span> <span class="n">_smooth</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">e</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span> <span class="o">//</span> <span class="mi">20</span><span class="p">))</span>
+            <span class="n">prof</span> <span class="o">+=</span> <span class="n">block</span>
+
+            <span class="n">subs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">span</span> <span class="o">=</span> <span class="n">e</span> <span class="o">-</span> <span class="n">s</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">subpeaks_per_domain</span><span class="p">):</span>
+                <span class="n">frac</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">subpeaks_per_domain</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="n">c</span> <span class="o">=</span> <span class="n">s</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">span</span> <span class="o">*</span> <span class="n">frac</span><span class="p">)</span>
+                <span class="n">sigma</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">narrow_width</span> <span class="o">/</span> <span class="n">bin_size</span><span class="p">)</span> <span class="o">/</span> <span class="mf">4.0</span><span class="p">)</span>
+                <span class="n">prof</span> <span class="o">+=</span> <span class="p">(</span><span class="n">mixed_subpeak_fold</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">_gauss</span><span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+                <span class="n">half</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sigma</span><span class="p">))</span>
+                <span class="n">subs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="p">((</span><span class="n">c</span> <span class="o">-</span> <span class="n">half</span><span class="p">)</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="n">half</span><span class="p">)</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">c</span> <span class="o">*</span> <span class="n">bin_size</span> <span class="o">+</span> <span class="n">bin_size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+                <span class="p">)</span>
+            <span class="n">truth</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">TruthRegion</span><span class="p">(</span><span class="n">chrom</span><span class="p">,</span> <span class="n">s</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">e</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="s2">"mixed"</span><span class="p">,</span> <span class="n">broad_fold</span><span class="p">,</span> <span class="n">subs</span><span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="n">profile</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span> <span class="o">=</span> <span class="n">prof</span>
+
+    <span class="n">lam</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">p</span> <span class="o">*</span> <span class="n">background_level</span> <span class="o">*</span> <span class="n">depth_factor</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profile</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="c1"># The control sees the same baseline drift but none of the enrichment.</span>
+    <span class="n">ctrl_lam</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">b</span> <span class="o">*</span> <span class="n">background_level</span> <span class="o">*</span> <span class="n">depth_factor</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">baseline</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">treat_bins</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">_nb_sample</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">dispersion</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">lam</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">ctrl_bins</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">_nb_sample</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">dispersion</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+                 <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ctrl_lam</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+    <span class="n">common</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">bin_size</span><span class="o">=</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">chrom_sizes</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">chrom_sizes</span><span class="p">),</span> <span class="n">is_count</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="n">bin_size</span><span class="o">=</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">background_level</span><span class="o">=</span><span class="n">background_level</span><span class="p">,</span> <span class="n">dispersion</span><span class="o">=</span><span class="n">dispersion</span><span class="p">,</span>
+        <span class="n">n_narrow</span><span class="o">=</span><span class="n">n_narrow</span><span class="p">,</span> <span class="n">n_broad</span><span class="o">=</span><span class="n">n_broad</span><span class="p">,</span> <span class="n">n_mixed</span><span class="o">=</span><span class="n">n_mixed</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+        <span class="n">depth_factor</span><span class="o">=</span><span class="n">depth_factor</span><span class="p">,</span> <span class="n">narrow_fold</span><span class="o">=</span><span class="n">narrow_fold</span><span class="p">,</span> <span class="n">broad_fold</span><span class="o">=</span><span class="n">broad_fold</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">SimulatedDataset</span><span class="p">(</span>
+        <span class="n">treatment</span><span class="o">=</span><span class="n">Coverage</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="n">treat_bins</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="sa">f</span><span class="s2">"sim:treat:seed</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">**</span><span class="n">common</span><span class="p">),</span>
+        <span class="n">control</span><span class="o">=</span><span class="n">Coverage</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="n">ctrl_bins</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="sa">f</span><span class="s2">"sim:ctrl:seed</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">**</span><span class="n">common</span><span class="p">),</span>
+        <span class="n">truth</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">chrom</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">start</span><span class="p">)),</span>
+        <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span>
+        <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="c1"># -- two conditions with known differential regions -------------------------</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DiffTruth</span><span class="p">:</span>
+    <span class="n">chrom</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">end</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">direction</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""'gain' = higher in condition A, 'loss' = higher in condition B."""</span>
+    <span class="n">fold</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># "narrow" | "broad"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">width</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimulatedDifferential</span><span class="p">:</span>
+    <span class="n">reps_a</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]</span>
+    <span class="n">reps_b</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]</span>
+    <span class="n">controls</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]</span>
+    <span class="n">truth</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DiffTruth</span><span class="p">]</span>
+    <span class="n">shared</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">TruthRegion</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""Enriched regions present in both conditions at the same level."""</span>
+    <span class="n">params</span><span class="p">:</span> <span class="n">Dict</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">truth_intervals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="n">t</span><span class="o">.</span><span class="n">chrom</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">end</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">truth</span>
+                <span class="k">if</span> <span class="n">direction</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">t</span><span class="o">.</span><span class="n">direction</span> <span class="o">==</span> <span class="n">direction</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">simulate_differential</span><span class="p">(</span>
+    <span class="n">chrom_sizes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">25</span><span class="p">,</span>
+    <span class="n">background_level</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">dispersion</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span><span class="p">,</span>
+    <span class="n">replicate_cv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span><span class="p">,</span>
+    <span class="n">n_reps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">n_shared_narrow</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
+    <span class="n">n_shared_broad</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="n">n_diff_narrow</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span>
+    <span class="n">n_diff_broad</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="n">narrow_width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">600</span><span class="p">,</span>
+    <span class="n">broad_width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40_000</span><span class="p">,</span>
+    <span class="n">narrow_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">broad_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.5</span><span class="p">,</span>
+    <span class="n">diff_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span>
+    <span class="n">depth_a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">depth_b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulatedDifferential</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Two conditions sharing a baseline, with known gains and losses.</span>
+
+<span class="sd">    Both conditions carry the same shared peaks and domains.  Differential</span>
+<span class="sd">    regions are enriched in *both* conditions but ``diff_fold`` times higher in</span>
+<span class="sd">    one of them, half as gains (higher in A) and half as losses (higher in B),</span>
+<span class="sd">    half narrow and half broad.  Each replicate draws its own NB counts and a</span>
+<span class="sd">    per-region log-normal jitter of ``replicate_cv`` so biological</span>
+<span class="sd">    variability exists for the overdispersion estimate to find.  ``depth_a``</span>
+<span class="sd">    and ``depth_b`` scale the two libraries, which is what a normalisation</span>
+<span class="sd">    method has to undo.</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">chrom_sizes</span> <span class="o">=</span> <span class="n">chrom_sizes</span> <span class="ow">or</span> <span class="p">{</span><span class="s2">"chr1"</span><span class="p">:</span> <span class="mi">4_000_000</span><span class="p">,</span> <span class="s2">"chr2"</span><span class="p">:</span> <span class="mi">2_000_000</span><span class="p">}</span>
+    <span class="n">base_a</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">base_b</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">baseline</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">truth</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">DiffTruth</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">shared</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">TruthRegion</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">region_masks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># for replicate jitter</span>
+
+    <span class="k">for</span> <span class="n">chrom</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">chrom_sizes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">nb</span> <span class="o">=</span> <span class="n">size</span> <span class="o">//</span> <span class="n">bin_size</span>
+        <span class="n">drift</span> <span class="o">=</span> <span class="n">_smooth_noise</span><span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">nb</span> <span class="o">//</span> <span class="mi">50</span><span class="p">))</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="mf">0.35</span> <span class="o">*</span> <span class="n">drift</span>
+        <span class="n">baseline</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span> <span class="o">=</span> <span class="n">base</span>
+        <span class="n">pa</span><span class="p">,</span> <span class="n">pb</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">base</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">placed</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">(</span><span class="n">width_bp</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">tries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">300</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">width_bp</span> <span class="o">//</span> <span class="n">bin_size</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tries</span><span class="p">):</span>
+                <span class="n">s</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="n">nb</span> <span class="o">-</span> <span class="n">w</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)))</span>
+                <span class="n">e</span> <span class="o">=</span> <span class="n">s</span> <span class="o">+</span> <span class="n">w</span>
+                <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">e</span> <span class="o">+</span> <span class="mi">40</span> <span class="o">&lt;</span> <span class="n">ps</span> <span class="ow">or</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">pe</span> <span class="o">+</span> <span class="mi">40</span> <span class="k">for</span> <span class="n">ps</span><span class="p">,</span> <span class="n">pe</span> <span class="ow">in</span> <span class="n">placed</span><span class="p">):</span>
+                    <span class="n">placed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
+                    <span class="k">return</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">prof</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">fold</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"narrow"</span><span class="p">:</span>
+                <span class="n">c</span><span class="p">,</span> <span class="n">sg</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">e</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">e</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="mf">4.0</span><span class="p">)</span>
+                <span class="n">prof</span> <span class="o">+=</span> <span class="p">(</span><span class="n">fold</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">_gauss</span><span class="p">(</span><span class="n">nb</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">sg</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">block</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+                <span class="n">block</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">fold</span> <span class="o">-</span> <span class="mf">1.0</span>
+                <span class="n">prof</span> <span class="o">+=</span> <span class="n">_smooth</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">e</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span> <span class="o">//</span> <span class="mi">20</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">n_sh</span><span class="p">,</span> <span class="n">n_df</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"narrow"</span><span class="p">,</span> <span class="n">n_shared_narrow</span><span class="p">,</span> <span class="n">n_diff_narrow</span><span class="p">,</span>
+                                          <span class="n">narrow_width</span><span class="p">,</span> <span class="n">narrow_fold</span><span class="p">),</span>
+                                         <span class="p">(</span><span class="s2">"broad"</span><span class="p">,</span> <span class="n">n_shared_broad</span><span class="p">,</span> <span class="n">n_diff_broad</span><span class="p">,</span>
+                                          <span class="n">broad_width</span><span class="p">,</span> <span class="n">broad_fold</span><span class="p">)):</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_sh</span><span class="p">):</span>
+                <span class="n">got</span> <span class="o">=</span> <span class="n">place</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">got</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">got</span>
+                <span class="n">add</span><span class="p">(</span><span class="n">pa</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+                <span class="n">add</span><span class="p">(</span><span class="n">pb</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+                <span class="n">shared</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">TruthRegion</span><span class="p">(</span><span class="n">chrom</span><span class="p">,</span> <span class="n">s</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">e</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">f</span><span class="p">))</span>
+                <span class="n">region_masks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">chrom</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_df</span><span class="p">):</span>
+                <span class="n">got</span> <span class="o">=</span> <span class="n">place</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">got</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">got</span>
+                <span class="n">direction</span> <span class="o">=</span> <span class="s2">"gain"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"loss"</span>
+                <span class="n">hi</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="p">(</span><span class="n">f</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">diff_fold</span>
+                <span class="n">add</span><span class="p">(</span><span class="n">pa</span> <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s2">"gain"</span> <span class="k">else</span> <span class="n">pb</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
+                <span class="n">add</span><span class="p">(</span><span class="n">pb</span> <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s2">"gain"</span> <span class="k">else</span> <span class="n">pa</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+                <span class="n">truth</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DiffTruth</span><span class="p">(</span><span class="n">chrom</span><span class="p">,</span> <span class="n">s</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">e</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span>
+                                       <span class="n">diff_fold</span><span class="p">,</span> <span class="n">kind</span><span class="p">))</span>
+                <span class="n">region_masks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">chrom</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
+        <span class="n">base_a</span><span class="p">[</span><span class="n">chrom</span><span class="p">],</span> <span class="n">base_b</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span> <span class="o">=</span> <span class="n">pa</span><span class="p">,</span> <span class="n">pb</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="n">profile</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">depth</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Coverage</span><span class="p">:</span>
+        <span class="n">bins</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">chrom</span><span class="p">,</span> <span class="n">prof</span> <span class="ow">in</span> <span class="n">profile</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">lam</span> <span class="o">=</span> <span class="n">prof</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">replicate_cv</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">region_masks</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="n">chrom</span><span class="p">:</span>
+                        <span class="n">lam</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">e</span><span class="p">]</span> <span class="o">*=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">replicate_cv</span><span class="p">)))</span>
+            <span class="n">bins</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span> <span class="o">=</span> <span class="n">_nb_sample</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">background_level</span> <span class="o">*</span> <span class="n">depth</span><span class="p">,</span>
+                                     <span class="n">dispersion</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Coverage</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">bin_size</span><span class="o">=</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">chrom_sizes</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">chrom_sizes</span><span class="p">),</span>
+                        <span class="n">source</span><span class="o">=</span><span class="sa">f</span><span class="s2">"sim:diff:</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">:seed</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">is_count</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">reps_a</span> <span class="o">=</span> <span class="p">[</span><span class="n">draw</span><span class="p">(</span><span class="n">base_a</span><span class="p">,</span> <span class="n">depth_a</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"A</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_reps</span><span class="p">)]</span>
+    <span class="n">reps_b</span> <span class="o">=</span> <span class="p">[</span><span class="n">draw</span><span class="p">(</span><span class="n">base_b</span><span class="p">,</span> <span class="n">depth_b</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"B</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_reps</span><span class="p">)]</span>
+    <span class="n">controls</span> <span class="o">=</span> <span class="p">[</span><span class="n">draw</span><span class="p">(</span><span class="n">baseline</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"input"</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">SimulatedDifferential</span><span class="p">(</span>
+        <span class="n">reps_a</span><span class="o">=</span><span class="n">reps_a</span><span class="p">,</span> <span class="n">reps_b</span><span class="o">=</span><span class="n">reps_b</span><span class="p">,</span> <span class="n">controls</span><span class="o">=</span><span class="n">controls</span><span class="p">,</span>
+        <span class="n">truth</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">chrom</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">)),</span>
+        <span class="n">shared</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="n">shared</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">chrom</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">start</span><span class="p">)),</span>
+        <span class="n">params</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">bin_size</span><span class="o">=</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">background_level</span><span class="o">=</span><span class="n">background_level</span><span class="p">,</span>
+                    <span class="n">dispersion</span><span class="o">=</span><span class="n">dispersion</span><span class="p">,</span> <span class="n">replicate_cv</span><span class="o">=</span><span class="n">replicate_cv</span><span class="p">,</span> <span class="n">n_reps</span><span class="o">=</span><span class="n">n_reps</span><span class="p">,</span>
+                    <span class="n">diff_fold</span><span class="o">=</span><span class="n">diff_fold</span><span class="p">,</span> <span class="n">depth_a</span><span class="o">=</span><span class="n">depth_a</span><span class="p">,</span> <span class="n">depth_b</span><span class="o">=</span><span class="n">depth_b</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_nb_sample</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">mu</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">dispersion</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sample NB with mean mu and var = mu + dispersion*mu^2 (Poisson if 0)."""</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="mf">1e-9</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">dispersion</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">dispersion</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">n</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">mu</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">negative_binomial</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_smooth</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.ndimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">uniform_filter1d</span>
+
+    <span class="k">return</span> <span class="n">uniform_filter1d</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">)),</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_smooth_noise</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">sm</span> <span class="o">=</span> <span class="n">_smooth</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">sm</span> <span class="o">/</span> <span class="n">s</span> <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">sm</span>
+
+
+<span class="c1"># -- file writers -----------------------------------------------------------</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">write_bam</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">cov</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">,</span> <span class="n">read_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+              <span class="n">paired</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write binned coverage out as a sorted, indexed BAM of synthetic reads.</span>
+
+<span class="sd">    Reads are placed so that re-reading the BAM reproduces the binned profile.</span>
+<span class="sd">    Requires pysam.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pysam</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"write_bam requires pysam (pip install pysam)"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">chroms</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">)</span>
+    <span class="n">header</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"HD"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"VN"</span><span class="p">:</span> <span class="s2">"1.6"</span><span class="p">,</span> <span class="s2">"SO"</span><span class="p">:</span> <span class="s2">"coordinate"</span><span class="p">},</span>
+        <span class="s2">"SQ"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"SN"</span><span class="p">:</span> <span class="n">c</span><span class="p">,</span> <span class="s2">"LN"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">chrom_sizes</span><span class="p">[</span><span class="n">c</span><span class="p">])}</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chroms</span><span class="p">],</span>
+    <span class="p">}</span>
+
+    <span class="n">unsorted</span> <span class="o">=</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">".unsorted.bam"</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">with</span> <span class="n">pysam</span><span class="o">.</span><span class="n">AlignmentFile</span><span class="p">(</span><span class="n">unsorted</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">tid</span><span class="p">,</span> <span class="n">chrom</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chroms</span><span class="p">):</span>
+            <span class="n">arr</span> <span class="o">=</span> <span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span>
+            <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">chrom_sizes</span><span class="p">[</span><span class="n">chrom</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">counts</span><span class="p">):</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">counts</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>
+                <span class="n">base</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="n">cov</span><span class="o">.</span><span class="n">bin_size</span>
+                <span class="n">offs</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">cov</span><span class="o">.</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+                    <span class="n">pos</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">base</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">offs</span><span class="p">[</span><span class="n">j</span><span class="p">]),</span> <span class="mi">0</span><span class="p">),</span> <span class="n">size</span> <span class="o">-</span> <span class="n">read_length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+                    <span class="n">a</span> <span class="o">=</span> <span class="n">pysam</span><span class="o">.</span><span class="n">AlignedSegment</span><span class="p">()</span>
+                    <span class="n">a</span><span class="o">.</span><span class="n">query_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"r</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span>
+                    <span class="n">a</span><span class="o">.</span><span class="n">query_sequence</span> <span class="o">=</span> <span class="s2">"A"</span> <span class="o">*</span> <span class="n">read_length</span>
+                    <span class="n">a</span><span class="o">.</span><span class="n">query_qualities</span> <span class="o">=</span> <span class="n">pysam</span><span class="o">.</span><span class="n">qualitystring_to_array</span><span class="p">(</span><span class="s2">"I"</span> <span class="o">*</span> <span class="n">read_length</span><span class="p">)</span>
+                    <span class="n">a</span><span class="o">.</span><span class="n">flag</span> <span class="o">=</span> <span class="mi">16</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="mi">0</span>
+                    <span class="n">a</span><span class="o">.</span><span class="n">reference_id</span> <span class="o">=</span> <span class="n">tid</span>
+                    <span class="n">a</span><span class="o">.</span><span class="n">reference_start</span> <span class="o">=</span> <span class="n">pos</span>
+                    <span class="n">a</span><span class="o">.</span><span class="n">mapping_quality</span> <span class="o">=</span> <span class="mi">60</span>
+                    <span class="n">a</span><span class="o">.</span><span class="n">cigartuples</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="n">read_length</span><span class="p">)]</span>
+                    <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+                    <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="n">pysam</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">"-o"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">unsorted</span><span class="p">)</span>
+    <span class="n">pysam</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">unsorted</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">write_bigwig</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">cov</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write binned coverage as a bigWig.  Requires pyBigWig."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pyBigWig</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"write_bigwig requires pyBigWig (pip install pyBigWig)"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+
+    <span class="n">path</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">chroms</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">)</span>
+    <span class="n">bw</span> <span class="o">=</span> <span class="n">pyBigWig</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">bw</span><span class="o">.</span><span class="n">addHeader</span><span class="p">([(</span><span class="n">c</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">chrom_sizes</span><span class="p">[</span><span class="n">c</span><span class="p">]))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chroms</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chroms</span><span class="p">:</span>
+            <span class="n">arr</span> <span class="o">=</span> <span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="n">starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span> <span class="o">*</span> <span class="n">cov</span><span class="o">.</span><span class="n">bin_size</span>
+            <span class="n">ends</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">starts</span> <span class="o">+</span> <span class="n">cov</span><span class="o">.</span><span class="n">bin_size</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">chrom_sizes</span><span class="p">[</span><span class="n">c</span><span class="p">]))</span>
+            <span class="n">keep</span> <span class="o">=</span> <span class="n">ends</span> <span class="o">&gt;</span> <span class="n">starts</span>
+            <span class="n">bw</span><span class="o">.</span><span class="n">addEntries</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">keep</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+                <span class="n">starts</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                <span class="n">ends</span><span class="o">=</span><span class="n">ends</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                <span class="n">values</span><span class="o">=</span><span class="n">arr</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+            <span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">bw</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">path</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Hua Huang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,802 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command-line reference &mdash; FlexPeak 1.1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=abce92b8" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="FlexPeak — Methods" href="DESIGN.html" />
+    <link rel="prev" title="Differential calling" href="differential.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            FlexPeak
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#conda-environment">Conda environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#verify-the-installation">Verify the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#chip-seq-with-an-input-control">ChIP-seq with an input control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#cut-run-or-cut-tag-without-a-control">CUT&amp;RUN or CUT&amp;Tag without a control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#from-a-bigwig-with-a-preset">From a bigWig, with a preset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#several-workers-an-exclusion-list-and-the-qc-page">Several workers, an exclusion list and the QC page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#atac-seq">ATAC-seq</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#what-a-run-writes">What a run writes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#from-python">From Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="TUTORIAL.html">Tutorial: A Tiny Reproducible FlexPeak Run</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#run">Run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#inspect-qc">Inspect QC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#callpeak">callpeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#scan">scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#diff">diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#tune">tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#qc">qc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#stats">stats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="input_output.html">Input and output</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="input_output.html#input">Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_output.html#call-set">Call set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_output.html#quality-control-report">Quality-control report</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters and presets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#main-options-of-callpeak">Main options of <code class="docutils literal notranslate"><span class="pre">callpeak</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#presets">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#low-depth-libraries">Low-depth libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#parallel-execution">Parallel execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="atac.html">ATAC-seq</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="atac.html#what-the-preset-changes">What the preset changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atac.html#quality-control">Quality control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="differential.html">Differential calling</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="differential.html#method">Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differential.html#output">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Command-line reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#flexpeak-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#flexpeak-named-arguments">Named Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Sub-commands">Sub-commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak-callpeak">callpeak</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak-tune">tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak-qc">qc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak-stats">stats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak-scan">scan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flexpeak-diff">diff</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Methods and evaluation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DESIGN.html">FlexPeak — Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#overview">1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#signal-representation">2. Signal representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#background-model">3. Background model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="DESIGN.html#local-background">3.1 Local background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DESIGN.html#depth-aware-background">3.2 Depth-aware background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DESIGN.html#dispersion">3.3 Dispersion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#segmentation">4. Segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#region-testing-and-fdr">5. Region testing and FDR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#sub-peaks-and-nested-output">6. Sub-peaks and nested output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#self-tuning">7. Self-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#differential-calling">8. Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#quality-control">9. Quality control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#implementation-and-performance">10. Implementation and performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#evaluation">11. Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DESIGN.html#limitations">12. Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark.html">Benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#loading-signal">Loading signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.load_signal"><code class="docutils literal notranslate"><span class="pre">load_signal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.Coverage"><code class="docutils literal notranslate"><span class="pre">Coverage</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#calling-peaks">Calling peaks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.call_peaks"><code class="docutils literal notranslate"><span class="pre">call_peaks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.CallParams"><code class="docutils literal notranslate"><span class="pre">CallParams</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.preset_params"><code class="docutils literal notranslate"><span class="pre">preset_params()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.BackgroundModel"><code class="docutils literal notranslate"><span class="pre">BackgroundModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#self-tuning-and-scanning">Self-tuning and scanning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.tune"><code class="docutils literal notranslate"><span class="pre">tune()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.TuneResult"><code class="docutils literal notranslate"><span class="pre">TuneResult</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.TuningObjective"><code class="docutils literal notranslate"><span class="pre">TuningObjective</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.scan_file"><code class="docutils literal notranslate"><span class="pre">scan_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.scan_coverage"><code class="docutils literal notranslate"><span class="pre">scan_coverage()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.ScanProfile"><code class="docutils literal notranslate"><span class="pre">ScanProfile</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#call-sets">Call sets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.NestedPeakSet"><code class="docutils literal notranslate"><span class="pre">NestedPeakSet</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.Region"><code class="docutils literal notranslate"><span class="pre">Region</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.SubPeak"><code class="docutils literal notranslate"><span class="pre">SubPeak</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.peaks.read_nested_tsv"><code class="docutils literal notranslate"><span class="pre">read_nested_tsv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#simulation">Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.simulate.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation and license</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#citing-flexpeak">Citing FlexPeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#package-information">Package information</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">FlexPeak</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Command-line reference</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/helenhuangmath/FlexPeak/blob/main/docs/cli.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="command-line-reference">
+<h1>Command-line reference<a class="headerlink" href="#command-line-reference" title="Link to this heading"></a></h1>
+<p>The complete list of options, generated from the program itself.</p>
+<p><p>Flexible, adaptive peak calling (no pretrained model required)</p>
+</p>
+<div class="highlight-default notranslate" id="flexpeak"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">flexpeak</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">version</span><span class="p">]</span> <span class="p">{</span><span class="n">callpeak</span><span class="p">,</span><span class="n">tune</span><span class="p">,</span><span class="n">qc</span><span class="p">,</span><span class="n">stats</span><span class="p">,</span><span class="n">scan</span><span class="p">,</span><span class="n">diff</span><span class="p">}</span> <span class="o">...</span>
+</pre></div>
+</div>
+<section id="flexpeak-positional-arguments">
+<span id="flexpeak.cli-build_parser-positional-arguments"></span><h2>Positional Arguments<a class="headerlink" href="#flexpeak-positional-arguments" title="Link to this heading"></a></h2>
+<dl class="option-list">
+<dt><kbd>command</kbd></dt>
+<dd><p>Possible choices: callpeak, tune, qc, stats, scan, diff</p>
+</dd>
+</dl>
+</section>
+<section id="flexpeak-named-arguments">
+<span id="flexpeak.cli-build_parser-named-arguments"></span><h2>Named Arguments<a class="headerlink" href="#flexpeak-named-arguments" title="Link to this heading"></a></h2>
+<dl class="option-list">
+<dt><kbd>--version</kbd></dt>
+<dd><p>show program’s version number and exit</p>
+</dd>
+</dl>
+</section>
+<section id="Sub-commands">
+<h2>Sub-commands<a class="headerlink" href="#Sub-commands" title="Link to this heading"></a></h2>
+<section id="flexpeak-callpeak">
+<span id="callpeak"></span><h3>callpeak<a class="headerlink" href="#flexpeak-callpeak" title="Link to this heading"></a></h3>
+<p>call nested peaks</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">flexpeak</span> <span class="n">callpeak</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">t</span> <span class="n">TREATMENT</span> <span class="p">[</span><span class="o">-</span><span class="n">c</span> <span class="n">CONTROL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">chroms</span> <span class="n">CHROMS</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="nb">all</span><span class="o">-</span><span class="n">contigs</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">bin</span><span class="o">-</span><span class="n">size</span> <span class="n">BIN_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">mapq</span> <span class="n">MAPQ</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">threads</span> <span class="n">THREADS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">blacklist</span> <span class="n">BLACKLIST</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">tss</span> <span class="n">GTF</span><span class="o">|</span><span class="n">BED</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">cache</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">cache</span><span class="o">-</span><span class="nb">dir</span> <span class="n">CACHE_DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">n</span> <span class="n">NAME</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">outdir</span> <span class="n">OUTDIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">preset</span> <span class="n">PRESET</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">tune</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">q</span> <span class="n">QVALUE</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">width</span> <span class="n">MIN_WIDTH</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">fold</span> <span class="n">MIN_FOLD</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">subpeaks</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">poisson</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">background</span><span class="o">-</span><span class="n">exclude</span><span class="o">-</span><span class="n">fold</span> <span class="n">BACKGROUND_EXCLUDE_FOLD</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">dispersion</span> <span class="n">A0</span><span class="p">,</span><span class="n">A1</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">segment</span><span class="o">-</span><span class="n">dispersion</span> <span class="n">A0</span><span class="p">,</span><span class="n">A1</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="nb">max</span><span class="o">-</span><span class="n">width</span> <span class="n">MAX_WIDTH</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">windows</span> <span class="n">WINDOWS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">focal</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">focal</span><span class="o">-</span><span class="n">scales</span> <span class="n">FOCAL_SCALES</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">focal</span><span class="o">-</span><span class="n">background</span> <span class="p">{</span><span class="n">flank</span><span class="p">,</span><span class="n">plain</span><span class="p">}]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">segment</span><span class="o">-</span><span class="nb">bin</span><span class="o">-</span><span class="n">size</span> <span class="n">SEGMENT_BIN_SIZE</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">hmm</span><span class="o">-</span><span class="n">fit</span><span class="o">-</span><span class="n">fraction</span> <span class="n">HMM_FIT_FRACTION</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">dwell</span><span class="o">-</span><span class="n">floor</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">tune</span><span class="o">-</span><span class="n">chroms</span> <span class="n">TUNE_CHROMS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">replicates</span> <span class="n">FILE</span> <span class="p">[</span><span class="n">FILE</span> <span class="o">...</span><span class="p">]]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">quick</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">scan</span><span class="o">-</span><span class="n">chrom</span> <span class="n">SCAN_CHROM</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">scan</span><span class="o">-</span><span class="n">windows</span> <span class="n">SCAN_WINDOWS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">scan</span><span class="o">-</span><span class="n">bins</span> <span class="n">SCAN_BINS</span><span class="p">]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">scan</span><span class="o">-</span><span class="n">sd</span> <span class="n">SCAN_SD</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">keep</span><span class="o">-</span><span class="n">cache</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">figures</span> <span class="p">[{</span><span class="n">qc</span><span class="p">,</span><span class="nb">all</span><span class="p">}]]</span>
+                  <span class="p">[</span><span class="o">--</span><span class="n">figure</span><span class="o">-</span><span class="nb">dir</span> <span class="n">FIGURE_DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">quiet</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="flexpeak-callpeak-named-arguments">
+<span id="-named-arguments"></span><h4>Named Arguments<a class="headerlink" href="#flexpeak-callpeak-named-arguments" title="Link to this heading"></a></h4>
+<dl class="option-list">
+<dt><kbd>-t, --treatment</kbd></dt>
+<dd><p>treatment BAM/CRAM or bigWig</p>
+</dd>
+<dt><kbd>-c, --control</kbd></dt>
+<dd><p>control/input/IgG BAM or bigWig (optional; no-control mode is fully supported)</p>
+</dd>
+<dt><kbd>--chroms</kbd></dt>
+<dd><p>comma-separated chromosome subset (default: the assembled chromosomes – unplaced / random / alt contigs, chrM and EBV are left out)</p>
+</dd>
+<dt><kbd>--all-contigs</kbd></dt>
+<dd><p>also call on unplaced, random and alt contigs (everything in the file except chrM and EBV)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--bin-size</kbd></dt>
+<dd><p>bin size in bp (default: from preset, else 25)</p>
+</dd>
+<dt><kbd>--mapq</kbd></dt>
+<dd><p>minimum MAPQ for BAM input</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">30</span></code></p>
+</dd>
+<dt><kbd>--threads</kbd></dt>
+<dd><p>worker processes, one chromosome each, for reading a BAM and for the peak call itself (default 0: automatic – every CPU allocated to the job for the call; up to 8 for a large BAM, serial for a small one)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt><kbd>--blacklist</kbd></dt>
+<dd><p>BED of artefact regions to drop calls in (e.g. the ENCODE mm10 exclusion list); .bed or .bed.gz</p>
+</dd>
+<dt><kbd>--tss</kbd></dt>
+<dd><p>gene annotation (GTF/GFF) or TSS BED: adds the TSS enrichment score to the QC report (the ATAC signal-to-background metric)</p>
+</dd>
+<dt><kbd>--no-cache</kbd></dt>
+<dd><p>do not read/write the coverage cache</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--cache-dir</kbd></dt>
+<dd><p>directory for the coverage cache (default: a .flexpeak_cache/ beside the input file, which needs the input directory to be writable)</p>
+</dd>
+<dt><kbd>-n, --name</kbd></dt>
+<dd><p>output prefix</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'flexpeak'</span></code></p>
+</dd>
+<dt><kbd>--outdir</kbd></dt>
+<dd><p>output directory</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'.'</span></code></p>
+</dd>
+<dt><kbd>--preset</kbd></dt>
+<dd><p>tf | h3k4me3 | h3k27ac | h3k27me3 | h3k9me3 | h3k36me3 | atac</p>
+</dd>
+<dt><kbd>--no-tune</kbd></dt>
+<dd><p>skip the self-tuning sweep and use preset/defaults (required for bit-identical reruns)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>-q, --qvalue</kbd></dt>
+<dd><p>FDR cutoff</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0.05</span></code></p>
+</dd>
+<dt><kbd>--min-width</kbd></dt>
+<dd><p>minimum region width (bp)</p>
+</dd>
+<dt><kbd>--min-fold</kbd></dt>
+<dd><p>minimum fold enrichment</p>
+</dd>
+<dt><kbd>--no-subpeaks</kbd></dt>
+<dd><p>skip sub-peak detection (domains only)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--poisson</kbd></dt>
+<dd><p>use a Poisson background instead of negative binomial (ablation only; expect inflated significance)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--background-exclude-fold</kbd></dt>
+<dd><p>hold bins above this fold out of the local background fit (default 2.0; 0 = plain windowed mean, the ablation – expect broad domains to be shredded)</p>
+</dd>
+<dt><kbd>--dispersion</kbd></dt>
+<dd><p>pin the per-bin dispersion trend alpha = a0 + a1/mu instead of fitting it on this sample – e.g. the median over the libraries of one experiment (see &lt;name&gt;_qc.json), so replicates are tested under one noise model</p>
+</dd>
+<dt><kbd>--segment-dispersion</kbd></dt>
+<dd><p>pin the dispersion trend of the segmentation-bin sums (what the HMM segments with) the same way</p>
+</dd>
+<dt><kbd>--max-width</kbd></dt>
+<dd><p>widest region reported, bp; a wider one is reported as its sub-peaks (default: 50000 with –preset atac, else no cap; 0 = no cap)</p>
+</dd>
+<dt><kbd>--windows</kbd></dt>
+<dd><p>comma-separated local-background windows in bp, e.g. 1000,5000,10000 (MACS) or 1000000,5000000 (domain marks); overrides the preset and the quick scan</p>
+</dd>
+<dt><kbd>--no-focal</kbd></dt>
+<dd><p>skip the focal pass (MACS-style 5/10 kb local background segmented at fine scale, whose regions become the sub-peaks of domains); the scale-space sub-peak search runs instead</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--focal-scales</kbd></dt>
+<dd><p>comma-separated sliding-window widths (bp) for the focal test, e.g. 200,800,3000 (default: from –quick’s scan of the run-width distribution, else one window)</p>
+</dd>
+<dt><kbd>--focal-background</kbd></dt>
+<dd><p>Possible choices: flank, plain</p>
+<p>focal background per window: ‘flank’ (default; local mean of the flanks with the window left out, floored at the median background) or ‘plain’ (previous: 10 kb mean incl. the peak, maxed with the wide background)</p>
+</dd>
+<dt><kbd>--segment-bin-size</kbd></dt>
+<dd><p>bin size the HMM segments at, independent of –bin-size (default: the mark’s autocorrelation length / 8; set equal to –bin-size to segment at reporting resolution)</p>
+</dd>
+<dt><kbd>--hmm-fit-fraction</kbd></dt>
+<dd><p>share of each chromosome the HMM’s EM iterations run on (evenly spaced blocks); the posterior is always computed on the whole chromosome (default 1.0; 0.25 with –preset atac)</p>
+</dd>
+<dt><kbd>--no-dwell-floor</kbd></dt>
+<dd><p>ablation: let Baum-Welch re-estimate the HMM dwell time freely instead of flooring it at the signal’s autocorrelation length</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--tune-chroms</kbd></dt>
+<dd><p>number of whole chromosomes for the tuning sweep (default 3; with –quick the sweep runs on four stratified 25 Mb windows instead, unless this is given)</p>
+</dd>
+<dt><kbd>--replicates</kbd></dt>
+<dd><p>replicate BAM/bigWig files of the treatment.  The tuning halves become replicate groups (1,3,.. vs 2,4,..) instead of read splits, so settings are scored on agreement between independent replicates; loaded on the tuning chromosomes only</p>
+</dd>
+<dt><kbd>--quick</kbd></dt>
+<dd><p>run the quick scan first (stratified windows over several chromosomes, several bin sizes) and let it choose the bin size, windows, scale and a small one-axis-at-a-time tuning sweep instead of the full 27-point grid; –preset/–bin-size still win where given</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--scan-chrom</kbd></dt>
+<dd><p>scan this one chromosome instead of the stratified windows</p>
+</dd>
+<dt><kbd>--scan-windows</kbd></dt>
+<dd><p>chromosomes the quick scan samples, one window each, 60 Mb in total (default 6; 1 = the largest chromosome)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">6</span></code></p>
+</dd>
+<dt><kbd>--scan-bins</kbd></dt>
+<dd><p>bin sizes the quick scan profiles (default 10,25,50)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'10,25,50'</span></code></p>
+</dd>
+<dt><kbd>--scan-sd</kbd></dt>
+<dd><p>bins beyond this many SD of the clipped background are candidate signal in the quick scan (default 5)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">5.0</span></code></p>
+</dd>
+<dt><kbd>--keep-cache</kbd></dt>
+<dd><p>keep the binned-coverage cache after the run, so that calling the same input again skips reading it (by default the cache is deleted when the run ends)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--figures</kbd></dt>
+<dd><p>Possible choices: qc, all</p>
+<p>write the QC figure &lt;name&gt;_qc.pdf: one page with the call summary, width and enrichment distributions, per-chromosome counts and, where available, the fragment-size ladder and the TSS profile.  ‘–figures all’ writes every statistics figure into &lt;outdir&gt;/figures/ instead.  Requires matplotlib</p>
+</dd>
+<dt><kbd>--figure-dir</kbd></dt>
+<dd><p>where –figures writes (default: &lt;outdir&gt;, or &lt;outdir&gt;/figures for ‘all’)</p>
+</dd>
+<dt><kbd>--quiet</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="flexpeak-tune">
+<span id="tune"></span><h3>tune<a class="headerlink" href="#flexpeak-tune" title="Link to this heading"></a></h3>
+<p>run the tuning sweep and report the objective curve</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">flexpeak</span> <span class="n">tune</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">t</span> <span class="n">TREATMENT</span> <span class="p">[</span><span class="o">-</span><span class="n">c</span> <span class="n">CONTROL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">chroms</span> <span class="n">CHROMS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">all</span><span class="o">-</span><span class="n">contigs</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="nb">bin</span><span class="o">-</span><span class="n">size</span> <span class="n">BIN_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">mapq</span> <span class="n">MAPQ</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">threads</span> <span class="n">THREADS</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">blacklist</span> <span class="n">BLACKLIST</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">tss</span> <span class="n">GTF</span><span class="o">|</span><span class="n">BED</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">cache</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">cache</span><span class="o">-</span><span class="nb">dir</span> <span class="n">CACHE_DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">preset</span> <span class="n">PRESET</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">tune</span><span class="o">-</span><span class="n">chroms</span> <span class="n">TUNE_CHROMS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">replicates</span> <span class="n">FILE</span> <span class="p">[</span><span class="n">FILE</span> <span class="o">...</span><span class="p">]]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">json</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="flexpeak-tune-named-arguments">
+<span id="-named-arguments_repeat1"></span><h4>Named Arguments<a class="headerlink" href="#flexpeak-tune-named-arguments" title="Link to this heading"></a></h4>
+<dl class="option-list">
+<dt><kbd>-t, --treatment</kbd></dt>
+<dd><p>treatment BAM/CRAM or bigWig</p>
+</dd>
+<dt><kbd>-c, --control</kbd></dt>
+<dd><p>control/input/IgG BAM or bigWig (optional; no-control mode is fully supported)</p>
+</dd>
+<dt><kbd>--chroms</kbd></dt>
+<dd><p>comma-separated chromosome subset (default: the assembled chromosomes – unplaced / random / alt contigs, chrM and EBV are left out)</p>
+</dd>
+<dt><kbd>--all-contigs</kbd></dt>
+<dd><p>also call on unplaced, random and alt contigs (everything in the file except chrM and EBV)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--bin-size</kbd></dt>
+<dd><p>bin size in bp (default: from preset, else 25)</p>
+</dd>
+<dt><kbd>--mapq</kbd></dt>
+<dd><p>minimum MAPQ for BAM input</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">30</span></code></p>
+</dd>
+<dt><kbd>--threads</kbd></dt>
+<dd><p>worker processes, one chromosome each, for reading a BAM and for the peak call itself (default 0: automatic – every CPU allocated to the job for the call; up to 8 for a large BAM, serial for a small one)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt><kbd>--blacklist</kbd></dt>
+<dd><p>BED of artefact regions to drop calls in (e.g. the ENCODE mm10 exclusion list); .bed or .bed.gz</p>
+</dd>
+<dt><kbd>--tss</kbd></dt>
+<dd><p>gene annotation (GTF/GFF) or TSS BED: adds the TSS enrichment score to the QC report (the ATAC signal-to-background metric)</p>
+</dd>
+<dt><kbd>--no-cache</kbd></dt>
+<dd><p>do not read/write the coverage cache</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--cache-dir</kbd></dt>
+<dd><p>directory for the coverage cache (default: a .flexpeak_cache/ beside the input file, which needs the input directory to be writable)</p>
+</dd>
+<dt><kbd>--preset</kbd></dt>
+<dd><p>starting point for the sweep</p>
+</dd>
+<dt><kbd>--tune-chroms</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">3</span></code></p>
+</dd>
+<dt><kbd>--replicates</kbd></dt>
+<dd><p>replicate files: tuning halves become replicate groups</p>
+</dd>
+<dt><kbd>--json</kbd></dt>
+<dd><p>emit JSON instead of text</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="flexpeak-qc">
+<span id="qc"></span><h3>qc<a class="headerlink" href="#flexpeak-qc" title="Link to this heading"></a></h3>
+<p>QC a sample, optionally against a call set</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">flexpeak</span> <span class="n">qc</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">t</span> <span class="n">TREATMENT</span> <span class="p">[</span><span class="o">-</span><span class="n">c</span> <span class="n">CONTROL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">chroms</span> <span class="n">CHROMS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">all</span><span class="o">-</span><span class="n">contigs</span><span class="p">]</span>
+            <span class="p">[</span><span class="o">--</span><span class="nb">bin</span><span class="o">-</span><span class="n">size</span> <span class="n">BIN_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">mapq</span> <span class="n">MAPQ</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">threads</span> <span class="n">THREADS</span><span class="p">]</span>
+            <span class="p">[</span><span class="o">--</span><span class="n">blacklist</span> <span class="n">BLACKLIST</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">tss</span> <span class="n">GTF</span><span class="o">|</span><span class="n">BED</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">cache</span><span class="p">]</span>
+            <span class="p">[</span><span class="o">--</span><span class="n">cache</span><span class="o">-</span><span class="nb">dir</span> <span class="n">CACHE_DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">p</span> <span class="n">PEAKS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">preset</span> <span class="n">PRESET</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">json</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="flexpeak-qc-named-arguments">
+<span id="-named-arguments_repeat2"></span><h4>Named Arguments<a class="headerlink" href="#flexpeak-qc-named-arguments" title="Link to this heading"></a></h4>
+<dl class="option-list">
+<dt><kbd>-t, --treatment</kbd></dt>
+<dd><p>treatment BAM/CRAM or bigWig</p>
+</dd>
+<dt><kbd>-c, --control</kbd></dt>
+<dd><p>control/input/IgG BAM or bigWig (optional; no-control mode is fully supported)</p>
+</dd>
+<dt><kbd>--chroms</kbd></dt>
+<dd><p>comma-separated chromosome subset (default: the assembled chromosomes – unplaced / random / alt contigs, chrM and EBV are left out)</p>
+</dd>
+<dt><kbd>--all-contigs</kbd></dt>
+<dd><p>also call on unplaced, random and alt contigs (everything in the file except chrM and EBV)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--bin-size</kbd></dt>
+<dd><p>bin size in bp (default: from preset, else 25)</p>
+</dd>
+<dt><kbd>--mapq</kbd></dt>
+<dd><p>minimum MAPQ for BAM input</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">30</span></code></p>
+</dd>
+<dt><kbd>--threads</kbd></dt>
+<dd><p>worker processes, one chromosome each, for reading a BAM and for the peak call itself (default 0: automatic – every CPU allocated to the job for the call; up to 8 for a large BAM, serial for a small one)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt><kbd>--blacklist</kbd></dt>
+<dd><p>BED of artefact regions to drop calls in (e.g. the ENCODE mm10 exclusion list); .bed or .bed.gz</p>
+</dd>
+<dt><kbd>--tss</kbd></dt>
+<dd><p>gene annotation (GTF/GFF) or TSS BED: adds the TSS enrichment score to the QC report (the ATAC signal-to-background metric)</p>
+</dd>
+<dt><kbd>--no-cache</kbd></dt>
+<dd><p>do not read/write the coverage cache</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--cache-dir</kbd></dt>
+<dd><p>directory for the coverage cache (default: a .flexpeak_cache/ beside the input file, which needs the input directory to be writable)</p>
+</dd>
+<dt><kbd>-p, --peaks</kbd></dt>
+<dd><p>existing FlexPeak nested TSV (else peaks are called first)</p>
+</dd>
+<dt><kbd>--preset</kbd></dt>
+<dd></dd>
+<dt><kbd>--json</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="flexpeak-stats">
+<span id="stats"></span><h3>stats<a class="headerlink" href="#flexpeak-stats" title="Link to this heading"></a></h3>
+<p>basic statistics figures (PDF) for an existing call set</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">flexpeak</span> <span class="n">stats</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">p</span> <span class="n">PEAKS</span> <span class="p">[</span><span class="o">-</span><span class="n">n</span> <span class="n">NAME</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">outdir</span> <span class="n">OUTDIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">title</span> <span class="n">TITLE</span><span class="p">]</span>
+               <span class="p">[</span><span class="o">--</span><span class="n">quiet</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="flexpeak-stats-named-arguments">
+<span id="-named-arguments_repeat3"></span><h4>Named Arguments<a class="headerlink" href="#flexpeak-stats-named-arguments" title="Link to this heading"></a></h4>
+<dl class="option-list">
+<dt><kbd>-p, --peaks</kbd></dt>
+<dd><p>FlexPeak nested TSV written by callpeak (&lt;name&gt;_peaks.nested.tsv)</p>
+</dd>
+<dt><kbd>-n, --name</kbd></dt>
+<dd><p>output prefix (default: taken from the peaks filename)</p>
+</dd>
+<dt><kbd>--outdir</kbd></dt>
+<dd><p>output directory</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'.'</span></code></p>
+</dd>
+<dt><kbd>--title</kbd></dt>
+<dd><p>title for the summary page</p>
+</dd>
+<dt><kbd>--quiet</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="flexpeak-scan">
+<span id="scan"></span><h3>scan<a class="headerlink" href="#flexpeak-scan" title="Link to this heading"></a></h3>
+<p>quick quantification of one chromosome at several bin sizes: distributions, clipped background, recommended settings</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">flexpeak</span> <span class="n">scan</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">t</span> <span class="n">TREATMENT</span> <span class="p">[</span><span class="o">-</span><span class="n">c</span> <span class="n">CONTROL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">chroms</span> <span class="n">CHROMS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">all</span><span class="o">-</span><span class="n">contigs</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="nb">bin</span><span class="o">-</span><span class="n">size</span> <span class="n">BIN_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">mapq</span> <span class="n">MAPQ</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">threads</span> <span class="n">THREADS</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">blacklist</span> <span class="n">BLACKLIST</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">tss</span> <span class="n">GTF</span><span class="o">|</span><span class="n">BED</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">cache</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">cache</span><span class="o">-</span><span class="nb">dir</span> <span class="n">CACHE_DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">scan</span><span class="o">-</span><span class="n">chrom</span> <span class="n">SCAN_CHROM</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">scan</span><span class="o">-</span><span class="n">windows</span> <span class="n">SCAN_WINDOWS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">scan</span><span class="o">-</span><span class="n">bins</span> <span class="n">SCAN_BINS</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">scan</span><span class="o">-</span><span class="n">sd</span> <span class="n">SCAN_SD</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">json</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">o</span> <span class="n">OUT</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="flexpeak-scan-named-arguments">
+<span id="-named-arguments_repeat4"></span><h4>Named Arguments<a class="headerlink" href="#flexpeak-scan-named-arguments" title="Link to this heading"></a></h4>
+<dl class="option-list">
+<dt><kbd>-t, --treatment</kbd></dt>
+<dd><p>treatment BAM/CRAM or bigWig</p>
+</dd>
+<dt><kbd>-c, --control</kbd></dt>
+<dd><p>control/input/IgG BAM or bigWig (optional; no-control mode is fully supported)</p>
+</dd>
+<dt><kbd>--chroms</kbd></dt>
+<dd><p>comma-separated chromosome subset (default: the assembled chromosomes – unplaced / random / alt contigs, chrM and EBV are left out)</p>
+</dd>
+<dt><kbd>--all-contigs</kbd></dt>
+<dd><p>also call on unplaced, random and alt contigs (everything in the file except chrM and EBV)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--bin-size</kbd></dt>
+<dd><p>bin size in bp (default: from preset, else 25)</p>
+</dd>
+<dt><kbd>--mapq</kbd></dt>
+<dd><p>minimum MAPQ for BAM input</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">30</span></code></p>
+</dd>
+<dt><kbd>--threads</kbd></dt>
+<dd><p>worker processes, one chromosome each, for reading a BAM and for the peak call itself (default 0: automatic – every CPU allocated to the job for the call; up to 8 for a large BAM, serial for a small one)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt><kbd>--blacklist</kbd></dt>
+<dd><p>BED of artefact regions to drop calls in (e.g. the ENCODE mm10 exclusion list); .bed or .bed.gz</p>
+</dd>
+<dt><kbd>--tss</kbd></dt>
+<dd><p>gene annotation (GTF/GFF) or TSS BED: adds the TSS enrichment score to the QC report (the ATAC signal-to-background metric)</p>
+</dd>
+<dt><kbd>--no-cache</kbd></dt>
+<dd><p>do not read/write the coverage cache</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--cache-dir</kbd></dt>
+<dd><p>directory for the coverage cache (default: a .flexpeak_cache/ beside the input file, which needs the input directory to be writable)</p>
+</dd>
+<dt><kbd>--scan-chrom</kbd></dt>
+<dd><p>profile this one chromosome instead of stratified windows</p>
+</dd>
+<dt><kbd>--scan-windows</kbd></dt>
+<dd><p>chromosomes to sample, one window each, 60 Mb in total (default 6)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">6</span></code></p>
+</dd>
+<dt><kbd>--scan-bins</kbd></dt>
+<dd><p>comma-separated bin sizes (default 10,25,50)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'10,25,50'</span></code></p>
+</dd>
+<dt><kbd>--scan-sd</kbd></dt>
+<dd><p>SD multiple that separates candidate signal from background (default 5)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">5.0</span></code></p>
+</dd>
+<dt><kbd>--json</kbd></dt>
+<dd><p>emit JSON instead of text</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>-o, --out</kbd></dt>
+<dd><p>also write the JSON here</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="flexpeak-diff">
+<span id="diff"></span><h3>diff<a class="headerlink" href="#flexpeak-diff" title="Link to this heading"></a></h3>
+<p>differential regions between two conditions (THOR-style HMM over the two-condition signal, replicates supported)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">flexpeak</span> <span class="n">diff</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">a</span> <span class="n">FILE</span> <span class="p">[</span><span class="n">FILE</span> <span class="o">...</span><span class="p">]</span> <span class="o">-</span><span class="n">b</span> <span class="n">FILE</span> <span class="p">[</span><span class="n">FILE</span> <span class="o">...</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">control</span><span class="o">-</span><span class="n">a</span> <span class="p">[</span><span class="n">FILE</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">control</span><span class="o">-</span><span class="n">b</span> <span class="p">[</span><span class="n">FILE</span> <span class="o">...</span><span class="p">]]</span> <span class="p">[</span><span class="o">-</span><span class="n">n</span> <span class="n">NAME</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">outdir</span> <span class="n">OUTDIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">chroms</span> <span class="n">CHROMS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">bin</span><span class="o">-</span><span class="n">size</span> <span class="n">BIN_SIZE</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">norm</span> <span class="p">{</span><span class="n">background</span><span class="p">,</span><span class="n">tmm</span><span class="p">,</span><span class="n">total</span><span class="p">}]</span> <span class="p">[</span><span class="o">-</span><span class="n">q</span> <span class="n">QVALUE</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">fold</span> <span class="n">MIN_FOLD</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">count</span> <span class="n">MIN_COUNT</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="nb">min</span><span class="o">-</span><span class="n">width</span> <span class="n">MIN_WIDTH</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">posterior</span><span class="o">-</span><span class="n">cutoff</span> <span class="n">POSTERIOR_CUTOFF</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">rho</span> <span class="n">RHO</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">within</span><span class="o">-</span><span class="n">peaks</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">scan</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">mapq</span> <span class="n">MAPQ</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">threads</span> <span class="n">THREADS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">cache</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">cache</span><span class="o">-</span><span class="nb">dir</span> <span class="n">CACHE_DIR</span><span class="p">]</span>
+              <span class="p">[</span><span class="o">--</span><span class="n">quiet</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="flexpeak-diff-named-arguments">
+<span id="-named-arguments_repeat5"></span><h4>Named Arguments<a class="headerlink" href="#flexpeak-diff-named-arguments" title="Link to this heading"></a></h4>
+<dl class="option-list">
+<dt><kbd>-a, --cond-a</kbd></dt>
+<dd><p>condition A BAM/bigWig files (replicates)</p>
+</dd>
+<dt><kbd>-b, --cond-b</kbd></dt>
+<dd><p>condition B BAM/bigWig files (replicates)</p>
+</dd>
+<dt><kbd>--control-a</kbd></dt>
+<dd><p>input/IgG for condition A (optional)</p>
+</dd>
+<dt><kbd>--control-b</kbd></dt>
+<dd><p>input/IgG for condition B (optional)</p>
+</dd>
+<dt><kbd>-n, --name</kbd></dt>
+<dd><p>output prefix</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'flexpeak_diff'</span></code></p>
+</dd>
+<dt><kbd>--outdir</kbd></dt>
+<dd><p>output directory</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'.'</span></code></p>
+</dd>
+<dt><kbd>--chroms</kbd></dt>
+<dd><p>comma-separated chromosome subset</p>
+</dd>
+<dt><kbd>--bin-size</kbd></dt>
+<dd><p>bin size for the HMM (default: from the quick scan, else 100 bp)</p>
+</dd>
+<dt><kbd>--norm</kbd></dt>
+<dd><p>Possible choices: background, tmm, total</p>
+<p>library normalisation: background (match the clipped background level; default), tmm (trimmed mean of M-values over informative bins), total (library size)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'background'</span></code></p>
+</dd>
+<dt><kbd>-q, --qvalue</kbd></dt>
+<dd><p>FDR cutoff</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0.05</span></code></p>
+</dd>
+<dt><kbd>--min-fold</kbd></dt>
+<dd><p>minimum absolute fold change between conditions (default 1.5)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">1.5</span></code></p>
+</dd>
+<dt><kbd>--min-count</kbd></dt>
+<dd><p>minimum normalised counts in a region, summed over conditions (default 10)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">10.0</span></code></p>
+</dd>
+<dt><kbd>--min-width</kbd></dt>
+<dd><p>minimum region width (default 2 bins)</p>
+</dd>
+<dt><kbd>--posterior-cutoff</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">0.5</span></code></p>
+</dd>
+<dt><kbd>--rho</kbd></dt>
+<dd><p>fix the beta-binomial overdispersion (default: from replicates, else EM floored at 0.02)</p>
+</dd>
+<dt><kbd>--within-peaks</kbd></dt>
+<dd><p>restrict differential calls to the union of FlexPeak peaks called on each pooled condition</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--no-scan</kbd></dt>
+<dd><p>skip the quick scan that picks the bin size and scale</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--mapq</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">30</span></code></p>
+</dd>
+<dt><kbd>--threads</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt><kbd>--no-cache</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+<dt><kbd>--cache-dir</kbd></dt>
+<dd></dd>
+<dt><kbd>--quiet</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+<p><dl>
+<dt>examples:</dt><dd><p># BAM input, self-tuned, nested output
+flexpeak callpeak -t chip.bam -c input.bam -n H3K9me3_sample</p>
+<p># bigWig input with a preset, no tuning sweep
+flexpeak callpeak -t signal.bw –preset h3k27me3 –no-tune -n K27</p>
+<p># quick scan of chr1 at 10/25/50 bp: distributions, background, recommended settings
+flexpeak scan -t chip.bam</p>
+<p># scan first, then tune a small grid from its recommendation (fastest path)
+flexpeak callpeak -t chip.bam -c input.bam -n sample –quick</p>
+<p># inspect what the tuner chose and why
+flexpeak tune -t chip.bam –chroms chr1,chr19</p>
+<p># differential regions between two conditions, THOR-style, with replicates
+flexpeak diff -a a_rep1.bam a_rep2.bam -b b_rep1.bam b_rep2.bam -n A_vs_B</p>
+<p># QC an existing call set
+flexpeak qc -t chip.bam -p out_peaks.nested.tsv</p>
+<p># basic statistics figures (PDF, Arial) for a call set already on disk
+flexpeak stats -p K27_peaks.nested.tsv –outdir figures</p>
+</dd>
+</dl>
+</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="differential.html" class="btn btn-neutral float-left" title="Differential calling" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="DESIGN.html" class="btn btn-neutral float-right" title="FlexPeak — Methods" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Hua Huang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

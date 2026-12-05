@@ -1,0 +1,613 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlexPeak — Methods &mdash; FlexPeak 1.1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=abce92b8" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Benchmark" href="benchmark.html" />
+    <link rel="prev" title="Command-line reference" href="cli.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            FlexPeak
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#conda-environment">Conda environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#verify-the-installation">Verify the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#chip-seq-with-an-input-control">ChIP-seq with an input control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#cut-run-or-cut-tag-without-a-control">CUT&amp;RUN or CUT&amp;Tag without a control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#from-a-bigwig-with-a-preset">From a bigWig, with a preset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#several-workers-an-exclusion-list-and-the-qc-page">Several workers, an exclusion list and the QC page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#atac-seq">ATAC-seq</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#what-a-run-writes">What a run writes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#from-python">From Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="TUTORIAL.html">Tutorial: A Tiny Reproducible FlexPeak Run</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#run">Run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#inspect-qc">Inspect QC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#callpeak">callpeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#scan">scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#diff">diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#tune">tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#qc">qc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commands.html#stats">stats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="input_output.html">Input and output</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="input_output.html#input">Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_output.html#call-set">Call set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="input_output.html#quality-control-report">Quality-control report</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters and presets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#main-options-of-callpeak">Main options of <code class="docutils literal notranslate"><span class="pre">callpeak</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#presets">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#low-depth-libraries">Low-depth libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#parallel-execution">Parallel execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="atac.html">ATAC-seq</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="atac.html#what-the-preset-changes">What the preset changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atac.html#quality-control">Quality control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="differential.html">Differential calling</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="differential.html#method">Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="differential.html#output">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command-line reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#flexpeak-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#flexpeak-named-arguments">Named Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#Sub-commands">Sub-commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-callpeak">callpeak</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-tune">tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-qc">qc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-stats">stats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-scan">scan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#flexpeak-diff">diff</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Methods and evaluation</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">FlexPeak — Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#signal-representation">2. Signal representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#background-model">3. Background model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#local-background">3.1 Local background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#depth-aware-background">3.2 Depth-aware background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dispersion">3.3 Dispersion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#segmentation">4. Segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#region-testing-and-fdr">5. Region testing and FDR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sub-peaks-and-nested-output">6. Sub-peaks and nested output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#self-tuning">7. Self-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#differential-calling">8. Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#quality-control">9. Quality control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#implementation-and-performance">10. Implementation and performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evaluation">11. Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limitations">12. Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark.html">Benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#loading-signal">Loading signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.load_signal"><code class="docutils literal notranslate"><span class="pre">load_signal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.Coverage"><code class="docutils literal notranslate"><span class="pre">Coverage</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#calling-peaks">Calling peaks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.call_peaks"><code class="docutils literal notranslate"><span class="pre">call_peaks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.CallParams"><code class="docutils literal notranslate"><span class="pre">CallParams</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.preset_params"><code class="docutils literal notranslate"><span class="pre">preset_params()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.BackgroundModel"><code class="docutils literal notranslate"><span class="pre">BackgroundModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#self-tuning-and-scanning">Self-tuning and scanning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.tune"><code class="docutils literal notranslate"><span class="pre">tune()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.TuneResult"><code class="docutils literal notranslate"><span class="pre">TuneResult</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.TuningObjective"><code class="docutils literal notranslate"><span class="pre">TuningObjective</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.scan_file"><code class="docutils literal notranslate"><span class="pre">scan_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.scan_coverage"><code class="docutils literal notranslate"><span class="pre">scan_coverage()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.ScanProfile"><code class="docutils literal notranslate"><span class="pre">ScanProfile</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#call-sets">Call sets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.NestedPeakSet"><code class="docutils literal notranslate"><span class="pre">NestedPeakSet</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.Region"><code class="docutils literal notranslate"><span class="pre">Region</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.SubPeak"><code class="docutils literal notranslate"><span class="pre">SubPeak</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.peaks.read_nested_tsv"><code class="docutils literal notranslate"><span class="pre">read_nested_tsv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#simulation">Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flexpeak.simulate.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation and license</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#citing-flexpeak">Citing FlexPeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="citation.html#package-information">Package information</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">FlexPeak</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">FlexPeak — Methods</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/helenhuangmath/FlexPeak/blob/main/docs/DESIGN.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="flexpeak-methods">
+<h1>FlexPeak — Methods<a class="headerlink" href="#flexpeak-methods" title="Link to this heading"></a></h1>
+<p>This document describes the statistical method implemented in FlexPeak and
+the reasoning behind its main design choices. Usage is described in the
+<a class="reference external" href="https://github.com/helenhuangmath/FlexPeak#readme">README</a> and a worked example in <a class="reference internal" href="TUTORIAL.html"><span class="std std-doc">tutorial</span></a>;
+the benchmark protocol is in <a class="reference external" href="https://github.com/helenhuangmath/FlexPeak/blob/main/Benchmark/README.md">Benchmark/README.md</a>.
+Every default in <code class="docutils literal notranslate"><span class="pre">flexpeak.caller.CallParams</span></code> is documented in the source
+with the measurement on which it is based.</p>
+<section id="overview">
+<h2>1. Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>FlexPeak calls enriched regions in ChIP-seq, CUT&amp;RUN, CUT&amp;Tag and ATAC-seq
+data. Its aims are:</p>
+<ul class="simple">
+<li><p>to call narrow peaks and broad domains in one run, reporting focal
+sub-peaks nested inside the domains that contain them;</p></li>
+<li><p>to keep the false discovery rate meaningful on overdispersed and shallow
+libraries;</p></li>
+<li><p>to require no declared mark type and no hand-tuned parameters.</p></li>
+</ul>
+<p>Every call carries a p-value and a q-value from an explicit statistical
+model. The method contains no learned component and uses no training data:
+parameters are adapted to each sample at run time from the sample’s own
+reads (§7).</p>
+<p>The pipeline has five stages: coverage (§2), background (§3), segmentation
+(§4), region testing (§5) and sub-peak detection (§6), optionally preceded
+by self-tuning (§7).</p>
+</section>
+<section id="signal-representation">
+<h2>2. Signal representation<a class="headerlink" href="#signal-representation" title="Link to this heading"></a></h2>
+<p>Alignments are read once per chromosome into fragment coordinates. For
+paired-end data each proper pair is one fragment; single-end reads are
+extended by a fragment length estimated from strand cross-correlation.
+Fragments are binned into per-chromosome coverage arrays at a <em>reporting</em>
+resolution (10–100 bp depending on the preset). Segmentation (§4) runs at a
+coarser, data-derived scale, and its result is mapped back to the reporting
+bins, so the reporting bin size sets the resolution of the output, not its
+sensitivity.</p>
+<p>bigWig input is rescaled to pseudo-counts; p-values computed from it are
+flagged as approximate. By default only assembled chromosomes are analysed.</p>
+</section>
+<section id="background-model">
+<h2>3. Background model<a class="headerlink" href="#background-model" title="Link to this heading"></a></h2>
+<section id="local-background">
+<h3>3.1 Local background<a class="headerlink" href="#local-background" title="Link to this heading"></a></h3>
+<p>The expected count <code class="docutils literal notranslate"><span class="pre">mu_i</span></code> of bin <code class="docutils literal notranslate"><span class="pre">i</span></code> is a local background in the manner of
+MACS: the maximum over several window scales of the local mean. With a
+control it is estimated from the control (scaled to the treatment depth);
+without one, from the treatment itself.</p>
+<p>Estimated from the treatment, a windowed mean contains the signal it is
+meant to be compared with, and the fold enrichment of a wide feature
+collapses toward 1. The estimate is therefore iterated: bins whose smoothed
+signal exceeds <code class="docutils literal notranslate"><span class="pre">exclude_fold</span></code> (default 2) times the current background are
+held out and the window means are recomputed from the remaining bins. Two
+details make this reliable:</p>
+<ul class="simple">
+<li><p><strong>Signal is judged on a smoothed track</strong>, at about a tenth of the
+narrowest window. Judging single bins would hold out the upper tail of
+pure noise and bias the background downward.</p></li>
+<li><p><strong>The remaining downward bias of one-sided exclusion is corrected</strong> by the
+median ratio of plain to masked means over the windows from which the
+exclusion removed least. On pure noise this correction restores the plain
+mean.</p></li>
+</ul>
+<p>The background never falls below a floor: the median of the smoothed track,
+read at the first smoothing scale at which that median is positive and,
+for count data, at which the median window holds at least ten fragments.
+The genome mean is not used, because a sample with a large fraction of its
+genome in domains carries those domains in its mean.</p>
+<p>For domain marks (background windows of at least 500 kb), the exclusion
+threshold is additionally anchored on a running median of the smoothed
+track, so that widespread moderate enrichment cannot raise its own
+background.</p>
+</section>
+<section id="depth-aware-background">
+<h3>3.2 Depth-aware background<a class="headerlink" href="#depth-aware-background" title="Link to this heading"></a></h3>
+<p>A window mean is a rate estimate whose precision is set by the number of
+fragments in the window, not by its width. For count data of known depth
+two rules adapt the background to the library; deep libraries are not
+affected by either.</p>
+<ul class="simple">
+<li><p>Each window is widened to the width expected to contain about 20
+fragments at the library’s fragment rate.</p></li>
+<li><p>A stretch is held out as signal only if it exceeds both <code class="docutils literal notranslate"><span class="pre">exclude_fold</span></code>
+times the background and the background plus three standard deviations of
+Poisson fragment noise for the judged window. Without the second
+condition a single fragment exceeds twice the background on a shallow
+library, every covered stretch is held out, and the background is fitted
+on empty bins.</p></li>
+</ul>
+</section>
+<section id="dispersion">
+<h3>3.3 Dispersion<a class="headerlink" href="#dispersion" title="Link to this heading"></a></h3>
+<p>Counts are modelled as negative binomial,</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>count_i ~ NB(mu_i, alpha(mu_i)),   alpha(mu) = a0 + a1 / mu,
+</pre></div>
+</div>
+<p>with the mean–dispersion trend fitted genome-wide on background bins
+(DESeq2/csaw style), so that sparse chromosomes borrow strength from the
+whole genome. A Poisson background, which assumes the variance equals the
+mean, gives inflated significance on overdispersed libraries: on the
+simulated null genome of the benchmark, FlexPeak reports 2 regions with the
+negative binomial and 39 with a Poisson background (<code class="docutils literal notranslate"><span class="pre">--poisson</span></code>).</p>
+<p>Coverage is autocorrelated, because one fragment spans several bins. The
+lag-1 correlation <code class="docutils literal notranslate"><span class="pre">rho</span></code> of background residuals is estimated once per
+sample, and the variance of a sum of <code class="docutils literal notranslate"><span class="pre">n</span></code> bins is inflated by the exact
+finite-length AR(1) factor</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>f(n) = 1 + 2 rho / (1 - rho) * (1 - (1 - rho^n) / (n (1 - rho))).
+</pre></div>
+</div>
+<p>The trend <code class="docutils literal notranslate"><span class="pre">(a0,</span> <span class="pre">a1)</span></code> can be fixed across the libraries of an experiment
+(<code class="docutils literal notranslate"><span class="pre">--dispersion</span></code>, <code class="docutils literal notranslate"><span class="pre">--segment-dispersion</span></code>) so that they are tested under a
+common noise model.</p>
+</section>
+</section>
+<section id="segmentation">
+<h2>4. Segmentation<a class="headerlink" href="#segmentation" title="Link to this heading"></a></h2>
+<p>A three-state negative binomial hidden Markov model (background, weak and
+strong enrichment) is fitted to each chromosome. State <code class="docutils literal notranslate"><span class="pre">k</span></code> emits
+<code class="docutils literal notranslate"><span class="pre">NB(m_k</span> <span class="pre">*</span> <span class="pre">mu_i,</span> <span class="pre">alpha_i)</span></code>, so the per-bin background — and with it the
+control and local structure — stays inside the model. The multipliers <code class="docutils literal notranslate"><span class="pre">m_k</span></code>
+and the transition matrix are estimated by Baum–Welch; the background
+multiplier is constrained near 1 and the enriched multipliers are kept
+apart. Regions are runs of bins whose posterior probability of enrichment
+exceeds <code class="docutils literal notranslate"><span class="pre">posterior_cutoff</span></code>. Boundaries therefore come from the posterior,
+not from a fixed gap-merging distance, which is what makes island-merging
+callers over-merge.</p>
+<p><strong>Segmentation scale.</strong> Sparse coverage at the reporting resolution is
+mostly empty bins; segmented bin by bin, a domain is cut at every run of
+zeros. The HMM therefore runs on coarsened bins of <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">/</span> <span class="pre">8</span></code>, where <code class="docutils literal notranslate"><span class="pre">L</span></code> is the
+autocorrelation length of the sample (75th percentile over chromosomes,
+since sparsity biases the estimate downward), floored at 100 bp. The
+dispersion of a coarsened bin is fitted on the coarsened sums directly; the
+per-bin trend evaluated at the summed mean would overstate it by the
+coarsening factor and make the states indistinguishable.</p>
+<p><strong>Dwell time.</strong> Unconstrained, Baum–Welch learns enriched runs far shorter
+than the features in the data and segments domains into fragments. The
+enriched self-transition probability is floored so that the expected dwell
+is at least the larger of <code class="docutils literal notranslate"><span class="pre">min_width</span></code> and <code class="docutils literal notranslate"><span class="pre">L</span></code> (capped at <code class="docutils literal notranslate"><span class="pre">max_dwell</span></code>).</p>
+<p>On long chromosomes the Baum–Welch iterations can be run on evenly spaced
+blocks covering a fraction of the chromosome (<code class="docutils literal notranslate"><span class="pre">hmm_fit_fraction</span></code>; 0.25 in
+the ATAC preset), while the posterior is always computed on the whole
+chromosome.</p>
+</section>
+<section id="region-testing-and-fdr">
+<h2>5. Region testing and FDR<a class="headerlink" href="#region-testing-and-fdr" title="Link to this heading"></a></h2>
+<p>Each region is tested on its aggregate count: the observed sum is compared
+with <code class="docutils literal notranslate"><span class="pre">NB(sum</span> <span class="pre">mu_i,</span> <span class="pre">alpha_eff)</span></code>, where <code class="docutils literal notranslate"><span class="pre">alpha_eff</span></code> is derived from the
+variance of the sum, <code class="docutils literal notranslate"><span class="pre">f(n)</span> <span class="pre">*</span> <span class="pre">sum(mu_i</span> <span class="pre">+</span> <span class="pre">alpha_i</span> <span class="pre">mu_i^2)</span></code> (§3.3), not from
+the per-bin dispersion applied to the total. The latter would inflate the
+variance in proportion to the region width and penalise broad domains.</p>
+<p>A region must also reach a minimum fold enrichment (<code class="docutils literal notranslate"><span class="pre">min_fold</span></code>, default
+1.2). This floor is deliberately low: because the background is a maximum
+over windows it lies slightly above the true level, and a 1.6-fold domain
+measures about 1.35-fold against it. Significance, not the fold floor,
+controls false calls.</p>
+<p><strong>FDR scope.</strong> Benjamini–Hochberg correction is applied over the whole
+genome, not only over the candidates the HMM returned: the number of tests
+is the number of candidate-sized tiles in the genome (genome size divided
+by the median candidate width), with untested tiles counted as null. The
+HMM screened the genome before returning candidates, and correcting over
+the candidates alone would not account for that selection. Sub-peaks are
+corrected separately, among themselves.</p>
+<p>Nearby regions are joined across a gap of at most <code class="docutils literal notranslate"><span class="pre">max_gap</span></code> only when the
+gap is itself enriched to at least <code class="docutils literal notranslate"><span class="pre">gap_fold_fraction</span></code> of the weaker
+neighbour’s fold. Regions wider than <code class="docutils literal notranslate"><span class="pre">max_width</span></code> (50 kb in the ATAC preset)
+are reported as their sub-peaks.</p>
+</section>
+<section id="sub-peaks-and-nested-output">
+<h2>6. Sub-peaks and nested output<a class="headerlink" href="#sub-peaks-and-nested-output" title="Link to this heading"></a></h2>
+<p>Sub-peaks are detected in one of two ways.</p>
+<p><strong>Scale-space detection</strong> (narrow marks, and whenever the background
+windows are themselves local). The signal within a region is smoothed at a
+ladder of bandwidths; local maxima that persist across scales are kept and
+single-scale maxima are discarded as noise. Each maximum’s footprint is
+found by descending from the summit on the first smoothing level. Inside a
+domain, a sub-peak is tested against the domain’s own level (the median
+1 kb-smoothed fold within the domain), since it claims focal structure on
+top of the domain. Because candidates are local maxima, their p-values are
+not uniform under the null; a pooled outlier gate is applied in addition
+to the FDR: the log fold over the domain level must exceed the median of
+all candidates by <code class="docutils literal notranslate"><span class="pre">subpeak_domain_z</span></code> (default 4) robust standard
+deviations.</p>
+<p><strong>Focal pass</strong> (domain and mixed marks, whose background windows are much
+wider than a focal peak). Sliding window sums at one or more focal scales
+are tested against a local background: the mean of flanking windows with
+the tested window left out, floored at a fraction of the robust background
+level. The dispersion of the window sums is measured on the sums
+themselves, iteratively excluding windows the fit itself calls enriched.
+Significant windows are corrected by BH over all positions and assembled
+from fine to coarse scales. Focal regions inside a first-pass region become
+its sub-peaks; elsewhere they are standalone peaks.</p>
+<p><strong>Residual test.</strong> A region holding sub-peaks is re-tested with the
+sub-peak bins removed. If the remainder is not enriched — or carries less
+than <code class="docutils literal notranslate"><span class="pre">domain_residual_share</span></code> of the region’s excess — the region is
+reported as its sub-peaks rather than as a domain. A promoter cluster is
+then a set of peaks, and a Polycomb domain remains a domain.</p>
+<p>The output is one nested call set: regions labelled <code class="docutils literal notranslate"><span class="pre">domain</span></code> (≥ 2 kb by
+default) or <code class="docutils literal notranslate"><span class="pre">peak</span></code>, each with its sub-peaks. It is written as narrowPeak
+(sub-peaks and isolated peaks), broadPeak (regions), BED12 (regions with
+sub-peaks as blocks) and a native TSV holding the full structure and the
+resolved parameters.</p>
+</section>
+<section id="self-tuning">
+<h2>7. Self-tuning<a class="headerlink" href="#self-tuning" title="Link to this heading"></a></h2>
+<p>The parameters with the largest effect — the posterior cutoff, the fold
+floor and the segmentation scale — are chosen per sample without external
+data. The reads on a stratified subset of chromosomes are split
+binomially into two halves, which are independent draws of the same signal.
+Each candidate setting is called on one half and scored by:</p>
+<ol class="arabic simple">
+<li><p><strong>Held-out fit.</strong> The fold of each called piece is read from one half,
+and the score is the gain in Poisson log-likelihood of the other half’s
+reads under that piecewise enrichment relative to background alone. The
+term is two-sided: missed enrichment forfeits its evidence, called noise
+is not reproduced by the other half, and over-merging dilutes the fold
+over background bins.</p></li>
+<li><p><strong>Split stability.</strong> Agreement (Jaccard) between the calls on the two
+halves.</p></li>
+<li><p><strong>Territory penalty.</strong> Stability and reproducibility are both maximised by
+merging everything into a few large regions, so a penalty on called
+territory is required.</p></li>
+<li><p><strong>Replicate support</strong>, when replicates are given (<code class="docutils literal notranslate"><span class="pre">--replicates</span></code>): the
+tuning halves are then replicate groups, and the share of calls supported
+by the replicates enters the objective.</p></li>
+</ol>
+<p>The setting is taken from the plateau of the objective curve, not from its
+maximum. The background is fitted once per half and the HMM once per half
+and segmentation setting, since the other parameters only threshold its
+output. <code class="docutils literal notranslate"><span class="pre">--no-tune</span></code> with a <code class="docutils literal notranslate"><span class="pre">--preset</span></code> gives fixed, bit-identical runs.</p>
+<p><strong>Quick scan.</strong> <code class="docutils literal notranslate"><span class="pre">flexpeak</span> <span class="pre">scan</span></code> (and <code class="docutils literal notranslate"><span class="pre">callpeak</span> <span class="pre">--quick</span></code>) profiles six 10 Mb
+windows at several bin sizes before the full run. Background and candidate
+signal are separated by iterative sigma clipping; the excess of the
+observed tail over that of a negative binomial with the clipped moments is
+the signal fraction, measured on the raw and on the smoothed track. The
+sample is classified as narrow, broad, mixed or null, and the class sets
+the bin size, background windows, segmentation scale and merging distance.
+<code class="docutils literal notranslate"><span class="pre">--quick</span></code> then tunes a few parameters, one at a time, on four 25 Mb windows.</p>
+</section>
+<section id="differential-calling">
+<h2>8. Differential calling<a class="headerlink" href="#differential-calling" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">flexpeak</span> <span class="pre">diff</span></code> compares two conditions. Samples are normalised (by matched
+background level by default, or by TMM or library size) and replicates are
+averaged within each condition. For each bin, the proportion of signal from
+condition A, given the total, is modelled by a three-state HMM (unchanged,
+higher in A, higher in B) with beta-binomial emissions, so that depth is
+factored out bin by bin and empty bins carry no information. The
+overdispersion is estimated from replicate scatter when replicates exist
+and within the EM otherwise, with a floor corresponding to a biological
+coefficient of variation of 0.2. The dwell floor comes from the
+autocorrelation length of the log ratio.</p>
+<p>Candidate regions are tested two-sided on their aggregate split with a
+region-level overdispersion (replicate scatter of region sums, shrunk
+toward the prior), followed by BH correction over the candidates. A
+candidate must also be enriched over the control, or over the local
+background of the pooled signal, in at least one condition; without this
+gate the model follows regional background differences between the
+conditions. Bins are coarsened until the two conditions together average
+at least ten fragments per bin.</p>
+</section>
+<section id="quality-control">
+<h2>9. Quality control<a class="headerlink" href="#quality-control" title="Link to this heading"></a></h2>
+<p>Each run reports library metrics (fragments, fraction of empty bins,
+coverage Gini coefficient, autocorrelation length, background dispersion,
+fraction of the genome held out of the background), call-set metrics
+(numbers of regions, domains and sub-peaks, width distribution and its
+bimodality, genome fraction, FRiP) and a coarse grade (A–D) with the
+reasons for it. For ATAC-seq the enrichment component is the TSS
+enrichment score and the report adds the fragment-size distribution
+(nucleosome-free and mono-nucleosome fractions). The normalised strand
+cross-correlation coefficient is reported for single-end data only.</p>
+</section>
+<section id="implementation-and-performance">
+<h2>10. Implementation and performance<a class="headerlink" href="#implementation-and-performance" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Each chromosome is read once; coverage is built with <code class="docutils literal notranslate"><span class="pre">bincount</span></code> on a
+difference array.</p></li>
+<li><p>The background fit, the segmentation and the sub-peak search run with
+one chromosome per worker process; the result is identical to that of a
+serial run.</p></li>
+<li><p>On long chromosomes the background is fitted on block means of half the
+exclusion scale and interpolated, since it resolves nothing finer.</p></li>
+<li><p>Region statistics come from prefix sums and one vectorised negative
+binomial test per chromosome; sub-peaks are searched only in regions
+that pass the region-level FDR.</p></li>
+<li><p>The forward–backward and Viterbi recursions are compiled with numba when
+available, with a NumPy implementation that gives the same results.</p></li>
+<li><p>Binned coverage is cached for the duration of a run and deleted at the
+end unless <code class="docutils literal notranslate"><span class="pre">--keep-cache</span></code> is given.</p></li>
+</ul>
+</section>
+<section id="evaluation">
+<h2>11. Evaluation<a class="headerlink" href="#evaluation" title="Link to this heading"></a></h2>
+<p>The benchmark (<code class="docutils literal notranslate"><span class="pre">Benchmark/</span></code>) uses simulated data with known truth: narrow,
+broad, mixed, low-quality, sparse and null datasets. Metrics are base-pair
+precision, recall, F1 and Jaccard; region-level recall; a fragmentation
+index (share of true domains covered by more than one call); a fusion index
+(share of calls spanning more than one true domain); boundary error; and the
+number of calls on the null genome. Comparators (MACS2, MACS3, SICER2,
+SEACR, THOR) are run as external programs on the same alignments and
+control, at their nominal FDR, with the exact versions and command lines
+recorded.</p>
+<p>Each main design choice can be switched off, so its contribution can be
+measured:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Design choice</p></th>
+<th class="head"><p>Switch that disables it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Negative binomial background</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--poisson</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Signal exclusion in the background</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--background-exclude-fold</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Depth-aware windows and noise-aware exclusion</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">background_depth_aware=False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dwell-time floor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--no-dwell-floor</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Segmentation-bin floor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">min_segment_bin_bp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Genome-scoped region FDR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fdr_scope=&quot;candidates&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Sub-peaks tested against the domain level</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">subpeak_vs_domain=False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sub-peak boundaries on the smoothed signal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">subpeak_descent_level=0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Held-out term of the tuning objective</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TuningObjective(heldout_weight=0)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="limitations">
+<h2>12. Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The quantitative evaluation is on simulated data whose background is drawn
+from the model family FlexPeak assumes; this favours it on the null
+dataset in particular.</p></li>
+<li><p>The self-tuning sweep reproduces the default parameters on the simulated
+datasets and does not yet improve on them; the held-out objective is not
+sensitive enough to boundary precision to choose an absolute
+segmentation scale.</p></li>
+<li><p>The background is a maximum over windows and lies somewhat above the true
+level, so calls are conservative; regions are wider than those of
+summit-based callers, with the summit-level detail carried by the
+sub-peaks.</p></li>
+<li><p>Without a control, regions of elevated copy number in aneuploid samples
+raise the local background but are not modelled explicitly.</p></li>
+<li><p>Gene annotation of peaks and an HTML report are not provided.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cli.html" class="btn btn-neutral float-left" title="Command-line reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="benchmark.html" class="btn btn-neutral float-right" title="Benchmark" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Hua Huang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

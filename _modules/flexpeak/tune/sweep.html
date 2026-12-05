@@ -1,0 +1,789 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>flexpeak.tune.sweep &mdash; FlexPeak 1.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=abce92b8" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FlexPeak
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#conda-environment">Conda environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#verify-the-installation">Verify the installation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#chip-seq-with-an-input-control">ChIP-seq with an input control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#cut-run-or-cut-tag-without-a-control">CUT&amp;RUN or CUT&amp;Tag without a control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#from-a-bigwig-with-a-preset">From a bigWig, with a preset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#several-workers-an-exclusion-list-and-the-qc-page">Several workers, an exclusion list and the QC page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#atac-seq">ATAC-seq</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#what-a-run-writes">What a run writes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#from-python">From Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../TUTORIAL.html">Tutorial: A Tiny Reproducible FlexPeak Run</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#run">Run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#inspect-qc">Inspect QC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../commands.html">Commands</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#callpeak">callpeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#scan">scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#diff">diff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#tune">tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#qc">qc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../commands.html#stats">stats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../input_output.html">Input and output</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../input_output.html#input">Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../input_output.html#call-set">Call set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../input_output.html#quality-control-report">Quality-control report</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parameters.html">Parameters and presets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../parameters.html#main-options-of-callpeak">Main options of <code class="docutils literal notranslate"><span class="pre">callpeak</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parameters.html#presets">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parameters.html#low-depth-libraries">Low-depth libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parameters.html#parallel-execution">Parallel execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../atac.html">ATAC-seq</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../atac.html#what-the-preset-changes">What the preset changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../atac.html#quality-control">Quality control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../differential.html">Differential calling</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../differential.html#method">Method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../differential.html#output">Output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">Command-line reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#flexpeak-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#flexpeak-named-arguments">Named Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli.html#Sub-commands">Sub-commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-callpeak">callpeak</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-tune">tune</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-qc">qc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-stats">stats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-scan">scan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cli.html#flexpeak-diff">diff</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Methods and evaluation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../DESIGN.html">FlexPeak — Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#overview">1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#signal-representation">2. Signal representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#background-model">3. Background model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../DESIGN.html#local-background">3.1 Local background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../DESIGN.html#depth-aware-background">3.2 Depth-aware background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../DESIGN.html#dispersion">3.3 Dispersion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#segmentation">4. Segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#region-testing-and-fdr">5. Region testing and FDR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#sub-peaks-and-nested-output">6. Sub-peaks and nested output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#self-tuning">7. Self-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#differential-calling">8. Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#quality-control">9. Quality control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#implementation-and-performance">10. Implementation and performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#evaluation">11. Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../DESIGN.html#limitations">12. Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmark.html">Benchmark</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#loading-signal">Loading signal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.load_signal"><code class="docutils literal notranslate"><span class="pre">load_signal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.Coverage"><code class="docutils literal notranslate"><span class="pre">Coverage</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#calling-peaks">Calling peaks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.call_peaks"><code class="docutils literal notranslate"><span class="pre">call_peaks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.CallParams"><code class="docutils literal notranslate"><span class="pre">CallParams</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.preset_params"><code class="docutils literal notranslate"><span class="pre">preset_params()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.BackgroundModel"><code class="docutils literal notranslate"><span class="pre">BackgroundModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#self-tuning-and-scanning">Self-tuning and scanning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.tune"><code class="docutils literal notranslate"><span class="pre">tune()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.TuneResult"><code class="docutils literal notranslate"><span class="pre">TuneResult</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.TuningObjective"><code class="docutils literal notranslate"><span class="pre">TuningObjective</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.scan_file"><code class="docutils literal notranslate"><span class="pre">scan_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.scan_coverage"><code class="docutils literal notranslate"><span class="pre">scan_coverage()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.ScanProfile"><code class="docutils literal notranslate"><span class="pre">ScanProfile</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#call-sets">Call sets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.NestedPeakSet"><code class="docutils literal notranslate"><span class="pre">NestedPeakSet</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.Region"><code class="docutils literal notranslate"><span class="pre">Region</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.SubPeak"><code class="docutils literal notranslate"><span class="pre">SubPeak</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.peaks.read_nested_tsv"><code class="docutils literal notranslate"><span class="pre">read_nested_tsv()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api.html#simulation">Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api.html#flexpeak.simulate.simulate"><code class="docutils literal notranslate"><span class="pre">simulate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../citation.html">Citation and license</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../citation.html#citing-flexpeak">Citing FlexPeak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../citation.html#support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../citation.html#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../citation.html#package-information">Package information</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FlexPeak</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">flexpeak.tune.sweep</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for flexpeak.tune.sweep</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Runtime self-tuning: parameter sweep on a stratified chromosome subset.</span>
+
+<span class="sd">DESIGN.md section 7.  There is no pretrained model and no training corpus.  The</span>
+<span class="sd">tuner learns from the sample in front of it:</span>
+
+<span class="sd">  1. build coverage once on a stratified chromosome subset, cached</span>
+<span class="sd">  2. split the reads into two random halves (Coverage.split)</span>
+<span class="sd">  3. sweep the parameter grid, calling on each half</span>
+<span class="sd">  4. score each half's calls against the *other* half's reads, plus the</span>
+<span class="sd">     agreement between the halves (section 3.4 objective, tune.objective)</span>
+<span class="sd">  5. take the plateau, not the argmax</span>
+
+<span class="sd">Splitting replaced depth-thinning (calls at full depth compared with calls on</span>
+<span class="sd">a 50% subsample).  Thinning is biased toward conservative settings: the</span>
+<span class="sd">subsample always loses the weakest calls, so the fewer weak calls a setting</span>
+<span class="sd">makes, the better it agrees with itself -- and on the mixed and low-quality</span>
+<span class="sd">benchmarks the tuner duly chose settings that kept only the strongest peaks.</span>
+<span class="sd">Two halves are symmetric, and calls on one can be tested against reads the</span>
+<span class="sd">caller never saw.</span>
+
+<span class="sd">Because coverage is parsed once, the background is fitted once per half, and</span>
+<span class="sd">the HMM is fitted once per half per segmentation setting (the posterior cutoff</span>
+<span class="sd">and fold floor only threshold its output), a 27-point sweep costs a few</span>
+<span class="sd">seconds on the benchmark genome.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..caller</span><span class="w"> </span><span class="kn">import</span> <span class="n">BACKGROUND_FIELDS</span><span class="p">,</span> <span class="n">CallParams</span><span class="p">,</span> <span class="n">call_peaks</span><span class="p">,</span> <span class="n">fit_background</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..peaks</span><span class="w"> </span><span class="kn">import</span> <span class="n">NestedPeakSet</span><span class="p">,</span> <span class="n">interval_jaccard</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..signal.coverage</span><span class="w"> </span><span class="kn">import</span> <span class="n">Coverage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.objective</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">HeldOut</span><span class="p">,</span> <span class="n">ObjectiveScore</span><span class="p">,</span> <span class="n">TuningObjective</span><span class="p">,</span> <span class="n">heldout_gain</span><span class="p">,</span>
+                        <span class="n">select_plateau</span><span class="p">)</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"TuneResult"</span><span class="p">,</span> <span class="s2">"tune"</span><span class="p">,</span> <span class="s2">"default_grid"</span><span class="p">,</span> <span class="s2">"pick_tuning_chroms"</span><span class="p">,</span> <span class="s2">"tuning_windows"</span><span class="p">,</span>
+           <span class="s2">"window_coverage"</span><span class="p">,</span> <span class="s2">"replicate_halves"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pick_tuning_chroms</span><span class="p">(</span><span class="n">cov</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">skip_largest</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Stratified chromosome subset (DESIGN.md 7).</span>
+
+<span class="sd">    One large gene-dense, one mid/gene-poor, one small.  A single chromosome is</span>
+<span class="sd">    not representative for broad marks, and chr1 alone biases toward gene-dense</span>
+<span class="sd">    regions.</span>
+
+<span class="sd">    ``skip_largest`` (the ``--quick`` default, with ``n=2``) takes the</span>
+<span class="sd">    median-sized and the smallest primary chromosome instead: together about</span>
+<span class="sd">    the size of the largest one, so a sweep costs what a chr1 sweep did, but</span>
+<span class="sd">    two chromosomes of different character are seen -- and the largest</span>
+<span class="sd">    chromosome, where people tend to look first, stays out of the tuning.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..scan</span><span class="w"> </span><span class="kn">import</span> <span class="n">_is_primary</span>
+
+    <span class="n">chroms</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cov</span><span class="o">.</span><span class="n">chroms</span> <span class="k">if</span> <span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">]</span>
+    <span class="n">prim</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chroms</span> <span class="k">if</span> <span class="n">_is_primary</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="ow">and</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"chrX"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)]</span> <span class="ow">or</span> <span class="n">chroms</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">prim</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">prim</span>
+    <span class="n">ordered</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">prim</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">cov</span><span class="o">.</span><span class="n">chrom_sizes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">skip_largest</span><span class="p">:</span>
+        <span class="n">picks</span> <span class="o">=</span> <span class="p">[</span><span class="n">ordered</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">],</span> <span class="n">ordered</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">ordered</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span> <span class="o">//</span> <span class="mi">4</span><span class="p">]]</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">picks</span><span class="p">))[:</span><span class="n">n</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">ordered</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+    <span class="n">picks</span> <span class="o">=</span> <span class="p">[</span><span class="n">ordered</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ordered</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">],</span> <span class="n">ordered</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">picks</span><span class="p">))[:</span><span class="n">n</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">window_coverage</span><span class="p">(</span><span class="n">cov</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">,</span> <span class="n">plan</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Coverage</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A Coverage of ``(chrom, start, end)`` windows, each a pseudo-chromosome</span>
+<span class="sd">    named ``chrom:start-end``.  Lets the sweep run on stratified pieces of</span>
+<span class="sd">    several chromosomes for the cost of one (``tune(windows=...)``)."""</span>
+    <span class="n">bs</span> <span class="o">=</span> <span class="n">cov</span><span class="o">.</span><span class="n">bin_size</span>
+    <span class="n">bins</span><span class="p">,</span> <span class="n">sizes</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">bins</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">][</span><span class="n">s</span> <span class="o">//</span> <span class="n">bs</span><span class="p">:</span> <span class="n">e</span> <span class="o">//</span> <span class="n">bs</span><span class="p">]</span>
+        <span class="n">sizes</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">bins</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">size</span> <span class="o">*</span> <span class="n">bs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Coverage</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">bin_size</span><span class="o">=</span><span class="n">bs</span><span class="p">,</span> <span class="n">chrom_sizes</span><span class="o">=</span><span class="n">sizes</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">cov</span><span class="o">.</span><span class="n">source</span><span class="p">,</span>
+                    <span class="n">is_count</span><span class="o">=</span><span class="n">cov</span><span class="o">.</span><span class="n">is_count</span><span class="p">,</span> <span class="n">n_fragments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                    <span class="n">fragment_length</span><span class="o">=</span><span class="n">cov</span><span class="o">.</span><span class="n">fragment_length</span><span class="p">,</span> <span class="n">meta</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">meta</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tuning_windows</span><span class="p">(</span><span class="n">cov</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">,</span> <span class="n">total_bp</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100_000_000</span><span class="p">,</span>
+                   <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Stratified tuning windows: ``n`` primary autosomes spread over the</span>
+<span class="sd">    size ranking, ``total_bp / n`` from each (``scan.plan_scan_windows``).</span>
+<span class="sd">    Measured on pooled H3K9me3 (six chromosomes, same node): tuning on</span>
+<span class="sd">    chr10 + chr15 whole took the sweep from 141 s (chr1, 4 points) to 266 s</span>
+<span class="sd">    (6 points with replicate halves); 4 x 25 Mb is half of chr1."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..scan</span><span class="w"> </span><span class="kn">import</span> <span class="n">_is_primary</span><span class="p">,</span> <span class="n">plan_scan_windows</span>
+
+    <span class="n">sizes</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">cov</span><span class="o">.</span><span class="n">chrom_sizes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">size</span> <span class="o">*</span> <span class="n">cov</span><span class="o">.</span><span class="n">bin_size</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+             <span class="k">if</span> <span class="n">_is_primary</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="ow">and</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"chrX"</span><span class="p">,</span> <span class="s2">"X"</span><span class="p">)}</span>
+    <span class="k">return</span> <span class="n">plan_scan_windows</span><span class="p">(</span><span class="n">sizes</span> <span class="ow">or</span> <span class="nb">dict</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">chrom_sizes</span><span class="p">),</span> <span class="n">total_bp</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ReplicateSupport</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Share of calls the replicates support: a region counts when its mean</span>
+<span class="sd">    is &gt;= ``min_fold`` x the replicate's own level (median of the 5 kb-</span>
+<span class="sd">    smoothed track of that chromosome) in at least ``min_share`` of the</span>
+<span class="sd">    replicates.  Prefix sums, so scoring a call set is O(regions).</span>
+
+<span class="sd">    This is the reproducibility term when replicates are given.  The held-</span>
+<span class="sd">    out likelihood saturates on domain marks -- every setting explains ~99%</span>
+<span class="sd">    of the best gain (GSE285245 H3K27me3: spread 0.005 over the grid) -- and</span>
+<span class="sd">    then picks noise: its best point had 0.91 of its calls supported by the</span>
+<span class="sd">    replicates on held-out chromosomes, against 0.99 for a setting it scored</span>
+<span class="sd">    0.01 lower.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">replicates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Coverage</span><span class="p">],</span> <span class="n">min_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.5</span><span class="p">,</span>
+                 <span class="n">min_share</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.ndimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">uniform_filter1d</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">min_fold</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">min_fold</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">replicates</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">need</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">min_share</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bin_size</span> <span class="o">=</span> <span class="n">replicates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bin_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pref</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">replicates</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="mi">5_000</span> <span class="o">//</span> <span class="n">r</span><span class="o">.</span><span class="n">bin_size</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pref</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">a</span><span class="p">)]))</span>
+                <span class="n">sm</span> <span class="o">=</span> <span class="n">uniform_filter1d</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="n">k</span> <span class="k">else</span> <span class="n">a</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">sm</span><span class="p">)),</span> <span class="mf">1e-6</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">calls</span><span class="p">:</span> <span class="n">NestedPeakSet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="n">bs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bin_size</span>
+        <span class="n">ok</span><span class="p">,</span> <span class="n">tot</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+        <span class="n">by</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">calls</span><span class="o">.</span><span class="n">regions</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">chrom</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pref</span><span class="p">:</span>
+                <span class="n">by</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">chrom</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">r</span><span class="o">.</span><span class="n">start</span> <span class="o">//</span> <span class="n">bs</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">start</span> <span class="o">//</span> <span class="n">bs</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="o">-</span><span class="n">r</span><span class="o">.</span><span class="n">end</span> <span class="o">//</span> <span class="n">bs</span><span class="p">))))</span>
+        <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">ivs</span> <span class="ow">in</span> <span class="n">by</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">iv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ivs</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+            <span class="n">votes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">iv</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">pc</span><span class="p">,</span> <span class="n">lv</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pref</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">[</span><span class="n">c</span><span class="p">]):</span>
+                <span class="n">b1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">iv</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">pc</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="n">b0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">iv</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">b1</span><span class="p">)</span>
+                <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">pc</span><span class="p">[</span><span class="n">b1</span><span class="p">]</span> <span class="o">-</span> <span class="n">pc</span><span class="p">[</span><span class="n">b0</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">b1</span> <span class="o">-</span> <span class="n">b0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="n">votes</span> <span class="o">+=</span> <span class="n">m</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_fold</span> <span class="o">*</span> <span class="n">lv</span>
+            <span class="n">ok</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">((</span><span class="n">votes</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">need</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+            <span class="n">tot</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">iv</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ok</span> <span class="o">/</span> <span class="n">tot</span> <span class="k">if</span> <span class="n">tot</span> <span class="k">else</span> <span class="mf">0.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">replicate_halves</span><span class="p">(</span><span class="n">replicates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Coverage</span><span class="p">],</span> <span class="n">chroms</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+                     <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">total</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Coverage</span><span class="p">,</span> <span class="n">Coverage</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Two halves made of whole replicates (1, 3, ... | 2, 4, ...), each</span>
+<span class="sd">    rescaled to half of ``total``.</span>
+
+<span class="sd">    The read split assumes the counts are reads.  For a bigWig they are</span>
+<span class="sd">    pseudo-counts, and a binomial split of them invents a sampling noise the</span>
+<span class="sd">    data never had while missing the replicate-to-replicate variation it</span>
+<span class="sd">    does have -- so the two halves agree almost perfectly at every setting</span>
+<span class="sd">    and the held-out score cannot tell settings apart (GSE285245 H3K27me3:</span>
+<span class="sd">    objective spread 0.005 over the grid).  Replicate groups are real</span>
+<span class="sd">    independent measurements, and calls on one group are tested against</span>
+<span class="sd">    the other group's signal.</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">total_of</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+    <span class="n">reps</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">replicates</span><span class="p">:</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">subset</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chroms</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">bins</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">bin_size</span> <span class="o">&lt;</span> <span class="n">bin_size</span><span class="p">:</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">rebin</span><span class="p">(</span><span class="n">bin_size</span><span class="p">)</span>
+        <span class="n">reps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+    <span class="n">groups</span> <span class="o">=</span> <span class="p">[</span><span class="n">reps</span><span class="p">[</span><span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">reps</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]]</span>
+    <span class="n">halves</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+        <span class="n">bins</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chroms</span><span class="p">:</span>
+            <span class="n">arrs</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">g</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">bins</span><span class="p">]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">arrs</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">size</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">arrs</span><span class="p">)</span>
+            <span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">([</span><span class="n">a</span><span class="p">[:</span><span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">arrs</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">Coverage</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">bin_size</span><span class="o">=</span><span class="n">bin_size</span><span class="p">,</span>
+                     <span class="n">chrom_sizes</span><span class="o">=</span><span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">chrom_sizes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">size</span> <span class="o">*</span> <span class="n">bin_size</span><span class="p">)</span>
+                                  <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">bins</span><span class="p">},</span>
+                     <span class="n">source</span><span class="o">=</span><span class="s2">"+"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">source</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">g</span><span class="p">),</span> <span class="n">is_count</span><span class="o">=</span><span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">is_count</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">total_of</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">total</span> <span class="o">/</span> <span class="n">t</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">1.0</span>
+        <span class="n">h</span><span class="o">.</span><span class="n">bins</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">scale</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">h</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="n">halves</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">reps</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># noqa: E731</span>
+    <span class="k">return</span> <span class="n">halves</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">halves</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"replicates </span><span class="si">{</span><span class="n">ids</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">ids</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">default_grid</span><span class="p">(</span><span class="n">broad_hint</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""A deliberately small grid.  Each axis is a decision the user would</span>
+<span class="sd">    otherwise have made by eye.</span>
+
+<span class="sd">    Both grids sweep the same three questions -- how confident the HMM must be</span>
+<span class="sd">    (``posterior_cutoff``), how weak an enrichment still counts (``min_fold``),</span>
+<span class="sd">    and at what scale to segment -- so a sample containing narrow peaks *and*</span>
+<span class="sd">    broad domains can be tuned toward keeping both.  ``min_fold`` reaches down</span>
+<span class="sd">    to 1.2 in both: a fold floor above a weak mark's measured fold erases every</span>
+<span class="sd">    domain of that mark however good the rest of the setting is, and the</span>
+<span class="sd">    held-out objective is what now stops the low end from admitting noise.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">broad_hint</span><span class="p">:</span>
+        <span class="c1"># segment_bin_size rather than min_width: for a broad mark the scale the</span>
+        <span class="c1"># HMM segments at decides whether domains come out as domains at all,</span>
+        <span class="c1"># while min_width only trims the short tail.  Measured on CUT&amp;RUN</span>
+        <span class="c1"># H3K27me3, moving it 900 bp -&gt; 10 kb took median called width from</span>
+        <span class="c1"># 26 kb to 40 kb and territory from 17.2% to 19.3% against a 20.2%</span>
+        <span class="c1"># envelope; min_width moved neither.  Whether a given library supports</span>
+        <span class="c1"># the coarse end is a property of that library, so it is swept.</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"posterior_cutoff"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">),</span>
+            <span class="s2">"min_fold"</span><span class="p">:</span> <span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>
+            <span class="s2">"segment_bin_size"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1_000</span><span class="p">,</span> <span class="mi">5_000</span><span class="p">,</span> <span class="mi">20_000</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="c1"># Scale as a multiple of the sample's own autocorrelation length rather</span>
+    <span class="c1"># than in bp, so the same axis means "finer / as measured / coarser" for a</span>
+    <span class="c1"># TF and for H3K9me3 alike.</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"posterior_cutoff"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">),</span>
+        <span class="s2">"min_fold"</span><span class="p">:</span> <span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>
+        <span class="s2">"segment_bins_per_scale"</span><span class="p">:</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<div class="viewcode-block" id="TuneResult">
+<a class="viewcode-back" href="../../../api.html#flexpeak.TuneResult">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TuneResult</span><span class="p">:</span>
+    <span class="n">params</span><span class="p">:</span> <span class="n">CallParams</span>
+    <span class="n">score</span><span class="p">:</span> <span class="n">ObjectiveScore</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Dict</span><span class="p">,</span> <span class="n">ObjectiveScore</span><span class="p">]]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">chroms</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">stable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">notes</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+
+<div class="viewcode-block" id="TuneResult.report">
+<a class="viewcode-back" href="../../../api.html#flexpeak.TuneResult.report">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Human-readable summary -- this is what makes the tuner auditable."""</span>
+        <span class="n">gain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">heldout_gain</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s2">"FlexPeak self-tuning report"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"  tuning chromosomes : </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">chroms</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"  grid points        : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">curve</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"  selected           : </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_selected_str</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"  objective          : </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">total</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"(held-out fit </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">heldout</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
+            <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">" [</span><span class="si">{</span><span class="n">gain</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2"> nats]"</span> <span class="k">if</span> <span class="n">gain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+            <span class="o">+</span> <span class="sa">f</span><span class="s2">", stability </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">stability</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"reproducibility </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">reproducibility</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"territory </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">territory</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, penalty </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">penalty</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"  regions (half depth): </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">n_regions</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"(median width </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">median_width</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> bp, "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">n_subpeaks</span><span class="si">}</span><span class="s2"> subpeaks)"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"  stable across grid : </span><span class="si">{</span><span class="s1">'yes'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">stable</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'NO -- see notes'</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">note</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">notes</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ! </span><span class="si">{</span><span class="n">note</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"  top settings by objective:"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">pt</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">curve</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">total</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]:</span>
+            <span class="n">desc</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="n">sc</span><span class="o">.</span><span class="n">total</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">desc</span><span class="si">}</span><span class="s2">  (n=</span><span class="si">{</span><span class="n">sc</span><span class="o">.</span><span class="n">n_regions</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_selected_str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">k</span> <span class="k">for</span> <span class="n">pt</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">curve</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">pt</span><span class="p">})</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+        <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">d</span><span class="p">)</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Half</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One read half: its coverage, and what can be reused across grid points."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cov</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">,</span> <span class="n">control</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Coverage</span><span class="p">],</span>
+                 <span class="n">base</span><span class="p">:</span> <span class="n">CallParams</span><span class="p">,</span> <span class="n">reuse_background</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cov</span> <span class="o">=</span> <span class="n">cov</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">control</span> <span class="o">=</span> <span class="n">control</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">background</span> <span class="o">=</span> <span class="p">(</span><span class="n">fit_background</span><span class="p">(</span><span class="n">cov</span><span class="p">,</span> <span class="n">control</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+                           <span class="k">if</span> <span class="n">reuse_background</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">heldout</span> <span class="o">=</span> <span class="p">(</span><span class="n">HeldOut</span><span class="p">(</span><span class="n">cov</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span><span class="o">.</span><span class="n">mu</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">segmentation</span><span class="p">:</span> <span class="n">Dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">CallParams</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">NestedPeakSet</span><span class="p">,</span> <span class="n">HeldOut</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">peaks</span> <span class="o">=</span> <span class="n">call_peaks</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">control</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span>
+                               <span class="n">background</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">background</span><span class="p">,</span>
+                               <span class="n">segmentation_cache</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">segmentation</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">peaks</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">heldout</span>
+        <span class="c1"># The grid varies the background itself: refit, and score against it.</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">call_peaks</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">control</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">return_details</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="n">peaks</span><span class="p">,</span> <span class="n">HeldOut</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cov</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">background</span><span class="o">.</span><span class="n">mu</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="tune">
+<a class="viewcode-back" href="../../../api.html#flexpeak.tune">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">tune</span><span class="p">(</span>
+    <span class="n">treatment</span><span class="p">:</span> <span class="n">Coverage</span><span class="p">,</span>
+    <span class="n">control</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">base</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">CallParams</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">chroms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">n_chroms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">seeds</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,),</span>
+    <span class="n">replicates</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">objective</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TuningObjective</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.02</span><span class="p">,</span>
+    <span class="n">max_points</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">search</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+    <span class="n">replicate_split</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">skip_largest</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">windows</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TuneResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sweep parameters on a chromosome subset and return the plateau setting.</span>
+
+<span class="sd">    ``seeds`` gives one random read split per seed; more splits average out the</span>
+<span class="sd">    split's own noise at a cost of two calls per split per grid point.</span>
+
+<span class="sd">    With two or more ``replicates`` and ``replicate_split`` the halves are</span>
+<span class="sd">    replicate groups instead of read splits (see ``replicate_halves``); the</span>
+<span class="sd">    stability term is then agreement between independent replicates.</span>
+
+<span class="sd">    ``search``: ``"grid"`` evaluates every combination; ``"coordinate"`` sweeps</span>
+<span class="sd">    one axis at a time with the others held at their current best (two</span>
+<span class="sd">    passes), which costs the sum of the axis lengths rather than their</span>
+<span class="sd">    product and is what lets the grid include the structural settings --</span>
+<span class="sd">    gap merging, the focal floor, the weak-domain pass -- at the price of</span>
+<span class="sd">    the old 4-point grid.  ``"auto"``: grid up to 8 points, else coordinate.</span>
+<span class="sd">    """</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">base</span> <span class="ow">or</span> <span class="n">CallParams</span><span class="p">()</span>
+    <span class="n">objective</span> <span class="o">=</span> <span class="n">objective</span> <span class="ow">or</span> <span class="n">TuningObjective</span><span class="p">()</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">grid</span> <span class="ow">or</span> <span class="n">default_grid</span><span class="p">(</span><span class="n">broad_hint</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">bin_size</span> <span class="o">&gt;=</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="c1"># The sweep scores regions; sub-peaks are called once, on the final call.</span>
+    <span class="c1"># Scale-space detection inside every region at every grid point on both</span>
+    <span class="c1"># halves was most of the sweep's cost on punctate marks (tens of</span>
+    <span class="c1"># thousands of regions per chromosome), and the grid does not vary</span>
+    <span class="c1"># anything a sub-peak depends on.</span>
+    <span class="n">final_subpeaks</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">call_subpeaks</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">call_subpeaks</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">windows</span><span class="p">:</span>
+        <span class="c1"># Stratified windows as pseudo-chromosomes (see tuning_windows).</span>
+        <span class="n">treatment</span> <span class="o">=</span> <span class="n">window_coverage</span><span class="p">(</span><span class="n">treatment</span><span class="p">,</span> <span class="n">windows</span><span class="p">)</span>
+        <span class="n">control</span> <span class="o">=</span> <span class="n">window_coverage</span><span class="p">(</span><span class="n">control</span><span class="p">,</span> <span class="n">windows</span><span class="p">)</span> <span class="k">if</span> <span class="n">control</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">replicates</span> <span class="o">=</span> <span class="p">[</span><span class="n">window_coverage</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">windows</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="n">replicates</span> <span class="ow">or</span> <span class="p">[])]</span>
+        <span class="n">chroms</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="p">)</span>
+    <span class="n">chroms</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">chroms</span><span class="p">)</span> <span class="k">if</span> <span class="n">chroms</span> <span class="k">else</span> <span class="n">pick_tuning_chroms</span><span class="p">(</span><span class="n">treatment</span><span class="p">,</span> <span class="n">n_chroms</span><span class="p">,</span>
+                                                            <span class="n">skip_largest</span><span class="o">=</span><span class="n">skip_largest</span><span class="p">)</span>
+    <span class="n">sub</span> <span class="o">=</span> <span class="n">treatment</span><span class="o">.</span><span class="n">subset</span><span class="p">(</span><span class="n">chroms</span><span class="p">)</span>
+    <span class="n">sub_ctrl</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">subset</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chroms</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">control</span><span class="o">.</span><span class="n">bins</span><span class="p">])</span> <span class="k">if</span> <span class="n">control</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">genome_size</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">chrom_sizes</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+    <span class="c1"># Bin once, here, so every call below sees coverage already at the</span>
+    <span class="c1"># reporting resolution and a reused background lines up with it.</span>
+    <span class="k">if</span> <span class="n">base</span><span class="o">.</span><span class="n">bin_size</span> <span class="o">&lt;</span> <span class="n">sub</span><span class="o">.</span><span class="n">bin_size</span><span class="p">:</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">bin_size</span><span class="o">=</span><span class="n">sub</span><span class="o">.</span><span class="n">bin_size</span><span class="p">)</span>
+    <span class="n">sub</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">rebin</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">bin_size</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sub_ctrl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">sub_ctrl</span><span class="o">.</span><span class="n">bin_size</span> <span class="o">&lt;</span> <span class="n">base</span><span class="o">.</span><span class="n">bin_size</span><span class="p">:</span>
+        <span class="n">sub_ctrl</span> <span class="o">=</span> <span class="n">sub_ctrl</span><span class="o">.</span><span class="n">rebin</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">bin_size</span><span class="p">)</span>
+    <span class="n">rep_subsets</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">r</span><span class="o">.</span><span class="n">subset</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chroms</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">bins</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="n">replicates</span> <span class="ow">or</span> <span class="p">[])</span>
+    <span class="p">]</span>
+
+    <span class="n">reuse_bg</span> <span class="o">=</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">BACKGROUND_FIELDS</span><span class="p">)</span>
+    <span class="n">notes</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">splits</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">split_desc</span> <span class="o">=</span> <span class="s2">"read halves"</span>
+    <span class="n">use_reps</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">replicate_split</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">rep_subsets</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">support</span> <span class="o">=</span> <span class="n">ReplicateSupport</span><span class="p">(</span><span class="n">rep_subsets</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rep_subsets</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">use_reps</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">sub</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">split_desc</span> <span class="o">=</span> <span class="n">replicate_halves</span><span class="p">(</span><span class="n">rep_subsets</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">bins</span><span class="p">),</span> <span class="n">base</span><span class="o">.</span><span class="n">bin_size</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+        <span class="n">splits</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_Half</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">sub_ctrl</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">reuse_bg</span><span class="p">),</span> <span class="n">_Half</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">sub_ctrl</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">reuse_bg</span><span class="p">)))</span>
+        <span class="n">rep_subsets</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># agreement between the groups is the stability term</span>
+        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"reproducibility = share of calls &gt;= 1.5x in &gt;= 3/4 of the replicates"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">seeds</span><span class="p">:</span>
+            <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
+            <span class="n">splits</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_Half</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">sub_ctrl</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">reuse_bg</span><span class="p">),</span>
+                           <span class="n">_Half</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">sub_ctrl</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">reuse_bg</span><span class="p">)))</span>
+    <span class="n">full_seg</span><span class="p">:</span> <span class="n">Dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+    <span class="n">n_product</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]))</span> <span class="k">if</span> <span class="n">keys</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">search</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
+        <span class="n">search</span> <span class="o">=</span> <span class="s2">"grid"</span> <span class="k">if</span> <span class="n">n_product</span> <span class="o">&lt;=</span> <span class="mi">8</span> <span class="k">else</span> <span class="s2">"coordinate"</span>
+    <span class="n">scored</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Tuple</span><span class="p">,</span> <span class="n">ObjectiveScore</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">curve</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Dict</span><span class="p">,</span> <span class="n">ObjectiveScore</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">point</span><span class="p">:</span> <span class="n">Dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ObjectiveScore</span><span class="p">]:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">scored</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">scored</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="o">**</span><span class="n">point</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">gains</span><span class="p">,</span> <span class="n">jacc</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="kc">None</span>
+            <span class="k">for</span> <span class="n">ha</span><span class="p">,</span> <span class="n">hb</span> <span class="ow">in</span> <span class="n">splits</span><span class="p">:</span>
+                <span class="n">ca</span><span class="p">,</span> <span class="n">ho_a</span> <span class="o">=</span> <span class="n">ha</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+                <span class="n">cb</span><span class="p">,</span> <span class="n">ho_b</span> <span class="o">=</span> <span class="n">hb</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+                <span class="n">gains</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">heldout_gain</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">ho_a</span><span class="p">,</span> <span class="n">ho_b</span><span class="p">)</span>
+                                    <span class="o">+</span> <span class="n">heldout_gain</span><span class="p">(</span><span class="n">cb</span><span class="p">,</span> <span class="n">ho_b</span><span class="p">,</span> <span class="n">ho_a</span><span class="p">)))</span>
+                <span class="n">jacc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">interval_jaccard</span><span class="p">(</span><span class="n">ca</span><span class="o">.</span><span class="n">intervals</span><span class="p">(),</span> <span class="n">cb</span><span class="o">.</span><span class="n">intervals</span><span class="p">()))</span>
+                <span class="n">first</span> <span class="o">=</span> <span class="n">first</span> <span class="ow">or</span> <span class="n">ca</span>
+            <span class="n">repro</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">support</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">repro</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">support</span><span class="p">(</span><span class="n">ca</span><span class="p">),</span> <span class="n">support</span><span class="p">(</span><span class="n">cb</span><span class="p">)]))</span>
+            <span class="k">elif</span> <span class="n">rep_subsets</span><span class="p">:</span>
+                <span class="n">full</span> <span class="o">=</span> <span class="n">call_peaks</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">sub_ctrl</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">segmentation_cache</span><span class="o">=</span><span class="n">full_seg</span><span class="p">)</span>
+                <span class="n">ri</span> <span class="o">=</span> <span class="n">full</span><span class="o">.</span><span class="n">intervals</span><span class="p">()</span>
+                <span class="n">repro</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span>
+                    <span class="n">interval_jaccard</span><span class="p">(</span><span class="n">ri</span><span class="p">,</span> <span class="n">call_peaks</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">sub_ctrl</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">intervals</span><span class="p">())</span>
+                    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rep_subsets</span>
+                <span class="p">]))</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># a bad grid point must not kill the sweep</span>
+            <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"grid point </span><span class="si">{</span><span class="n">point</span><span class="si">}</span><span class="s2"> failed: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">scored</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">sc</span> <span class="o">=</span> <span class="n">objective</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">genome_size</span><span class="o">=</span><span class="n">genome_size</span><span class="p">,</span>
+                             <span class="n">heldout_gain</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">gains</span><span class="p">)),</span>
+                             <span class="n">stability</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">jacc</span><span class="p">)),</span>
+                             <span class="n">reproducibility</span><span class="o">=</span><span class="n">repro</span><span class="p">)</span>
+        <span class="n">scored</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">sc</span>
+        <span class="n">curve</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">dict</span><span class="p">(</span><span class="n">point</span><span class="p">),</span> <span class="n">sc</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">sc</span>
+
+    <span class="k">if</span> <span class="n">search</span> <span class="o">==</span> <span class="s2">"grid"</span><span class="p">:</span>
+        <span class="n">combos</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="n">max_points</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">combos</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_points</span><span class="p">:</span>
+            <span class="n">step</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">combos</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">max_points</span><span class="p">)</span>
+            <span class="n">n_all</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">combos</span><span class="p">)</span>
+            <span class="n">combos</span> <span class="o">=</span> <span class="p">[</span><span class="n">combos</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">step</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_points</span><span class="p">)]</span>
+            <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"grid reduced from </span><span class="si">{</span><span class="n">n_all</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">combos</span><span class="p">)</span><span class="si">}</span><span class="s2"> points by "</span>
+                         <span class="sa">f</span><span class="s2">"max_points=</span><span class="si">{</span><span class="n">max_points</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">combo</span> <span class="ow">in</span> <span class="n">combos</span><span class="p">:</span>
+            <span class="n">evaluate</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">combo</span><span class="p">)))</span>
+    <span class="k">elif</span> <span class="n">search</span> <span class="o">==</span> <span class="s2">"coordinate"</span><span class="p">:</span>
+        <span class="n">bd</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+        <span class="n">cur</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+            <span class="n">bv</span> <span class="o">=</span> <span class="n">bd</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bv</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+                <span class="n">bv</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">bv</span><span class="p">)</span>
+            <span class="n">cur</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">bv</span> <span class="k">if</span> <span class="n">bv</span> <span class="ow">in</span> <span class="n">vals</span> <span class="k">else</span> <span class="n">vals</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">_pass</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+            <span class="n">changed</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+                <span class="n">pts</span> <span class="o">=</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">cur</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="p">})</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span>
+                <span class="n">scs</span> <span class="o">=</span> <span class="p">[</span><span class="n">evaluate</span><span class="p">(</span><span class="n">pt</span><span class="p">)</span> <span class="k">for</span> <span class="n">pt</span> <span class="ow">in</span> <span class="n">pts</span><span class="p">]</span>
+                <span class="n">objective</span><span class="o">.</span><span class="n">rank</span><span class="p">([</span><span class="n">sc</span> <span class="k">for</span> <span class="n">sc</span> <span class="ow">in</span> <span class="n">scored</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">sc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">])</span>
+                <span class="n">ok</span> <span class="o">=</span> <span class="p">[(</span><span class="n">pt</span><span class="p">,</span> <span class="n">sc</span><span class="p">)</span> <span class="k">for</span> <span class="n">pt</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">pts</span><span class="p">,</span> <span class="n">scs</span><span class="p">)</span> <span class="k">if</span> <span class="n">sc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="c1"># Best value on this axis; the current one is kept on a</span>
+                <span class="c1"># near-tie (1e-3) so the search does not wander on noise.</span>
+                <span class="c1"># Not select_plateau: with two values its tolerance holds</span>
+                <span class="c1"># both, and the median position is always the second</span>
+                <span class="c1"># (measured: focal floor 1.0 at 0.929 chosen over 0.5 at 0.953).</span>
+                <span class="n">tot</span> <span class="o">=</span> <span class="p">[</span><span class="n">sc</span><span class="o">.</span><span class="n">total</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="n">ok</span><span class="p">]</span>
+                <span class="n">j</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">tot</span><span class="p">))</span>
+                <span class="n">here</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">pt</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span> <span class="k">if</span> <span class="n">pt</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="n">cur</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span>
+                <span class="k">if</span> <span class="n">here</span> <span class="ow">and</span> <span class="n">tot</span><span class="p">[</span><span class="n">here</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">&gt;=</span> <span class="n">tot</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1e-3</span><span class="p">:</span>
+                    <span class="n">j</span> <span class="o">=</span> <span class="n">here</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">ok</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">!=</span> <span class="n">cur</span><span class="p">[</span><span class="n">k</span><span class="p">]:</span>
+                    <span class="n">cur</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">ok</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="n">k</span><span class="p">]</span>
+                    <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">changed</span><span class="p">:</span>
+                <span class="k">break</span>
+        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"coordinate search: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">curve</span><span class="p">)</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">n_product</span><span class="si">}</span><span class="s2"> grid points evaluated"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"search must be 'grid', 'coordinate' or 'auto', got </span><span class="si">{</span><span class="n">search</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">notes</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"halves: </span><span class="si">{</span><span class="n">split_desc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">curve</span><span class="p">:</span>
+        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"every grid point failed; falling back to base parameters"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">TuneResult</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">call_subpeaks</span><span class="o">=</span><span class="n">final_subpeaks</span><span class="p">),</span>
+                          <span class="n">ObjectiveScore</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">[],</span> <span class="n">chroms</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">notes</span><span class="p">)</span>
+
+    <span class="n">objective</span><span class="o">.</span><span class="n">rank</span><span class="p">([</span><span class="n">s</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">curve</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">point</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="n">curve</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">point</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">sc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">max</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">heldout_gain</span> <span class="ow">or</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">curve</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"no setting explains held-out reads better than background alone: "</span>
+            <span class="s2">"the tuning chromosomes show no reproducible enrichment, so the "</span>
+            <span class="s2">"selection rests on stability only"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">search</span> <span class="o">==</span> <span class="s2">"coordinate"</span><span class="p">:</span>
+        <span class="c1"># The best point evaluated, not necessarily where the walk stopped:</span>
+        <span class="c1"># held-out gains are re-normalised to the grid's best as points are</span>
+        <span class="c1"># added, so an axis decided early can be beaten by a point seen later.</span>
+        <span class="n">best_point</span><span class="p">,</span> <span class="n">best_score</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">total</span><span class="p">)</span>
+        <span class="n">best_point</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">best_point</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">select_plateau</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">total</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">curve</span><span class="p">],</span> <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">)</span>
+        <span class="n">best_point</span><span class="p">,</span> <span class="n">best_score</span> <span class="o">=</span> <span class="n">curve</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+    <span class="n">stable</span><span class="p">,</span> <span class="n">stability_note</span> <span class="o">=</span> <span class="n">_assess_stability</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">stability_note</span><span class="p">:</span>
+        <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stability_note</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">TuneResult</span><span class="p">(</span>
+        <span class="n">params</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">call_subpeaks</span><span class="o">=</span><span class="n">final_subpeaks</span><span class="p">,</span> <span class="o">**</span><span class="n">best_point</span><span class="p">),</span>
+        <span class="n">score</span><span class="o">=</span><span class="n">best_score</span><span class="p">,</span>
+        <span class="n">curve</span><span class="o">=</span><span class="n">curve</span><span class="p">,</span>
+        <span class="n">chroms</span><span class="o">=</span><span class="n">chroms</span><span class="p">,</span>
+        <span class="n">stable</span><span class="o">=</span><span class="n">stable</span><span class="p">,</span>
+        <span class="n">notes</span><span class="o">=</span><span class="n">notes</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_assess_stability</span><span class="p">(</span><span class="n">curve</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Flat objective across the whole grid means the data cannot distinguish</span>
+<span class="sd">    settings -- report it rather than pretending a choice was made."""</span>
+    <span class="n">totals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">total</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">curve</span><span class="p">])</span>
+    <span class="n">spread</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">totals</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">totals</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">spread</span> <span class="o">&lt;</span> <span class="n">tolerance</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"objective varies by only </span><span class="si">{</span><span class="n">spread</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> across the grid: the sample "</span>
+            <span class="s2">"cannot distinguish these settings, so the selection is arbitrary. "</span>
+            <span class="s2">"Consider a preset (--preset) or more tuning chromosomes."</span>
+        <span class="p">)</span>
+    <span class="n">near_best</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">totals</span> <span class="o">&gt;=</span> <span class="n">totals</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">tolerance</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">near_best</span> <span class="o">==</span> <span class="n">totals</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"all grid points score within tolerance of the best"</span>
+    <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Hua Huang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
