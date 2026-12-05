@@ -11,33 +11,13 @@ dataset. How the runs were made is described in [Run details](#run-details).
 
 ## Peak calling
 
-Base-pair F1 against the simulated truth on five datasets, and the number of
-regions called on a null genome with no signal.
-
-| Method | narrow | broad | mixed | low quality | sparse (CUT&RUN-like) | null calls |
-|---|---:|---:|---:|---:|---:|---:|
-| **FlexPeak (defaults)** | **91%** | **100%** | **99%** | **96%** | **99%** | 2 |
-| FlexPeak (self-tuned) | 92% | 100% | 99% | 95% | 99% | 2 |
-| FlexPeak (preset h3k27me3) | 79% | 94% | 96% | 52% | 95% | 5 |
-| MACS2 2.2.9.1 narrow | 90% | 52% | 55% | 15% | 20% | 18 |
-| MACS2 2.2.9.1 broad | 80% | 94% | 94% | 44% | 59% | 121 |
-| MACS3 3.0.4 narrow / broad | 90% / 80% | 52% / 94% | 55% / 94% | 15% / 44% | 20% / 59% | 18 / 121 |
-| **SICER2 2.1.0** (W200 G600) | 16% | 98% | 96% | 63% | 97% | 430 |
-| SICER2 broad (W1000 G3000) | 0% | 92% | 93% | 0% | 94% | 58 |
-| **SEACR 1.3** stringent, control, norm | 2% | 0% | 0% | 39% | 89% | 0 |
-| SEACR relaxed, control, norm | 2% | 0% | 0% | 46% | 94% | 1 |
-| SEACR stringent, no control, top 1% | 0% | 0% | 0% | 39% | 74% | 0 |
-| SICER/epic2-style (re-impl.), tuned | 17% | 97% | 97% | 63% | 98% | 286 |
-| DESeq2/csaw-style NB (re-impl.), 5 kb | 21% | 98% | 92% | 56% | 92% | 0 |
-| FlexPeak, Poisson background (ablation) | 79% | 99% | 98% | 67% | 94% | 23 |
-
-Rows marked "re-impl." are re-implementations of a method, not the published
-tool. The Poisson row is FlexPeak with its negative binomial background
-replaced by a Poisson one.
-
-The same values for every method and setting that was run:
+The heatmap shows base-pair F1 against the simulated truth on five datasets.
 
 ![Base-pair F1 of every method on the five datasets](figures/benchmark/B1_f1_heatmap.png)
+
+The SICER/epic2-style and DESeq2/csaw-style entries are benchmark
+reimplementations. The Poisson ablation uses FlexPeak with a Poisson
+background in place of its negative binomial background.
 
 ### One locus, every caller
 
@@ -60,10 +40,10 @@ truth by calling extra territory; points to the upper left are conservative.
 ### Calls on a genome with no signal
 
 On the null dataset the treatment and the control are drawn from the same
-background, so everything called is a false positive. The bars give the
-fraction of the genome called.
+background, so every call is a false positive. The figure shows both the
+number of called regions and the percentage of the genome they cover.
 
-![Genome fraction called on the null dataset](figures/benchmark/B4_null_specificity.png)
+![Null peak-calling results by method, showing the number of regions and their genome coverage](figures/benchmark/B4_null_specificity.png)
 
 The simulator draws its background from the negative binomial family that
 FlexPeak assumes, so FlexPeak is favoured here by construction. The comparison
@@ -73,26 +53,17 @@ against 23.
 
 ## Differential calling
 
-`flexpeak diff` against THOR, MACS2 bdgdiff and SICER2 sicer_df on two
-simulated conditions with known gains and losses: equal depth with two
-replicates, condition B at half depth, one replicate per condition, and a
-null with no differential region. Values are base-pair F1; the last column is
-the number of regions called on the null dataset and the share of the genome
-they cover.
-
-| Method | equal depth, 2 reps | B at 50% depth | 1 rep each | null calls (territory) |
-|---|---:|---:|---:|---:|
-| **FlexPeak diff** (background norm) | **97.7%** | **95.2%** | **73.4%** | 0 |
-| FlexPeak diff (TMM norm) | 97.6% | 94.5% | 73.3% | 0 |
-| FlexPeak diff (background norm + input gate) | 97.7% | 91.0% | 73.4% | 0 |
-| **THOR 1.0.2** (defaults) | 90.7% | 62.5% | 64.8% | 493 (6.0%) |
-| THOR (with input) | 51.9% | 78.2% | 3.5% | 4,519 (68.8%) |
-| MACS2 bdgdiff | 6.2% | 60.8% | 56.5% | 0 |
-| SICER2 sicer_df (W200 G600) | 62.0% | 66.9% | 62.7% | 107 (6.1%) |
-
-The same comparison split by direction of change:
+The heatmap compares `flexpeak diff` with THOR, MACS2 bdgdiff, and SICER2
+sicer_df on simulated gains and losses. It shows base-pair F1 overall and by
+direction for equal depth with two replicates, condition B at half depth
+with two replicates, and one replicate per condition.
 
 ![Base-pair F1 of differential calls, all regions and by direction](figures/benchmark/D1_diff_f1_heatmap.png)
+
+The null dataset contains no differential regions. The bars show how many
+regions each method called and what percentage of the genome they cover.
+
+![Null differential results by method, showing the number of regions and their genome coverage](figures/benchmark/D2_diff_null.png)
 
 ## Run details
 
@@ -101,25 +72,26 @@ The same comparison split by direction of change:
 matched control. Reads are written to BAM once and every tool reads the same
 files.
 
-| Dataset | Content | Seed |
-|---|---|---:|
-| narrow | 40 focal peaks at 8-fold enrichment | 101 |
-| broad | 6 domains at 2.5-fold | 102 |
-| mixed | 30 focal peaks, 4 domains and 3 domains containing focal peaks | 103 |
-| low quality | 40 focal peaks at 3-fold and 3 domains at 1.6-fold, dispersion 0.40 | 104 |
-| null | no enrichment, dispersion 0.25 | 105 |
-| sparse | 40 focal peaks, 3 domains and 2 mixed domains on a near-empty background | 106 |
+- **Narrow** (seed 101). 40 focal peaks at 8-fold enrichment.
+- **Broad** (seed 102). 6 domains at 2.5-fold enrichment.
+- **Mixed** (seed 103). 30 focal peaks, 4 domains, and 3 domains containing focal peaks.
+- **Low quality** (seed 104). 40 focal peaks at 3-fold enrichment and 3 domains
+  at 1.6-fold enrichment, with dispersion 0.40.
+- **Null** (seed 105). No enrichment, with dispersion 0.25.
+- **Sparse** (seed 106). 40 focal peaks, 3 domains, and 2 mixed domains on a
+  near-empty background.
 
-**Commands.** All tools were given the control and a 5 % FDR.
+**Commands.** The comparisons used a nominal 5 % FDR and shared controls
+where applicable.
 
-| Tool | Command |
-|---|---|
-| FlexPeak (defaults) | `call_peaks()` with default parameters, no preset and no tuning sweep |
-| MACS2 / MACS3 narrow | `callpeak -t T.bam -c C.bam -g 4500000 --nomodel --extsize 50 -q 0.05` |
-| MACS2 / MACS3 broad | the same with `--broad --broad-cutoff 0.1` |
-| SICER2 | `sicer -t T.bed -c C.bed -w 200 -g 600 -f 50 -fdr 0.05` (broad: `-w 1000 -g 3000`) |
-| SEACR | `SEACR_1.3.sh T.bedgraph C.bedgraph norm stringent` (or `relaxed`); without control, top 1 % |
-| THOR | `rgt-THOR config --pvalue 0.05 --no-correction` |
+- **FlexPeak.** `call_peaks()` with default parameters, without a preset or tuning sweep.
+- **MACS2 / MACS3.** `callpeak -t T.bam -c C.bam -g 4500000 --nomodel --extsize 50 -q 0.05`.
+  Broad mode adds `--broad --broad-cutoff 0.1`.
+- **SICER2.** `sicer -t T.bed -c C.bed -w 200 -g 600 -f 50 -fdr 0.05`.
+  Broad mode uses `-w 1000 -g 3000`.
+- **SEACR.** `SEACR_1.3.sh T.bedgraph C.bedgraph norm stringent` (or `relaxed`).
+  The run without a control uses the top 1 %.
+- **THOR.** `rgt-THOR config --pvalue 0.05 --no-correction`.
 
 **Scoring.** Base-pair precision is the fraction of called bases inside a
 true region, recall the fraction of true bases called, and F1 their harmonic

@@ -323,8 +323,7 @@ domains, overdispersed) and sparse CUT&RUN-like data. The null genome
 contains no signal, so every region called on it is a false call. Wall time
 is the median over the six datasets and includes BAM parsing. Versions were
 MACS2 2.2.9.1, MACS3 3.0.4, SICER2 2.1.0 and SEACR 1.3; MACS3 matches MACS2
-on every dataset. The same numbers are tabulated in
-[docs/benchmark.md](docs/benchmark.md).
+on every dataset.
 
 At a simulated domain that carries focal peaks, FlexPeak and SICER2 each
 report one region and FlexPeak adds the focal peaks as sub-peaks; MACS2
@@ -336,8 +335,8 @@ covers the domain in 159 pieces in narrow mode and 27 in broad mode.
 drawn from the model family that FlexPeak assumes, which favours it on the
 null dataset. MACS2 in narrow mode is slightly more precise on focal peaks,
 SICER2 recovers slightly more broad territory, and the self-tuning sweep
-reproduces the defaults on these datasets and does not improve on them. All
-result tables and figures, including the differential comparison, are in
+reproduces the defaults on these datasets and does not improve on them. More
+benchmark figures, including the differential comparison, are in
 [docs/benchmark.md](docs/benchmark.md). An example run on public
 experimental data is provided in
 [examples/geo_h3k9me3.py](examples/geo_h3k9me3.py).
@@ -351,7 +350,7 @@ The full documentation is at <https://flexpeak.readthedocs.io>, built from
 |---|---|
 | [docs/TUTORIAL.md](docs/TUTORIAL.md) | A worked example: a first call, interpreting the output and the QC report, and inspecting a locus. |
 | [docs/DESIGN.md](docs/DESIGN.md) | The algorithm, its rationale and the measurements behind each default. |
-| [docs/benchmark.md](docs/benchmark.md) | The method comparison on simulated data: result tables, figures and run details. |
+| [docs/benchmark.md](docs/benchmark.md) | Benchmark figures and run details for the simulated datasets. |
 | [examples/tutorial_simple.py](examples/tutorial_simple.py) | A minimal script using the Python interface. |
 | [examples/geo_h3k9me3.py](examples/geo_h3k9me3.py) | Peak calling on public H3K9me3 data from GEO, with checks of the output. |
 | [examples/figures.py](examples/figures.py) | Figures assessing correctness on simulated data. |
