@@ -6,10 +6,12 @@ from typing import Optional, Tuple
 
 import numpy as np
 from scipy import stats
+from scipy.ndimage import uniform_filter1d
 
 __all__ = ["nb_neglog10_sf", "poisson_neglog10_sf", "benjamini_hochberg",
            "qvalue_from_neglog10p", "aggregate_nb_params", "ar1_factor",
-           "rho_from_inflation", "autocorrelation_inflation", "autocorrelation_length_bp"]
+           "rho_from_inflation", "background_rho",
+           "autocorrelation_inflation", "autocorrelation_length_bp"]
 
 _LOG10 = np.log(10.0)
 
@@ -43,7 +45,7 @@ def nb_neglog10_sf(counts, mu, alpha) -> np.ndarray:
         logsf = stats.nbinom.logsf(k, n, p)
     out = -logsf / _LOG10
     # k == -1 means "P(X >= 0)" == 1 exactly; guard the numerical edge.
-    out[k < 0] = 0.0
+    out = np.where(k < 0, 0.0, out)
     return np.nan_to_num(out, nan=0.0, posinf=323.0, neginf=0.0)
 
 
@@ -55,12 +57,58 @@ def poisson_neglog10_sf(counts, mu) -> np.ndarray:
     with np.errstate(divide="ignore", invalid="ignore"):
         logsf = stats.poisson.logsf(k, mu)
     out = -logsf / _LOG10
-    out[k < 0] = 0.0
+    out = np.where(k < 0, 0.0, out)
     return np.nan_to_num(out, nan=0.0, posinf=323.0, neginf=0.0)
 
 
-def autocorrelation_inflation(counts, mu, background_quantile: float = 0.90,
-                              max_rho: float = 0.9) -> float:
+def background_rho(counts, mu, window: int = 41, n_mad: float = 3.0) -> Optional[float]:
+    """Lag-1 autocorrelation of the background residuals, or None if too few bins.
+
+    Signal is masked on the SMOOTHED fold over the fitted background: bins
+    whose ``window``-bin local mean lies more than ``n_mad`` robust SD above
+    the median, and their neighbours within a window.  Only pairs ``(i, i+1)``
+    with both bins kept enter the estimate.
+
+    Two things the previous rule (drop bins above the 90th percentile of the
+    counts, compact, correlate neighbours of the compacted array) got wrong,
+    both measured on synthetic and on the simulated benchmark data:
+    cutting the upper tail of the background itself lowers the correlation of
+    what is left (true 0.5 read as 0.41-0.45, 0.8 as 0.75), and compacting
+    pairs the two flanks of every removed peak or domain core, which are both
+    high, so ``rho`` rose with the amount of signal in the library (0.62 on
+    the null set, 0.83-0.86 on the broad and mixed sets).  A mask on the local
+    mean removes whole features rather than single high bins, and leaves the
+    background's own tail in place.
+    """
+    c = np.asarray(counts, dtype=np.float64).ravel()
+    m = np.maximum(np.asarray(mu, dtype=np.float64).ravel(), 1e-9)
+    if c.size < 100:
+        return None
+    w = int(min(window, c.size))
+    fold = uniform_filter1d(c, size=w, mode="nearest") / uniform_filter1d(m, size=w, mode="nearest")
+    centre = float(np.median(fold))
+    sd = 1.4826 * float(np.median(np.abs(fold - centre)))
+    if sd <= 0:
+        sd = float(fold.std())
+    signal = fold > centre + n_mad * sd
+    # A flagged local mean implicates every bin that contributed to it.
+    keep = uniform_filter1d(signal.astype(np.float64), size=w, mode="nearest") <= 0
+    both = keep[:-1] & keep[1:]
+    if int(both.sum()) < 100:
+        return None
+    # Work on residuals so large-scale background structure is not mistaken
+    # for short-range noise correlation.
+    r = (c - m) / np.sqrt(m)
+    x, y = r[:-1][both], r[1:][both]
+    x = x - x.mean()
+    y = y - y.mean()
+    denom = float(np.sqrt((x * x).sum() * (y * y).sum()))
+    if denom <= 0:
+        return None
+    return float(np.dot(x, y) / denom)
+
+
+def autocorrelation_inflation(counts, mu, max_rho: float = 0.9) -> float:
     """Variance inflation from coverage autocorrelation, estimated on BACKGROUND.
 
     Adjacent bins are correlated, so N bins carry fewer than N independent
@@ -71,24 +119,11 @@ def autocorrelation_inflation(counts, mu, background_quantile: float = 0.90,
     inside a real peak the smoothness *is* the signal, so genuine peaks would be
     penalised hardest; and deeper libraries are smoother, so the penalty would
     grow with depth and make more data produce fewer calls.  It is therefore
-    estimated once, genome-wide, from background bins only.
+    estimated once, genome-wide, from background bins only (``background_rho``).
     """
-    c = np.asarray(counts, dtype=np.float64).ravel()
-    m = np.maximum(np.asarray(mu, dtype=np.float64).ravel(), 1e-9)
-    if c.size < 100:
+    rho = background_rho(counts, mu)
+    if rho is None:
         return 1.0
-    cut = np.quantile(c, background_quantile)
-    keep = c <= cut
-    if keep.sum() < 100:
-        return 1.0
-    # Work on residuals so large-scale background structure is not mistaken
-    # for short-range noise correlation.
-    r = (c[keep] - m[keep]) / np.sqrt(m[keep])
-    r = r - r.mean()
-    denom = float((r * r).sum())
-    if denom <= 0:
-        return 1.0
-    rho = float(np.dot(r[:-1], r[1:]) / denom)
     rho = min(max(rho, 0.0), max_rho)
     return (1.0 + rho) / (1.0 - rho)
 
@@ -206,9 +241,9 @@ def aggregate_nb_params(mu_bins, alpha_bins, counts=None, max_rho: float = 0.95,
             d = c - c.mean()
             denom = float((d * d).sum())
             if denom > 0:
-                rho = float(np.dot(d[:-1], d[1:]) / denom)
-                rho = min(max(rho, 0.0), max_rho)
-                inflation = (1.0 + rho) / (1.0 - rho)
+                rho_c = float(np.dot(d[:-1], d[1:]) / denom)
+                rho_c = min(max(rho_c, 0.0), max_rho)
+                inflation = (1.0 + rho_c) / (1.0 - rho_c)
 
     if rho is not None:
         inflation = float(ar1_factor(mu.size, rho))

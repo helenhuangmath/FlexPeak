@@ -1,21 +1,18 @@
-# FlexPeak
+# FlexPeak: An Adaptive Peak Caller for Diverse Epigenetic Data
 
-**Flexible, adaptive peak calling for ChIP-seq, CUT&RUN, CUT&Tag and ATAC-seq**
+## Introduction
 
-## Description
+Chromatin profiling data exhibit diverse enrichment patterns, ranging from sharp, localized peaks to broad regulatory domains, reflecting distinct mechanisms of epigenetic regulation. Accurate identification of these patterns is essential for characterizing regulatory elements, chromatin organization, and their functional dynamics.
 
-FlexPeak identifies enriched regions in chromatin profiling data. Narrow peaks
-and broad domains are called in a single run and reported as one nested call
-set, in which focal sub-peaks are placed inside the domains that contain them.
-The type of mark does not have to be declared in advance.
+**FlexPeak** is an adaptive peak caller that identifies narrow peaks and broad domains within a single nested framework without predefined enrichment types. It performs adaptive peak calling for ChIP-seq, CUT&RUN, CUT&Tag and ATAC-seq. Unlike conventional peak callers such as MACS2 and SICER, which typically require users to specify enrichment modes or select methods based on expected signal patterns, FlexPeak automatically adapts to diverse enrichment profiles and preserves the hierarchical organization of focal peaks within broader domains.
 
-The method combines a negative binomial background model, a three-state hidden
-Markov model for segmentation, and region-level significance testing with
-false discovery rate control. Parameters are adapted to each sample by a
-tuning sweep that validates candidate settings on held-out halves of the
-sample's own reads; no pretrained model or training corpus is used. The
-package also provides differential peak calling between two conditions,
-library quality control, and summary figures.
+FlexPeak integrates a negative binomial background model, hidden Markov model-based segmentation, and region-level significance testing with false discovery rate control. Sample-specific parameter optimization through held-out read validation enables flexible peak detection without pretrained models or external training datasets. FlexPeak also provides differential peak calling, library quality control, and visualization, offering a unified framework for analyzing diverse chromatin profiling datasets.
+
+<img src="docs/figures/tutorial/marks_Pdcd1.png" alt="CTCF and four histone marks at Pdcd1 with FlexPeak regions and sub-peaks" width="450">
+
+*Five CUT&RUN marks at* Pdcd1 *(GEO GSE285245, mm10), each called with the
+same command. Grey bars are regions, orange bars the sub-peaks inside them.
+The commands are in the [tutorial](docs/TUTORIAL.md#signal-tracks-with-calls).*
 
 ## Installation
 
@@ -34,7 +31,8 @@ pip install -e ".[bam,bigwig,fast,figures]"
 | `bigwig` | pyBigWig | bigWig input |
 | `fast` | numba | compiled HMM kernels (a NumPy implementation with matching results is used otherwise) |
 | `figures` | matplotlib | `--figures` and `flexpeak stats` |
-| `dev` | pytest, ruff | the test suite |
+| `all` | all of the above | everything |
+| `dev` | pytest, pytest-cov, ruff | the test suite |
 
 To verify the installation:
 
@@ -110,15 +108,18 @@ headers.
   and the output header states this.
 - **Chromosomes.** Only assembled chromosomes are analysed by default.
   Unplaced, random and alternate contigs, the mitochondrial genome and EBV
-  are excluded. `--chroms` selects a subset and `--all-contigs` includes
-  every sequence.
+  are excluded. `--chroms` selects a subset and `--all-contigs` adds
+  the unplaced, random and alternate contigs (everything except the
+  mitochondrial genome and EBV).
 - **Coverage cache.** During a run, binned coverage is cached next to the
   input file (`.flexpeak_cache/`, or the directory given by `--cache-dir`) so
   that the steps of the run do not re-read the alignments. When `callpeak`
   finishes, successfully or not, the caches of its inputs are deleted, and
   the default `.flexpeak_cache/` directory with them once it is empty.
   `--keep-cache` keeps them, so that calling the same input again skips
-  reading it; `--no-cache` writes none.
+  reading it; `--no-cache` writes none. `tune`, `scan`, `qc` and `diff` keep
+  their caches; run them with `--no-cache` or delete `.flexpeak_cache/` to
+  remove them.
 
 ## Output
 
@@ -126,9 +127,9 @@ A run produces one nested call set, written in four formats:
 
 | File | Format | Contents |
 |---|---|---|
-| `<name>_peaks.narrowPeak` | ENCODE narrowPeak | sub-peaks and isolated narrow peaks, with summits |
+| `<name>_peaks.narrowPeak` | ENCODE narrowPeak | sub-peaks, and every region that has no sub-peaks, with summits |
 | `<name>_peaks.broadPeak` | ENCODE broadPeak | regions (domains and peaks) |
-| `<name>_nested.bed` | BED12 | each region as one record with its sub-peaks as blocks; suitable for genome browsers |
+| `<name>_nested.bed` | BED12 | each region as one record with its sub-peaks as blocks (1 bp anchor blocks mark the region edges where no sub-peak reaches them); suitable for genome browsers |
 | `<name>_peaks.nested.tsv` | tab-separated | the complete parent–child structure, all statistics, and the full parameter set in the header |
 
 and one quality-control report:
@@ -136,7 +137,7 @@ and one quality-control report:
 | File | Contents |
 |---|---|
 | `<name>_qc.txt` | library metrics, a quality grade with its reasons, and call-set statistics |
-| `<name>_qc.json` | the same information in machine-readable form, with stage timings |
+| `<name>_qc.json` | the same information in machine-readable form, with stage timings and fitted dispersions |
 | `<name>_qc.pdf` | written with `--figures`: a single page with summary values, width and enrichment distributions, calls per chromosome and, where available, the fragment-size distribution and the TSS enrichment profile |
 
 `--figures all` writes the full set of statistics figures to `figures/`
@@ -144,7 +145,8 @@ instead of the single page.
 
 Each region carries a fold enrichment, −log10 p-value and −log10 q-value from
 a negative binomial test on its aggregate counts, using the dispersion of the
-sum. Regions of at least 2 kb are labelled `domain` and shorter ones `peak`;
+sum. Regions of at least the domain width threshold (2 kb by default,
+1.5–5 kb with a preset or `--quick`) are labelled `domain` and shorter ones `peak`;
 the label is descriptive only. The statistics of a sub-peak inside a domain
 are computed relative to the level of that domain.
 
@@ -171,7 +173,8 @@ measurements behind each default, is given in [docs/DESIGN.md](docs/DESIGN.md).
    probability, not from a gap parameter. The segmentation scale and the
    minimum dwell time are derived from the autocorrelation length of the
    sample.
-4. **Sub-peaks.** For domain and mixed marks, a focal pass tests sliding
+4. **Sub-peaks.** For domain and mixed marks (background windows of 10 kb
+   or wider, as in the `h3k27ac` and domain presets), a focal pass tests sliding
    window sums against the local level; its regions become sub-peaks of the
    domains that contain them and standalone peaks elsewhere. A domain whose
    signal between sub-peaks is not itself enriched is reported as its
@@ -180,8 +183,10 @@ measurements behind each default, is given in [docs/DESIGN.md](docs/DESIGN.md).
 5. **Self-tuning.** Reads on a subset of chromosomes are divided into two
    halves. Each candidate setting is called on one half and scored by how
    well its calls predict the other half, together with the agreement
-   between halves and a penalty on called territory. The setting is chosen
-   from the plateau of the objective, not from its maximum.
+   between halves and a penalty on called territory. A grid of up to 8
+   settings is evaluated in full and the setting taken from the plateau of
+   the objective; a larger grid, including the default 27-point one, is
+   searched one parameter at a time and the best setting evaluated is used.
 
 ### Quick scan
 
@@ -239,7 +244,7 @@ by a three-state HMM (unchanged, higher in A, higher in B) with beta-binomial
 emissions. The overdispersion is estimated from replicates where available
 and within the EM otherwise. Candidate regions are tested on their aggregate
 counts with a region-level overdispersion, followed by Benjamini–Hochberg
-correction. A candidate must also be enriched over the control, or over the
+correction over the candidate regions. A candidate must also be enriched over the control, or over the
 local background of the pooled signal, in at least one condition.
 `--within-peaks` restricts calls to peaks found in either condition.
 
@@ -257,11 +262,11 @@ documented in the source with the measurement on which it is based.
 | Option | Default | Description |
 |---|---|---|
 | `-q`, `--qvalue` | 0.05 | False discovery rate for regions and, separately, for sub-peaks. The region-level correction covers the whole genome, not only the candidates returned. |
-| `--min-fold` | 1.2 | Minimum fold enrichment of a region. |
-| `--min-width` | 100 bp | Minimum region width. |
+| `--min-fold` | 1.2 (2.0 with `--preset tf` or `atac`; 1.5 from `--quick` on narrow samples) | Minimum fold enrichment of a region. |
+| `--min-width` | 100 bp (200–500 bp with a histone preset; 100–500 bp from `--quick`) | Minimum region width. |
 | `--max-width` | none (50 kb with `--preset atac`) | Regions wider than this are reported as their sub-peaks. |
 | `--bin-size` | 25 bp (preset-dependent) | Reporting resolution. Segmentation uses a coarser scale derived from the data. |
-| `--segment-bin-size` | automatic | Segmentation bin size; by default the autocorrelation length divided by 8, with a minimum of 100 bp. |
+| `--segment-bin-size` | automatic | Segmentation bin size; by default the autocorrelation length divided by 8, at least 100 bp and at most a quarter of the domain width threshold (500 bp by default; 375–1250 bp with a preset). |
 | `--preset` | none | `tf`, `h3k4me3`, `h3k27ac`, `h3k27me3`, `h3k9me3`, `h3k36me3` or `atac`. Fixed parameter sets for use without tuning. |
 | `--no-tune` | off | Skip the tuning sweep. Required for bit-identical repeated runs. |
 | `--quick` | off | Use the quick scan to choose the scale and a reduced sweep. |
@@ -302,39 +307,38 @@ and mixed data with known truth and underlies the tests and the benchmark.
 
 ## Benchmark
 
-`Benchmark/` contains a reproducible comparison on simulated data with known
-ground truth. MACS2, MACS3, SICER2 and SEACR are run as external programs on
+FlexPeak was compared with other callers on simulated data with known
+ground truth. MACS2, MACS3, SICER2 and SEACR were run as external programs on
 the same alignments and the same control, each at its nominal 5 % false
 discovery rate.
 
-```bash
-python Benchmark/run_benchmark.py     # writes Benchmark/results/metrics.tsv
-python Benchmark/make_figures.py      # writes Benchmark/figures/
-```
+<img src="docs/figures/benchmark/R1_f1_compact.png" alt="Base-pair F1 of FlexPeak, MACS2, SICER2 and SEACR on five simulated datasets" width="600">
 
-| Dataset | FlexPeak | MACS2 narrow | MACS2 broad | SICER2 | SEACR (relaxed) |
-|---|---:|---:|---:|---:|---:|
-| Narrow peaks (TF- or H3K4me3-like) | **91%** | 90% | 80% | 16% | 2% |
-| Broad domains (H3K27me3-like) | **100%** | 52% | 94% | 98% | 0% |
-| Mixed: domains containing focal peaks (H3K9me3-like) | **99%** | 55% | 94% | 96% | 0% |
-| Low quality: 1.6-fold domains, overdispersed | **96%** | 15% | 44% | 63% | 46% |
-| Sparse, CUT&RUN-like | **99%** | 20% | 59% | 97% | 94% |
-| False calls on a null genome | **2** | 18 | 121 | 430 | 1 |
-| Wall time, 4.5 Mb genome including BAM parsing | **3.0 s** | 5.2 s | 5.3 s | 26 s | 3 s |
+<img src="docs/figures/benchmark/R3_null_runtime.png" alt="Regions called on a null genome and median wall time for FlexPeak, MACS2, SICER2 and SEACR" width="600">
 
-Values are base-pair F1 against the simulated truth unless stated otherwise
-(MACS2 2.2.9.1, MACS3 3.0.4, SICER2 1.0.3, SEACR 1.3; MACS3 matches MACS2 on
-every dataset).
+F1 is measured per base pair against the simulated truth. The five datasets
+are narrow peaks (TF- or H3K4me3-like), broad domains (H3K27me3-like), mixed
+domains containing focal peaks (H3K9me3-like), low-quality data (1.6-fold
+domains, overdispersed) and sparse CUT&RUN-like data. The null genome
+contains no signal, so every region called on it is a false call. Wall time
+is the median over the six datasets and includes BAM parsing. Versions were
+MACS2 2.2.9.1, MACS3 3.0.4, SICER2 2.1.0 and SEACR 1.3; MACS3 matches MACS2
+on every dataset. The same numbers are tabulated in
+[docs/benchmark.md](docs/benchmark.md).
 
-![Base-pair F1 by method and dataset](Benchmark/figures/B1_f1_heatmap.png)
+At a simulated domain that carries focal peaks, FlexPeak and SICER2 each
+report one region and FlexPeak adds the focal peaks as sub-peaks; MACS2
+covers the domain in 159 pieces in narrow mode and 27 in broad mode.
+
+<img src="docs/figures/benchmark/R2_tracks_mixed.png" alt="Signal, truth and the regions called by FlexPeak, MACS2 and SICER2 at one simulated domain" width="600">
 
 **Limitations.** These are simulation results. The simulated background is
 drawn from the model family that FlexPeak assumes, which favours it on the
 null dataset. MACS2 in narrow mode is slightly more precise on focal peaks,
 SICER2 recovers slightly more broad territory, and the self-tuning sweep
-reproduces the defaults on these datasets and does not improve on them. The
-protocol, the differential comparison and a full discussion are given in
-[Benchmark/README.md](Benchmark/README.md). An example run on public
+reproduces the defaults on these datasets and does not improve on them. All
+result tables and figures, including the differential comparison, are in
+[docs/benchmark.md](docs/benchmark.md). An example run on public
 experimental data is provided in
 [examples/geo_h3k9me3.py](examples/geo_h3k9me3.py).
 
@@ -347,7 +351,7 @@ The full documentation is at <https://flexpeak.readthedocs.io>, built from
 |---|---|
 | [docs/TUTORIAL.md](docs/TUTORIAL.md) | A worked example: a first call, interpreting the output and the QC report, and inspecting a locus. |
 | [docs/DESIGN.md](docs/DESIGN.md) | The algorithm, its rationale and the measurements behind each default. |
-| [Benchmark/README.md](Benchmark/README.md) | The method comparison, its protocol and threats to validity. |
+| [docs/benchmark.md](docs/benchmark.md) | The method comparison on simulated data: result tables, figures and run details. |
 | [examples/tutorial_simple.py](examples/tutorial_simple.py) | A minimal script using the Python interface. |
 | [examples/geo_h3k9me3.py](examples/geo_h3k9me3.py) | Peak calling on public H3K9me3 data from GEO, with checks of the output. |
 | [examples/figures.py](examples/figures.py) | Figures assessing correctness on simulated data. |
@@ -355,13 +359,13 @@ The full documentation is at <https://flexpeak.readthedocs.io>, built from
 
 ## License
 
-FlexPeak is released under the MIT License.
+FlexPeak is released under the MIT License; see [LICENSE](LICENSE).
 
 ## Package information
 
 | | |
 |---|---|
-| **Version** | 1.1.0 |
+| **Version** | 1.2.0 |
 | **Author and maintainer** | Hua Huang |
 | **License** | MIT |
 | **Language** | Python (≥ 3.9) |

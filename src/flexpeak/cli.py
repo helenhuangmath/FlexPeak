@@ -17,7 +17,7 @@ examples:
   # bigWig input with a preset, no tuning sweep
   flexpeak callpeak -t signal.bw --preset h3k27me3 --no-tune -n K27
 
-  # quick scan of chr1 at 10/25/50 bp: distributions, background, recommended settings
+  # quick scan (stratified windows on up to six chromosomes, 10/25/50 bp bins)
   flexpeak scan -t chip.bam
 
   # scan first, then tune a small grid from its recommendation (fastest path)
@@ -95,8 +95,12 @@ def build_parser() -> argparse.ArgumentParser:
                     help="skip the self-tuning sweep and use preset/defaults "
                          "(required for bit-identical reruns)")
     cp.add_argument("-q", "--qvalue", type=float, default=0.05, help="FDR cutoff")
-    cp.add_argument("--min-width", type=int, default=None, help="minimum region width (bp)")
-    cp.add_argument("--min-fold", type=float, default=None, help="minimum fold enrichment")
+    cp.add_argument("--min-width", type=int, default=None,
+                    help="minimum region width in bp (default 100; 200-500 with a "
+                         "histone preset; 100-500 from --quick)")
+    cp.add_argument("--min-fold", type=float, default=None,
+                    help="minimum fold enrichment (default 1.2; 2.0 with --preset tf "
+                         "or atac; 1.5 from --quick on narrow samples)")
     cp.add_argument("--no-subpeaks", action="store_true",
                     help="skip sub-peak detection (domains only)")
     cp.add_argument("--poisson", action="store_true",
@@ -138,7 +142,8 @@ def build_parser() -> argparse.ArgumentParser:
     cp.add_argument("--segment-bin-size", type=int, default=None,
                     help="bin size the HMM segments at, independent of "
                          "--bin-size (default: the mark's autocorrelation "
-                         "length / 8; set equal to --bin-size to segment at "
+                         "length / 8, at least 100 bp and at most a quarter of "
+                         "the domain width threshold; set equal to --bin-size to segment at "
                          "reporting resolution)")
     cp.add_argument("--hmm-fit-fraction", type=float, default=None,
                     help="share of each chromosome the HMM's EM iterations run "
@@ -150,7 +155,7 @@ def build_parser() -> argparse.ArgumentParser:
                          "time freely instead of flooring it at the signal's "
                          "autocorrelation length")
     cp.add_argument("--tune-chroms", type=int, default=None,
-                    help="number of whole chromosomes for the tuning sweep (default 3; "
+                    help="number of whole chromosomes for the tuning sweep, >= 1 (default 3; "
                          "with --quick the sweep runs on four stratified 25 Mb "
                          "windows instead, unless this is given)")
     cp.add_argument("--replicates", nargs="+", default=None, metavar="FILE",
@@ -162,8 +167,8 @@ def build_parser() -> argparse.ArgumentParser:
     cp.add_argument("--quick", action="store_true",
                     help="run the quick scan first (stratified windows over several "
                          "chromosomes, several bin sizes) and let it choose the bin "
-                         "size, windows, scale and a small one-axis-at-a-time "
-                         "tuning sweep instead of the full 27-point grid; "
+                         "size, windows, scale and a small tuning grid in place "
+                         "of the default 27-point one; "
                          "--preset/--bin-size still win where given")
     cp.add_argument("--scan-chrom", default=None,
                     help="scan this one chromosome instead of the stratified "
@@ -224,7 +229,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # -- scan ----------------------------------------------------------------
     sc = sub.add_parser(
-        "scan", help="quick quantification of one chromosome at several bin "
+        "scan", help="quick quantification of stratified windows at several bin "
                      "sizes: distributions, clipped background, recommended "
                      "settings")
     _add_input_args(sc)
@@ -303,6 +308,49 @@ def _load(args, path, bin_size, chroms):
                        primary_only=not getattr(args, "all_contigs", False), **kw)
 
 
+def _positive_ints(text, option: str) -> tuple:
+    """Parse a comma-separated list of positive integers given to ``option``."""
+    try:
+        vals = tuple(int(x) for x in str(text).split(",") if x.strip())
+    except ValueError:
+        vals = ()
+    if not vals or min(vals) <= 0:
+        raise ValueError(f"{option} takes comma-separated positive integers, got {text!r}")
+    return vals
+
+
+def _validate(args) -> None:
+    """Range-check the options, so a bad value fails at once with a one-line
+    error that names the option instead of deep inside the run."""
+    def check(attr, ok, expected):
+        v = getattr(args, attr, None)
+        if v is not None and not ok(v):
+            raise ValueError(f"--{attr.replace('_', '-')} must be {expected}, got {v}")
+
+    check("qvalue", lambda v: 0 < v <= 1, "in (0, 1]")
+    check("hmm_fit_fraction", lambda v: 0 < v <= 1, "in (0, 1]")
+    check("posterior_cutoff", lambda v: 0 < v < 1, "in (0, 1)")
+    check("rho", lambda v: 0 < v < 1, "in (0, 1)")
+    for attr in ("bin_size", "min_width", "segment_bin_size", "tune_chroms", "scan_windows"):
+        check(attr, lambda v: v >= 1, "a positive integer")
+    for attr in ("min_fold", "scan_sd"):
+        check(attr, lambda v: v > 0, "positive")
+    for attr in ("max_width", "threads", "mapq", "min_count", "background_exclude_fold"):
+        check(attr, lambda v: v >= 0, "0 or more")
+    for attr in ("windows", "focal_scales", "scan_bins"):
+        v = getattr(args, attr, None)
+        if v:
+            _positive_ints(v, f"--{attr.replace('_', '-')}")
+
+
+def _note_ignored(args, command: str, attrs) -> None:
+    """Say which of the shared input options ``command`` accepts but does not use."""
+    given = [f"--{a.replace('_', '-')}" for a in attrs if getattr(args, a, None)]
+    if given:
+        print(f"[flexpeak] note: {', '.join(given)} "
+              f"{'is' if len(given) == 1 else 'are'} ignored by {command}", file=sys.stderr)
+
+
 def _resolve_params(args):
     from .caller import CallParams, preset_params
 
@@ -332,21 +380,26 @@ def _resolve_params(args):
     for attr in ("dispersion", "segment_dispersion"):
         v = getattr(args, attr, None)
         if v:
-            pair = tuple(float(x) for x in str(v).split(","))
-            if len(pair) != 2:
-                raise SystemExit(f"flexpeak: error: --{attr.replace('_', '-')} takes A0,A1")
+            opt = f"--{attr.replace('_', '-')}"
+            try:
+                pair = tuple(float(x) for x in str(v).split(","))
+            except ValueError:
+                pair = ()
+            if len(pair) != 2 or min(pair) < 0 or not all(x == x and x != float("inf")
+                                                           for x in pair):
+                raise ValueError(f"{opt} takes two non-negative numbers A0,A1, got {v!r}")
             params = params.replace(**{attr: pair})
     mw = getattr(args, "max_width", None)
     if mw is not None:
         params = params.replace(max_width=mw or None)
     win = getattr(args, "windows", None)
     if win:
-        params = params.replace(windows=tuple(int(w) for w in str(win).split(",") if w.strip()))
+        params = params.replace(windows=_positive_ints(win, "--windows"))
     if getattr(args, "no_focal", False):
         params = params.replace(focal_pass=False)
     fs = getattr(args, "focal_scales", None)
     if fs:
-        params = params.replace(focal_scales=tuple(int(w) for w in str(fs).split(",") if w.strip()))
+        params = params.replace(focal_scales=_positive_ints(fs, "--focal-scales"))
     fb = getattr(args, "focal_background", None)
     if fb:
         params = params.replace(focal_background=fb)
@@ -390,6 +443,17 @@ def _callpeak(args) -> int:
     chroms = args.chroms.split(",") if args.chroms else None
     params = _resolve_params(args)
     say = (lambda *a: None) if args.quiet else (lambda *a: print(*a, file=sys.stderr))
+
+    # Annotation files are checked before anything is loaded: a mistyped path
+    # must not cost the whole load and tuning sweep before it is reported.
+    blacklist = None
+    if args.blacklist:
+        from .peaks import read_bed_intervals
+
+        blacklist = read_bed_intervals(args.blacklist)
+        say(f"[flexpeak] blacklist: {len(blacklist)} regions from {args.blacklist}")
+    if getattr(args, "tss", None) and not os.path.isfile(args.tss):
+        raise FileNotFoundError(f"--tss file not found: {args.tss}")
     tss_future = _start_tss_reader(args)
 
     grid = None
@@ -460,16 +524,8 @@ def _callpeak(args) -> int:
         if not args.quiet:
             print(tune_result.report(), file=sys.stderr)
 
-    blacklist = None
-    if args.blacklist:
-        from .peaks import read_bed_intervals
-
-        blacklist = read_bed_intervals(args.blacklist)
-        say(f"[flexpeak] blacklist: {len(blacklist)} regions from {args.blacklist}")
-
     import time as _time
 
-    jobs = getattr(args, "threads", 0)
     say("[flexpeak] calling peaks ...")
     _t0 = _time.perf_counter()
     result = call_peaks(treat, ctrl, params, name=args.name, blacklist=blacklist,
@@ -514,7 +570,9 @@ def _callpeak(args) -> int:
         if calls:
             fh.write("\n" + format_stats(calls) + "\n")
     with open(f"{prefix}_qc.json", "w") as fh:
-        json.dump(dict(m, calls=calls), fh, indent=2, default=str)
+        # allow_nan=False: a non-finite metric must fail here, not be written
+        # as the bare token NaN, which strict JSON parsers reject.
+        json.dump(dict(m, calls=calls), fh, indent=2, default=str, allow_nan=False)
         fh.write("\n")
     paths["qc"] = f"{prefix}_qc.txt"
     paths["qc_json"] = f"{prefix}_qc.json"
@@ -618,6 +676,7 @@ def cmd_stats(args) -> int:
 def cmd_tune(args) -> int:
     from .tune.sweep import tune
 
+    _note_ignored(args, "tune", ("blacklist", "tss"))
     chroms = args.chroms.split(",") if args.chroms else None
     params = _resolve_params(args)
     treat = _load(args, args.treatment, params.bin_size, chroms)
@@ -649,6 +708,7 @@ def cmd_qc(args) -> int:
     from .peaks import read_nested_tsv
     from .qc.metrics import qc_metrics, format_qc
 
+    _note_ignored(args, "qc", ("blacklist",))
     chroms = args.chroms.split(",") if args.chroms else None
     params = _resolve_params(args)
     treat = _load(args, args.treatment, params.bin_size, chroms)
@@ -706,7 +766,7 @@ def _qc_kw(args, tss_future=None):
 
 
 def _scan_bins(args):
-    return tuple(int(x) for x in str(args.scan_bins).split(",") if x.strip())
+    return _positive_ints(args.scan_bins, "--scan-bins")
 
 
 def _load_kw(args, path):
@@ -720,6 +780,9 @@ def _load_kw(args, path):
 def cmd_scan(args) -> int:
     from .scan import scan_file
 
+    # The scan reads its own windows of the treatment at its own bin sizes.
+    _note_ignored(args, "scan", ("chroms", "bin_size", "control", "blacklist", "tss",
+                                 "all_contigs"))
     prof = scan_file(args.treatment, bin_sizes=_scan_bins(args), chrom=args.scan_chrom,
                      n_sd=args.scan_sd, n_windows=args.scan_windows,
                      cache=not args.no_cache,
@@ -761,6 +824,9 @@ def cmd_diff(args) -> int:
         args.cond_a, args.cond_b, controls_a=args.control_a or None,
         controls_b=args.control_b or None, params=params, loader=loader,
         name=args.name, scan=not args.no_scan, log=say,
+        # the scan reads the first sample the way the loader does
+        scan_kw=dict(cache=not args.no_cache, cache_dir=args.cache_dir,
+                     **_load_kw(args, args.cond_a[0])),
     )
     os.makedirs(args.outdir, exist_ok=True)
     prefix = os.path.join(args.outdir, args.name)
@@ -769,7 +835,7 @@ def cmd_diff(args) -> int:
         f"({res.n_gain} gain in A, {res.n_loss} loss in A)")
     for k, v in paths.items():
         say(f"[flexpeak diff]   {k:<16} {v}")
-    print(res.report(), file=sys.stderr)
+    say(res.report())
     return 0
 
 
@@ -778,9 +844,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     handler = {"callpeak": cmd_callpeak, "tune": cmd_tune, "qc": cmd_qc,
                "stats": cmd_stats, "scan": cmd_scan, "diff": cmd_diff}[args.command]
     try:
+        _validate(args)
         return handler(args)
-    except (ImportError, ValueError, KeyError, FileNotFoundError) as e:
-        print(f"flexpeak: error: {e}", file=sys.stderr)
+    except (ImportError, ValueError, KeyError, OSError, ZeroDivisionError) as e:
+        # OSError covers a missing input, an unwritable output directory and
+        # a directory given where a file is expected.
+        # str() of a KeyError is the repr of its message, quotes included.
+        msg = str(e.args[0]) if isinstance(e, KeyError) and e.args else str(e)
+        print(f"flexpeak: error: {msg}", file=sys.stderr)
         return 1
 
 

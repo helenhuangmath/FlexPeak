@@ -16,7 +16,7 @@ handle without being told which it is looking at:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
@@ -381,7 +381,12 @@ def write_bam(path, cov: Coverage, read_length: int = 50, seed: int = 0,
               paired: bool = False) -> str:
     """Write binned coverage out as a sorted, indexed BAM of synthetic reads.
 
-    Reads are placed so that re-reading the BAM reproduces the binned profile.
+    Each bin gets as many single-end reads as its (rounded) value, starting
+    at random offsets inside the bin, on a random strand.  Re-reading the BAM
+    gives the same profile in expectation, not bin for bin: the loader
+    extends single-end reads to the fragment length, so a read also counts
+    in the neighbouring bins it reaches.  ``paired`` is accepted for
+    backward compatibility and has no effect (the reads are single-end).
     Requires pysam.
     """
     try:

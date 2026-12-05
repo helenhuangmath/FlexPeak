@@ -8,7 +8,9 @@ tuner learns from the sample in front of it:
   3. sweep the parameter grid, calling on each half
   4. score each half's calls against the *other* half's reads, plus the
      agreement between the halves (section 3.4 objective, tune.objective)
-  5. take the plateau, not the argmax
+  5. a grid of up to 8 points is evaluated in full and the plateau taken, not
+     the argmax; a larger grid (the default has 27 points) is searched one
+     axis at a time and the best point evaluated is returned
 
 Splitting replaced depth-thinning (calls at full depth compared with calls on
 a 50% subsample).  Thinning is biased toward conservative settings: the
@@ -20,8 +22,8 @@ caller never saw.
 
 Because coverage is parsed once, the background is fitted once per half, and
 the HMM is fitted once per half per segmentation setting (the posterior cutoff
-and fold floor only threshold its output), a 27-point sweep costs a few
-seconds on the benchmark genome.
+and fold floor only threshold its output), the sweep of the 27-point grid
+(about a dozen points evaluated) costs a few seconds on the benchmark genome.
 """
 
 from __future__ import annotations
@@ -67,6 +69,10 @@ def pick_tuning_chroms(cov: Coverage, n: int = 3, skip_largest: bool = False) ->
         return list(dict.fromkeys(picks))[:n]
     if n == 1:
         return [ordered[0]]
+    if n > 3:
+        # More than the three archetypes: spread evenly over the size ranking.
+        idx = sorted({round(i * (len(ordered) - 1) / (n - 1)) for i in range(n)})
+        return [ordered[i] for i in idx]
     picks = [ordered[0], ordered[len(ordered) // 2], ordered[-1]]
     return list(dict.fromkeys(picks))[:n]
 
@@ -240,6 +246,8 @@ class TuneResult:
     chroms: List[str] = field(default_factory=list)
     stable: bool = True
     notes: List[str] = field(default_factory=list)
+    has_replicates: bool = False
+    """Whether the reproducibility term was computed (two or more replicates)."""
 
     def report(self) -> str:
         """Human-readable summary -- this is what makes the tuner auditable."""
@@ -253,7 +261,9 @@ class TuneResult:
             f"(held-out fit {self.score.heldout:.3f}"
             + (f" [{gain:,.0f} nats]" if gain is not None else "")
             + f", stability {self.score.stability:.3f}, "
-            f"reproducibility {self.score.reproducibility:.3f}, "
+            + (f"reproducibility {self.score.reproducibility:.3f}, " if self.has_replicates
+               else "reproducibility n/a (no replicates), ")
+            +
             f"territory {self.score.territory:.4f}, penalty {self.score.penalty:.3f})",
             f"  regions (half depth): {self.score.n_regions} "
             f"(median width {self.score.median_width:.0f} bp, "
@@ -317,7 +327,8 @@ def tune(
     skip_largest: bool = False,
     windows: Optional[Sequence[Tuple[str, int, int]]] = None,
 ) -> TuneResult:
-    """Sweep parameters on a chromosome subset and return the plateau setting.
+    """Sweep parameters on a chromosome subset and return the selected setting
+    (the plateau of a full grid, or the best point of a coordinate search).
 
     ``seeds`` gives one random read split per seed; more splits average out the
     split's own noise at a cost of two calls per split per grid point.
@@ -512,6 +523,7 @@ def tune(
         chroms=chroms,
         stable=stable,
         notes=notes,
+        has_replicates=support is not None or bool(rep_subsets),
     )
 
 

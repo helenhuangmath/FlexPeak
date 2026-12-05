@@ -90,11 +90,13 @@ def test_output_files_roundtrip(sim, tmp_path):
     paths = res.write_all(str(tmp_path / "d"))
     for k, p in paths.items():
         assert (tmp_path / p.split("/")[-1]).exists()
-    lines = [l for l in open(paths["narrowPeak"]) if not l.startswith("#")]
+    with open(paths["narrowPeak"]) as fh:
+        lines = [l for l in fh if not l.startswith("#")]
     assert len(lines) == len(res)
     strands = {l.split("\t")[5] for l in lines}
     assert strands <= {"+", "-"}
-    gain = sum(1 for l in open(paths["gain"]))
+    with open(paths["gain"]) as fh:
+        gain = sum(1 for l in fh)
     assert gain == res.n_gain
 
 

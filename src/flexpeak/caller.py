@@ -238,7 +238,8 @@ class CallParams:
     peak reads as fold 1 and the cluster fuses again (measured)."""
     focal_pass: bool = True
     """Run a second, fine-scale segmentation against the focal background
-    whenever ``windows`` are all wider than ``focal_windows``.  Its regions
+    whenever ``windows`` are all at least as wide as the widest of
+    ``focal_windows`` (so the ``h3k27ac`` preset, 10 kb / 50 kb, gets it).  Its regions
     become the sub-peaks of the domains they fall in (tested against the
     focal background, i.e. relative to the local level) and standalone
     ``peak`` regions elsewhere; the scale-space sub-peak search is then
@@ -473,7 +474,6 @@ def call_peaks(
     _lap("background")
 
     bs = treatment.bin_size
-    min_bins = max(1, params.min_width // bs)
     regions: List[Region] = []
     diagnostics: Dict = {"chroms": {}, "timing": timing}
 
@@ -538,7 +538,7 @@ def call_peaks(
     diag_weak = 0
     skip_sub = (params.focal_pass and bool(params.focal_windows)
                 and bool(params.windows)
-                and min(params.windows) > max(params.focal_windows))
+                and min(params.windows) >= max(params.focal_windows))
     ctx = _ChromContext(treatment=treatment, bg=bg, params=params, factor=factor,
                         scale_bp=scale_bp, seg_a0=seg_a0, seg_a1=seg_a1,
                         weak_bp=weak_bp, genome_bp=genome_bp, skip_subpeaks=skip_sub,
@@ -558,7 +558,7 @@ def call_peaks(
 
     focal_ran = False
     if params.focal_pass and params.focal_windows and params.windows and \
-            min(params.windows) > max(params.focal_windows):
+            min(params.windows) >= max(params.focal_windows):
         regions, focal_diag = _focal_pass(treatment, control, params, bg, regions,
                                           covariates, cache)
         diagnostics["focal"] = focal_diag
@@ -676,7 +676,7 @@ def _call_chromosome(ctx: _ChromContext, chrom: str):
     # useful.  Measured on H3K9me3, it made called territory *fall* from
     # 5.7% to 0.8% as the segmentation coarsened, when it should have risen.
     alpha_seg = (np.maximum(ctx.seg_a0 + ctx.seg_a1 / np.maximum(mu_seg, 1e-9), 1e-8)
-                 if factor > 1 else alpha)
+                 if factor > 1 or params.segment_dispersion is not None else alpha)
 
     if params.background_model == "poisson":
         alpha = np.full_like(mu, 1e-9)  # NB -> Poisson, for the ablation
@@ -694,7 +694,10 @@ def _call_chromosome(ctx: _ChromContext, chrom: str):
     )
     key = (chrom, factor, hmm.stay_background, hmm.stay_enriched,
            hmm.min_stay_enriched, hmm.fit_state_dispersion,
-           params.background_model, hmm.fit_fraction)
+           params.background_model, hmm.fit_fraction,
+           # the emissions depend on both dispersion trends: a cache shared
+           # between calls that pin them differently must not mix their fits
+           float(bg.a0), float(bg.a1), float(ctx.seg_a0), float(ctx.seg_a1))
     res = ctx.cache.get(key)
     fitted = res is None
     if fitted:
@@ -740,7 +743,8 @@ def _call_chromosome(ctx: _ChromContext, chrom: str):
         # are built at that resolution (10-100x shorter) and index the same
         # totals the reporting-bin prefix sums would.
         weights = np.full(post_seg.size, float(factor))
-        weights[-1] = float(n - (post_seg.size - 1) * factor)
+        if weights.size:  # a zero-length chromosome has no bins at all
+            weights[-1] = float(n - (post_seg.size - 1) * factor)
         prefix = (
             np.concatenate([[0.0], np.cumsum(c_seg)]),
             np.concatenate([[0.0], np.cumsum(mu_seg)]),
@@ -1269,7 +1273,9 @@ def _focal_pass(treatment: Coverage, control, params: CallParams, bg_wide: Backg
             # window), trimmed at each end to the bins above the local level.
             # The centres alone made a 200 bp hit one 100 bp bin, which the
             # min_width filter then dropped.
-            ivs = [(max(0, a - k // 2), min(n_seg, b - k // 2 + k)) for a, b in ivs]
+            # The window of centre i is [i - k//2, i - k//2 + k); the last
+            # centre of the run [a, b) is b - 1.
+            ivs = [(max(0, a - k // 2), min(n_seg, b - 1 - k // 2 + k)) for a, b in ivs]
             ivs = _merge_close(ivs, params.focal_gap_bins)
             ivs = [_trim_to_level(a * factor, min(b * factor, m), counts, mu_fine)
                    for a, b in ivs]
@@ -1978,8 +1984,10 @@ def _union_intervals(a: Sequence[Tuple[int, int]], b: Sequence[Tuple[int, int]])
 
 
 def _merge_close(intervals: Sequence[Tuple[int, int]], max_gap_bins: int):
-    if max_gap_bins <= 0 or not intervals:
-        return list(intervals)
+    if not intervals:
+        return []
+    # A gap of 0 still joins intervals that overlap or touch.
+    max_gap_bins = max(int(max_gap_bins), 0)
     out = [list(intervals[0])]
     for s, e in intervals[1:]:
         if s - out[-1][1] <= max_gap_bins:

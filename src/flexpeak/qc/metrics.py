@@ -202,7 +202,8 @@ def fragment_size_metrics(sizes) -> Optional[Dict]:
 
     ``sizes[i]`` is the number of fragments of length ``i`` bp.  Reports the
     median length, the nucleosome-free share (< 147 bp), the mono-nucleosome
-    share (147-294 bp), their ratio (the "nucleosome signal": mono / free;
+    share (147-294 bp), their ratio (the "nucleosome signal": mono / free,
+    None when there is no nucleosome-free fragment;
     above ~4 the library is dominated by nucleosomal fragments), and whether
     the ladder is visible: a mono-nucleosome mode in 160-250 bp that stands
     above the trough before it.  A Tn5 library with no ladder at all is
@@ -224,7 +225,7 @@ def fragment_size_metrics(sizes) -> Optional[Dict]:
         "fragment_median_bp": int(np.searchsorted(cum, tot / 2.0)),
         "nucleosome_free_fraction": free / tot,
         "mononucleosome_fraction": mono / tot,
-        "nucleosome_signal": (mono / free) if free > 0 else float("inf"),
+        "nucleosome_signal": (mono / free) if free > 0 else None,
         "mononucleosome_peak_bp": peak,
         "nucleosome_ladder_contrast": contrast,
         "nucleosome_ladder": bool(trough < peak and contrast >= 1.1),
@@ -327,9 +328,11 @@ def qc_metrics(
             # the bin size showing through.  A call set where that is the
             # typical outcome has width by quantisation, and reporting a median
             # width without saying so would be misleading.
+            # 0.0 for an empty call set: the mean of nothing is NaN, which is
+            # not valid JSON and printed as "nan" in the report.
             m["single_bin_fraction"] = float(
                 np.mean(np.asarray(widths, dtype=np.float64) <= int(seg))
-            )
+            ) if len(widths) else 0.0
 
     m["grade"], m["grade_reasons"] = _grade(m)
     return m
@@ -392,7 +395,11 @@ def _grade(m: Dict):
                 f"no mono-nucleosome peak in the fragment sizes (contrast "
                 f"{m.get('nucleosome_ladder_contrast', 0):.2f}): the nucleosome "
                 f"ladder is missing -- size-selected, over-digested or naked DNA")
-        elif m.get("nucleosome_signal", 0) > 4:
+        elif m.get("nucleosome_signal") is None:
+            reasons.append(
+                "no nucleosome-free fragments (< 147 bp) at all: the nucleosome "
+                "signal (mono / nucleosome-free) is undefined")
+        elif m["nucleosome_signal"] > 4:
             reasons.append(
                 f"nucleosome signal {m['nucleosome_signal']:.1f} (mono / "
                 f"nucleosome-free fragments) is high: few sub-nucleosomal fragments")
@@ -436,7 +443,8 @@ def _grade(m: Dict):
             f"(both focal peaks and broad domains) -- nested output is "
             f"meaningful here")
 
-    grade = "A" if score >= 5 else "B" if score >= 3 else "C" if score >= 1 else "D"
+    # Two components (FRiP; Gini or TSS enrichment), up to 2 points each.
+    grade = "A" if score >= 4 else "B" if score >= 3 else "C" if score >= 1 else "D"
     return grade, reasons
 
 

@@ -31,8 +31,9 @@ normalised into looking like it has less background.  ``tmm`` is the edgeR
 trimmed mean of M-values over informative bins, which is what THOR uses.
 
 The region test is the same beta-binomial on the region's aggregate counts,
-two-sided, BH-corrected over as many region-sized tiles as fit in the genome
-(the chain scanned the whole genome to find them).  Each replicate's counts are
+two-sided, BH-corrected over the candidate regions (``fdr_scope="candidates"``,
+the default; ``fdr_scope="genome"`` corrects instead over as many region-sized
+tiles as fit in the genome).  Each replicate's counts are
 reported so a call carried by one replicate is visible as such.
 """
 
@@ -48,7 +49,7 @@ from scipy import stats
 from scipy.ndimage import uniform_filter1d
 from scipy.special import betaln, gammaln
 
-from ..segment._kernels import forward_backward, viterbi
+from ..segment._kernels import forward_backward
 from ..signal.coverage import Coverage
 from ..stats.nbtest import autocorrelation_length_bp, qvalue_from_neglog10p
 
@@ -595,11 +596,6 @@ def differential_from_coverage(
         for r in list(reps_a) + list(reps_b):
             if r.bins[c].size != n_min:
                 r.bins[c] = r.bins[c][:n_min]
-    ctrl_a = (_control_level(reps_a[0], controls_a, params.control_smooth_bp, chroms)
-              if controls_a else None)
-    ctrl_b = (_control_level(reps_b[0], controls_b, params.control_smooth_bp, chroms)
-              if controls_b else None)
-
     # Normalised input: put the pseudo-counts on a stated depth before anything
     # else, so the test's power is a parameter and not an accident of the loader.
     is_count = all(r.is_count for r in list(reps_a) + list(reps_b))
@@ -617,6 +613,15 @@ def differential_from_coverage(
                           f"fragment {', '.join(f'{u:.2f}' for u in units)}; mean per {bs} bp bin now "
                           f"{', '.join(f'{r.mean_signal():.2f}' for r in list(reps_a) + list(reps_b))}")
         log(f"[flexpeak diff] normalised (non-count) input: {scale_note}; p-values are approximate")
+
+    # The control levels are put on the scale of the samples as they are
+    # tested: after the rescaling of normalised input above, not before it
+    # (a control scaled to the original bigWig values sat `units` times too
+    # high against the rescaled samples and the gate dropped real regions).
+    ctrl_a = (_control_level(reps_a[0], controls_a, params.control_smooth_bp, chroms)
+              if controls_a else None)
+    ctrl_b = (_control_level(reps_b[0], controls_b, params.control_smooth_bp, chroms)
+              if controls_b else None)
 
     # Depth-adaptive bin: coarsen until a bin carries enough fragments for
     # its split to be informative.
@@ -721,6 +726,13 @@ def differential_from_coverage(
         fa_gate = fb_gate = [1.0]
     else:
         fa_gate, fb_gate = fa, fb
+        # A control for one condition only stands in for the other one too
+        # (same normalised scale): with no level to compare against, that
+        # condition would pass every candidate and the gate would do nothing.
+        if ctrl_a is None:
+            ctrl_a, fa_gate = ctrl_b, fb
+        elif ctrl_b is None:
+            ctrl_b, fb_gate = ctrl_a, fa
 
     cands: List[DiffRegion] = []
     n_control_dropped = 0
@@ -895,8 +907,13 @@ def _within_peaks(res: DiffResult, reps_a, reps_b, params: DiffParams, log) -> D
     from ..peaks import interval_overlap_bp
 
     def pooled(reps):
-        bins = {c: np.sum([r.bins[c] for r in reps], axis=0).astype(np.float32)
-                for c in reps[0].bins}
+        # Replicates can differ by a bin at a chromosome end and in the
+        # chromosomes they hold: pool what all of them share.
+        shared = [c for c in reps[0].bins if all(c in r.bins for r in reps)]
+        bins = {}
+        for c in shared:
+            n = min(r.bins[c].size for r in reps)
+            bins[c] = np.sum([r.bins[c][:n] for r in reps], axis=0).astype(np.float32)
         return Coverage(bins=bins, bin_size=reps[0].bin_size,
                         chrom_sizes=dict(reps[0].chrom_sizes), source="pooled")
 
@@ -918,13 +935,16 @@ def call_differential(
     controls_a: Optional[Sequence[str]] = None, controls_b: Optional[Sequence[str]] = None,
     params: Optional[DiffParams] = None, loader: Optional[Callable] = None,
     name: str = "flexpeak_diff", scan: bool = True, log: Callable = lambda *a: None,
+    scan_kw: Optional[Dict] = None,
 ) -> DiffResult:
     """Load two conditions from files and call differential regions.
 
     ``loader(path, bin_size) -> Coverage``; the default is
     :func:`flexpeak.load_signal` with caching.  The quick scan on the first
     sample of condition A picks the bin size and the gap scale unless the
-    parameters fix them.
+    parameters fix them; ``scan_kw`` is passed to it (``cache``,
+    ``cache_dir``, ``mapq`` ...), so that it reads the file the way the
+    loader does.
     """
     from ..io.load import load_signal
 
@@ -934,7 +954,7 @@ def call_differential(
     if scan and (params.bin_size is None or params.max_gap is None):
         from ..scan import scan_file
 
-        prof = scan_file(paths_a[0])
+        prof = scan_file(paths_a[0], **(scan_kw or {}))
         rec = prof.recommend()
         bs = params.bin_size or {"narrow": 50, "mixed": 100, "broad": max(200, rec.segment_bin_size or 0),
                                  "null": 100}[rec.signal_class]
