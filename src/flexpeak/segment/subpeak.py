@@ -135,11 +135,11 @@ def find_subpeaks(
     # level's maxima are sorted, so the nearest one to every finest maximum is
     # a searchsorted neighbour.
     persistence_all = np.ones(finest.size, dtype=int)
-    for level in range(1, len(pyramid)):
-        others = maxima_per_scale[level]
+    for lv in range(1, len(pyramid)):
+        others = maxima_per_scale[lv]
         if others.size == 0 or finest.size == 0:
             continue
-        window = max(1, int(bandwidths[level] / bin_size))
+        window = max(1, int(bandwidths[lv] / bin_size))
         pos = np.searchsorted(others, finest)
         left = others[np.clip(pos - 1, 0, others.size - 1)]
         right = others[np.clip(pos, 0, others.size - 1)]

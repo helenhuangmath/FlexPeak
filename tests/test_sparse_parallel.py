@@ -263,9 +263,15 @@ def test_cache_is_compact_exact_and_single(tmp_path, sparse):
     again = L.load_signal(bam, bin_size=10, cache_dir=cdir)
     assert again.bins["chr2"].dtype == np.float32
     assert np.array_equal(again.bins["chr2"], whole.bins["chr2"])
-    # A coarser bin size is rebinned in memory, not written as a second cache.
+    # A coarser bin size of a BAM is read from the file again, so that the
+    # result does not depend on which caches exist: summing five 10 bp bins
+    # counts a fragment once per bin it spans, a fresh 50 bp load once per
+    # 50 bp bin.
     coarse = L.load_signal(bam, bin_size=50, cache_dir=cdir)
-    assert coarse.bin_size == 50 and len(list(cdir.glob("*.npz"))) == 1
+    fresh = L.load_signal(bam, bin_size=50, cache=False)
+    assert coarse.bin_size == 50
+    assert np.array_equal(coarse.bins["chr2"], fresh.bins["chr2"])
+    assert len(list(cdir.glob("*.10bp.*.npz"))) == 1 and len(list(cdir.glob("*.50bp.*.npz"))) == 1
 
 
 def test_subset_is_served_from_the_whole_genome_cache(tmp_path):

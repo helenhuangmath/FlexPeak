@@ -431,7 +431,7 @@ class ScanProfile:
             if grid["max_gap"][1] <= max_gap:
                 grid.pop("max_gap")
         domain_scale = cls == "broad" or (cls == "mixed" and dominated)
-        if cls in ("broad", "mixed") and min(windows) > 10_000:
+        if cls in ("broad", "mixed") and min(windows) >= 10_000:
             grid["focal_floor_fraction"] = (0.5, 1.0)
         if domain_scale:
             grid["weak_domain_bp"] = (0, int(max(10_000, 2 * domain_min)))
@@ -630,9 +630,9 @@ def profile_bins(arr: np.ndarray, bin_size: int, n_sd: float = 5.0,
         # keeps a shallow swell that clears the noise from counting as a
         # domain: enrichment is a ratio, not an offset.
         sd_noise = bg_sd / np.sqrt(k)
-        q5, q25, med = np.percentile(dc, [5, 25, 50])
+        q5, q25, dc_med = np.percentile(dc, [5, 25, 50])
         sd_eff = max(sd_noise, (q25 - q5) / 1.2816, 1e-9)
-        mask = (dc > med + n_sd * sd_eff) & (sm >= smooth_min_fold * base)
+        mask = (dc > dc_med + n_sd * sd_eff) & (sm >= smooth_min_fold * base)
         exp_tail = float(stats.norm.sf(n_sd))
         smoothed[int(s_bp)] = float(max(mask.mean() - exp_tail, 0.0))
         r_s, _ = _runs(mask)
@@ -880,7 +880,7 @@ def read_windows(path, plan: Sequence[Tuple[str, int, int]], bin_size: int,
     from .io.load import cache_path, infer_format
 
     keys = [f"{c}:{s}-{e}" for c, s, e in plan]
-    cp = cache_path(path, bin_size, ["scanwin"] + keys, cache_dir) if cache else None
+    cp = cache_path(path, bin_size, ["scanwin"] + keys, cache_dir, load_kw) if cache else None
     if cp is not None and cp.exists():
         try:
             cov = Coverage.load(cp)

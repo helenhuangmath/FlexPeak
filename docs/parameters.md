@@ -10,11 +10,11 @@ it is based on.
 | Option | Default | Description |
 |---|---|---|
 | `-q`, `--qvalue` | 0.05 | False discovery rate for regions and, separately, for sub-peaks. The region-level correction covers the whole genome, not only the candidates returned. |
-| `--min-fold` | 1.2 | Minimum fold enrichment of a region. |
-| `--min-width` | 100 bp | Minimum region width. |
+| `--min-fold` | 1.2 (2.0 with `--preset tf` or `atac`; 1.5 from `--quick` on narrow samples) | Minimum fold enrichment of a region. |
+| `--min-width` | 100 bp (200–500 bp with a histone preset; 100–500 bp from `--quick`) | Minimum region width. |
 | `--max-width` | none (50 kb with `--preset atac`) | Regions wider than this are reported as their sub-peaks. |
 | `--bin-size` | 25 bp (preset-dependent) | Reporting resolution. Segmentation uses a coarser scale derived from the data. |
-| `--segment-bin-size` | automatic | Segmentation bin size; by default the autocorrelation length divided by 8, with a minimum of 100 bp. |
+| `--segment-bin-size` | automatic | Segmentation bin size; by default the autocorrelation length divided by 8, at least 100 bp and at most a quarter of the domain width threshold (500 bp by default; 375–1250 bp with a preset). |
 | `--preset` | none | A fixed parameter set for use without tuning (below). |
 | `--no-tune` | off | Skip the tuning sweep. Required for bit-identical repeated runs. |
 | `--quick` | off | Use the quick scan to choose the scale, and a reduced sweep. |

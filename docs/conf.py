@@ -11,7 +11,7 @@ copyright = "2026, Hua Huang"
 try:
     from flexpeak import __version__ as release
 except Exception:  # documentation can still be built without the package's deps
-    release = "1.1.0"
+    release = "1.2.0"
 version = ".".join(release.split(".")[:2])
 
 extensions = [
@@ -33,7 +33,7 @@ myst_heading_anchors = 3
 
 autodoc_member_order = "bysource"
 autodoc_typehints = "description"
-autodoc_mock_imports = ["pysam", "pyBigWig", "numba", "matplotlib", "pandas", "jinja2"]
+autodoc_mock_imports = ["pysam", "pyBigWig", "numba", "matplotlib"]
 autosummary_generate = False
 
 html_theme = "sphinx_rtd_theme"

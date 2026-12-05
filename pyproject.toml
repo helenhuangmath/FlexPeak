@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flexpeak"
-version = "1.1.0"
+version = "1.2.0"
 description = "Flexible, adaptive peak calling for ChIP-seq / CUT&RUN / CUT&Tag / ATAC-seq"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -13,6 +13,9 @@ authors = [{ name = "Hua Huang" }]
 keywords = ["chip-seq", "cut-and-run", "peak-calling", "epigenomics", "atac-seq"]
 classifiers = [
     "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
     "Programming Language :: Python :: 3",
 ]
@@ -25,12 +28,17 @@ dependencies = [
 [project.optional-dependencies]
 bam = ["pysam>=0.19"]
 bigwig = ["pyBigWig>=0.3.18"]
-report = ["pandas>=1.3", "jinja2>=3.0"]
 fast = ["numba>=0.56"]
 figures = ["matplotlib>=3.5"]
-all = ["pysam>=0.19", "pyBigWig>=0.3.18", "pandas>=1.3", "jinja2>=3.0", "numba>=0.56",
+all = ["pysam>=0.19", "pyBigWig>=0.3.18", "numba>=0.56",
        "matplotlib>=3.5"]
 dev = ["pytest>=7.0", "pytest-cov", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/helenhuangmath/FlexPeak"
+Documentation = "https://flexpeak.readthedocs.io"
+Issues = "https://github.com/helenhuangmath/FlexPeak/issues"
+Changelog = "https://github.com/helenhuangmath/FlexPeak/blob/main/CHANGELOG.md"
 
 [project.scripts]
 flexpeak = "flexpeak.cli:main"
@@ -40,7 +48,6 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-filterwarnings = ["ignore::RuntimeWarning"]
 
 [tool.ruff]
 line-length = 100

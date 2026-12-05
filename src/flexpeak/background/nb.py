@@ -717,10 +717,19 @@ def _fit_chrom(chrom: str):
     st = _FIT_STATE
     treatment, ctrl = st["treatment"], st["ctrl"]
     arr = treatment.bins[chrom]
-    if ctrl is not None and chrom in ctrl.bins:
+    # A control with no signal at all on this chromosome (chrY of a female
+    # input, a contig the input never covered) says nothing about its
+    # background: the floor would fall to ``min_mu`` and every treatment bin
+    # holding a read would be called.  The treatment's own local background
+    # is used there, as in no-control mode.
+    if ctrl is not None and chrom in ctrl.bins and ctrl.bins[chrom].any():
         src = ctrl.bins[chrom]
         if src.size != arr.size:  # defensive: differing chrom lengths
-            src = np.resize(src, arr.size)
+            # Truncate, or extend with the last value: np.resize would wrap
+            # around and give the chromosome end the background of its start.
+            src = src[: arr.size]
+            if src.size < arr.size:
+                src = np.pad(src, (0, arr.size - src.size), mode="edge")
     else:
         src = arr
     info: dict = {}
@@ -794,5 +803,8 @@ def _apply_covariates(
         cols = [np.asarray(cov_c[n], dtype=np.float64)[: m.size] for n in names]
         Xc = np.column_stack([np.ones(m.size)] + cols)
         adj = np.exp(np.clip(Xc @ coef, -5, 5))
+        # A covariate undefined in a bin (mappability or GC over an N gap)
+        # leaves the background of that bin as fitted, not NaN.
+        adj = np.where(np.isfinite(adj), adj, 1.0)
         out[chrom] = np.maximum(m * adj, 1e-3).astype(np.float32)
     return out, coef

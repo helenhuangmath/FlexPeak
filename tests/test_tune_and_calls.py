@@ -119,7 +119,7 @@ def test_weak_domains_are_called_at_default_min_fold(lowqual):
     # The tuner must not make it worse (it used to collapse to F1 ~0.1 here).
     # It does not yet make it better either: at this depth the objective
     # cannot tell a 100 bp from a 500 bp segmentation, which is the open
-    # limitation recorded in Benchmark/README.md.
+    # limitation recorded in the benchmark report.
     res = tune(lowqual.treatment, lowqual.control, base=CallParams(bin_size=25),
                n_chroms=2)
     tuned = call_peaks(lowqual.treatment, lowqual.control, res.params)

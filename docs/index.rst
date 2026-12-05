@@ -1,5 +1,5 @@
-FlexPeak
-========
+FlexPeak: An Adaptive Peak Caller for Diverse Epigenetic Data
+=============================================================
 
 **Flexible, adaptive peak calling for ChIP-seq, CUT&RUN, CUT&Tag and ATAC-seq.**
 

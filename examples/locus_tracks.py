@@ -27,6 +27,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from flexpeak.plots.style import (INK, INK2, MUTED, S1, S2, FS_ANNOT, FS_LABEL,
                                   FS_TICK, FS_TITLE, apply_style, finalize)
 
+# Larger type than the package default: these figures are read at page width.
+FS_ANNOT, FS_LABEL, FS_TICK, FS_TITLE = FS_ANNOT + 3, FS_LABEL + 4, FS_TICK + 3, FS_TITLE + 4
+
 Interval = Tuple[str, int, int, str]
 
 
@@ -75,7 +78,7 @@ def draw_locus(tracks, name, chrom, start, end, out_path, gene_span=None):
     apply_style()
     n = len(tracks)
     fig, axes = plt.subplots(n + 1, 1, figsize=(11, 1.6 * n + 1.6), sharex=True,
-                             gridspec_kw={"hspace": 0.45, "height_ratios": [1.0] * n + [0.28]})
+                             gridspec_kw={"hspace": 0.45, "height_ratios": [1.0] * n + [0.38]})
     axes = np.atleast_1d(axes)
     for ax, (label, bw, regions, subpeaks) in zip(axes[:n], tracks):
         x, y = signal(bw, chrom, start, end)
@@ -111,18 +114,28 @@ def draw_locus(tracks, name, chrom, start, end, out_path, gene_span=None):
         g.spines[side].set_visible(False)
     if gene_span:
         gs, ge = gene_span
-        g.plot([gs, ge], [0.55, 0.55], color=INK, lw=3.0, solid_capstyle="butt")
-        g.text((gs + ge) / 2, 0.15, name, ha="center", va="top", fontsize=FS_ANNOT, color=INK)
+        g.plot([gs, ge], [0.22, 0.22], color=INK, lw=3.0, solid_capstyle="butt")
+        g.text((gs + ge) / 2, 0.38, name, ha="center", va="bottom", fontsize=FS_ANNOT, color=INK)
     g.set_xlim(start, end)
     g.set_xlabel(f"{chrom}:{start:,}-{end:,}", fontsize=FS_LABEL)
     g.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v / 1e6:.2f} Mb"))
     g.tick_params(labelsize=FS_TICK)
-    fig.suptitle(f"{name}: signal with called regions (bars) and sub-peaks (ticks)",
+    fig.suptitle(f"{name}: signal and called regions",
                  x=0.01, ha="left", fontsize=FS_TITLE)
-    handles = [Patch(facecolor=INK2, label="region / domain"), Patch(facecolor=S1, label="gain in A"),
-               Patch(facecolor=S2, label="loss in A / sub-peak")]
-    fig.legend(handles=handles, loc="upper right", ncol=3, frameon=False, fontsize=FS_ANNOT - 1,
-               bbox_to_anchor=(0.99, 0.985))
+    # Legend lists only what is drawn: gain/loss appear with a differential track.
+    tags = {t for _, _, regions, _ in tracks for _, _, _, t in regions}
+    handles = []
+    if tags & {"domain", "peak"}:
+        handles.append(Patch(facecolor=INK2, label="region"))
+    if any(sub for _, _, _, sub in tracks):
+        handles.append(Patch(facecolor=S2, label="sub-peak"))
+    if "gain" in tags:
+        handles.append(Patch(facecolor=S1, label="gain in A"))
+    if "loss" in tags:
+        handles.append(Patch(facecolor=S2, label="loss in A"))
+    if handles:
+        fig.legend(handles=handles, loc="upper right", ncol=len(handles), frameon=False,
+                   fontsize=FS_ANNOT - 1, bbox_to_anchor=(0.99, 0.985))
     finalize(fig)
     fig.subplots_adjust(top=0.90, bottom=0.10, left=0.19, right=0.98)
     fig.savefig(out_path, dpi=150)

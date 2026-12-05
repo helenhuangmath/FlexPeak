@@ -32,14 +32,29 @@ def infer_format(path) -> str:
     )
 
 
-def cache_path(path, bin_size: int, chroms: Optional[Sequence[str]], cache_dir=None) -> Path:
-    """Deterministic cache filename keyed on source, mtime, bin size, chroms."""
+def _opts_key(opts: Optional[dict]) -> str:
+    """The load options that change the coverage (MAPQ, duplicate handling,
+    fragment length, bigWig scaling ...), as a stable string.  ``n_jobs``
+    only changes how fast the file is read."""
+    items = sorted((k, repr(v)) for k, v in (opts or {}).items()
+                   if k != "n_jobs" and v is not None)
+    return ";".join(f"{k}={v}" for k, v in items)
+
+
+def cache_path(path, bin_size: int, chroms: Optional[Sequence[str]], cache_dir=None,
+               opts: Optional[dict] = None) -> Path:
+    """Deterministic cache filename keyed on source, mtime, bin size, chroms
+    and the load options (``opts``), so that a load with another MAPQ cutoff
+    is never served from this cache."""
     p = Path(str(path))
     try:
         stamp = f"{p.stat().st_size}:{int(p.stat().st_mtime)}"
     except OSError:
         stamp = "0:0"
     key = f"{p.resolve()}|{stamp}|{bin_size}|{','.join(sorted(chroms)) if chroms else 'all'}"
+    okey = _opts_key(opts)
+    if okey:
+        key += "|" + okey
     digest = hashlib.sha1(key.encode()).hexdigest()[:16]
     base = Path(cache_dir) if cache_dir else p.parent / ".flexpeak_cache"
     return base / f"{p.stem}.{bin_size}bp.{digest}.npz"
@@ -51,6 +66,11 @@ def _stamp(path) -> str:
         return f"{p.resolve()}|{p.stat().st_size}:{int(p.stat().st_mtime)}"
     except OSError:
         return f"{p}|0:0"
+
+
+def _same_source(cache_stamp, stamp: str) -> bool:
+    """Whether two stamps name the same file (whatever its size and mtime)."""
+    return str(cache_stamp).rsplit("|", 1)[0] == stamp.rsplit("|", 1)[0]
 
 
 def _siblings(path, bin_size: int, cache_dir=None):
@@ -67,15 +87,18 @@ def _siblings(path, bin_size: int, cache_dir=None):
 
 
 def _superset_cache(path, bin_size: int, chroms: Sequence[str],
-                    cache_dir=None) -> Optional[Coverage]:
+                    cache_dir=None, opts: Optional[dict] = None) -> Optional[Coverage]:
     """This file's coverage for ``chroms`` out of a cache that holds more
     chromosomes (typically the whole-genome one), instead of reading the
     source again and leaving a second cache beside the first.  Count data
-    only: a bigWig is rescaled over the chromosomes it was loaded on."""
-    want, stamp = set(chroms), _stamp(path)
+    only: a bigWig is rescaled over the chromosomes it was loaded on.  Only a
+    cache read with the same load options qualifies."""
+    want, stamp, okey = set(chroms), _stamp(path), _opts_key(opts)
     for f, meta in _siblings(path, bin_size, cache_dir):
         inner = meta.get("meta") or {}
         if inner.get("cache_stamp") != stamp or not meta.get("is_count", True):
+            continue
+        if inner.get("cache_opts", "") != okey:
             continue
         if want < set(meta.get("chroms") or []):
             try:
@@ -86,19 +109,24 @@ def _superset_cache(path, bin_size: int, chroms: Sequence[str],
 
 
 def _prune_caches(path, bin_size: int, keep: Path, chroms: Sequence[str],
-                  cache_dir=None) -> None:
+                  cache_dir=None, opts: Optional[dict] = None) -> None:
     """Drop this source's caches that ``keep`` makes redundant: ones written
     from an older version of the file, and ones holding a subset of the
-    chromosomes ``keep`` holds.  One cache per input is the steady state."""
-    have, stamp = set(chroms), _stamp(path)
+    chromosomes ``keep`` holds (read with the same options).  One cache per
+    input is the steady state.  Caches of another file that shares the file
+    name and the cache directory are not this source's and are left alone."""
+    have, stamp, okey = set(chroms), _stamp(path), _opts_key(opts)
     for f, meta in _siblings(path, bin_size, cache_dir):
         if f == keep:
             continue
         inner = meta.get("meta") or {}
         if inner.get("cache_stamp") is None:
             continue  # not written by load_signal (a scan-window cache): leave it
+        if not _same_source(inner["cache_stamp"], stamp):
+            continue  # another input with the same file name
         stale = inner.get("cache_stamp") != stamp
-        subset = set(meta.get("chroms") or []) <= have
+        subset = (set(meta.get("chroms") or []) <= have
+                  and inner.get("cache_opts", "") == okey)
         if stale or subset:
             try:
                 os.remove(f)
@@ -144,11 +172,12 @@ def remove_caches(path, cache_dir=None) -> List[Path]:
 
 
 def _finer_cache(path, bin_size: int, chroms: Optional[Sequence[str]],
-                 cache_dir=None) -> Optional[Coverage]:
+                 cache_dir=None, opts: Optional[dict] = None) -> Optional[Coverage]:
     """The largest cached bin size that divides ``bin_size``, for this exact
-    source file (same stamp) and chromosome set; None if there is none."""
+    source file (same stamp), chromosome set and load options; None if there
+    is none."""
     for b in sorted({d for d in range(1, bin_size) if bin_size % d == 0}, reverse=True):
-        want = cache_path(path, b, chroms, cache_dir)
+        want = cache_path(path, b, chroms, cache_dir, opts)
         if want.exists():
             try:
                 return Coverage.load(want)
@@ -236,7 +265,7 @@ def load_signal(
         if prim and len(prim) < len(sizes):
             chroms = prim
 
-    cp = cache_path(path, bin_size, chroms, cache_dir) if cache else None
+    cp = cache_path(path, bin_size, chroms, cache_dir, kwargs) if cache else None
     if cp is not None and cp.exists():
         try:
             return Coverage.load(cp)
@@ -246,16 +275,27 @@ def load_signal(
             except OSError:
                 pass
     if cp is not None:
-        # A finer cache of the same file and chromosomes can be coarsened
-        # instead of re-reading the source: the quick scan and a preset often
-        # ask for different bins of one file, and the read is the slow part.
-        # Rebinned in memory and not written back: coarsening a cache takes
-        # about a second, and saving it left one more file per bin size.
-        finer = _finer_cache(path, bin_size, chroms, cache_dir)
-        if finer is not None:
-            return finer.rebin(bin_size)
+        # A finer cache of the same bigWig and chromosomes can be coarsened
+        # instead of re-reading the source.  The bins of a bigWig are means
+        # of the signal, so the mean of the k finer bins is the coarser bin
+        # and the result is what a fresh load returns (the last, partial bin
+        # of a chromosome aside).  Rebinned in memory and not written back:
+        # coarsening takes about a second, and saving it left one more file
+        # per bin size.
+        # A BAM is always read again: its bins count the fragments touching
+        # them, and the sum of k finer bins counts a fragment once per finer
+        # bin it spans, so a coarsened cache would differ from a fresh load
+        # and the result of a run would depend on what happened to be cached.
+        if fmt == "bigwig":
+            finer = _finer_cache(path, bin_size, chroms, cache_dir, kwargs)
+            if finer is not None:
+                k = bin_size // finer.bin_size
+                out = finer.rebin(bin_size)
+                for c in out.bins:
+                    out.bins[c] = (out.bins[c] / k).astype(out.bins[c].dtype)
+                return out
         if chroms and fmt == "bam":
-            sup = _superset_cache(path, bin_size, chroms, cache_dir)
+            sup = _superset_cache(path, bin_size, chroms, cache_dir, kwargs)
             if sup is not None:
                 return sup
 
@@ -274,9 +314,10 @@ def load_signal(
         try:
             cp.parent.mkdir(parents=True, exist_ok=True)
             cov.meta["cache_stamp"] = _stamp(path)
+            cov.meta["cache_opts"] = _opts_key(kwargs)
             cov.meta["chrom_signal"] = {c: float(a.sum()) for c, a in cov.bins.items()}
             cov.save(cp)
-            _prune_caches(path, bin_size, cp, list(cov.bins), cache_dir)
+            _prune_caches(path, bin_size, cp, list(cov.bins), cache_dir, kwargs)
         except OSError:
             pass  # a read-only input directory must not break peak calling
     return cov

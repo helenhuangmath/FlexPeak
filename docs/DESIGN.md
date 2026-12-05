@@ -3,7 +3,7 @@
 This document describes the statistical method implemented in FlexPeak and
 the reasoning behind its main design choices. Usage is described in the
 [README](https://github.com/helenhuangmath/FlexPeak#readme) and a worked example in [tutorial](TUTORIAL.md);
-the benchmark protocol is in [Benchmark/README.md](https://github.com/helenhuangmath/FlexPeak/blob/main/Benchmark/README.md).
+the benchmark results are in [benchmark.md](benchmark.md).
 Every default in `flexpeak.caller.CallParams` is documented in the source
 with the measurement on which it is based.
 
@@ -103,11 +103,14 @@ with the mean–dispersion trend fitted genome-wide on background bins
 whole genome. A Poisson background, which assumes the variance equals the
 mean, gives inflated significance on overdispersed libraries: on the
 simulated null genome of the benchmark, FlexPeak reports 2 regions with the
-negative binomial and 39 with a Poisson background (`--poisson`).
+negative binomial and 23 with a Poisson background (`--poisson`).
 
 Coverage is autocorrelated, because one fragment spans several bins. The
 lag-1 correlation `rho` of background residuals is estimated once per
-sample, and the variance of a sum of `n` bins is inflated by the exact
+sample, from pairs of adjacent bins outside signal (signal is masked where
+the 41-bin local mean of the fold over background exceeds its median by
+three robust standard deviations, so that whole features are removed and
+the upper tail of the background itself is kept), and the variance of a sum of `n` bins is inflated by the exact
 finite-length AR(1) factor
 
     f(n) = 1 + 2 rho / (1 - rho) * (1 - (1 - rho^n) / (n (1 - rho))).
@@ -133,7 +136,8 @@ callers over-merge.
 mostly empty bins; segmented bin by bin, a domain is cut at every run of
 zeros. The HMM therefore runs on coarsened bins of `L / 8`, where `L` is the
 autocorrelation length of the sample (75th percentile over chromosomes,
-since sparsity biases the estimate downward), floored at 100 bp. The
+since sparsity biases the estimate downward), floored at 100 bp and capped
+at a quarter of `domain_min_width`. The
 dispersion of a coarsened bin is fitted on the coarsened sums directly; the
 per-bin trend evaluated at the summed mean would overstate it by the
 coarsening factor and make the states indistinguishable.
@@ -192,8 +196,9 @@ to the FDR: the log fold over the domain level must exceed the median of
 all candidates by `subpeak_domain_z` (default 4) robust standard
 deviations.
 
-**Focal pass** (domain and mixed marks, whose background windows are much
-wider than a focal peak). Sliding window sums at one or more focal scales
+**Focal pass** (domain and mixed marks, whose background windows are at
+least as wide as the widest focal window, 10 kb; this includes the
+`h3k27ac` preset). Sliding window sums at one or more focal scales
 are tested against a local background: the mean of flanking windows with
 the tested window left out, floored at a fraction of the robust background
 level. The dispersion of the window sums is measured on the sums
@@ -237,8 +242,11 @@ Each candidate setting is called on one half and scored by:
    tuning halves are then replicate groups, and the share of calls supported
    by the replicates enters the objective.
 
-The setting is taken from the plateau of the objective curve, not from its
-maximum. The background is fitted once per half and the HMM once per half
+A grid of up to 8 settings is evaluated in full and the setting taken from
+the plateau of the objective curve, not from its maximum. A larger grid,
+including the default 27-point one, is searched one parameter at a time
+(two passes) and the best setting evaluated is returned; the tuning report
+states how many grid points were evaluated. The background is fitted once per half and the HMM once per half
 and segmentation setting, since the other parameters only threshold its
 output. `--no-tune` with a `--preset` gives fixed, bit-identical runs.
 
@@ -304,7 +312,7 @@ cross-correlation coefficient is reported for single-end data only.
 
 ## 11. Evaluation
 
-The benchmark (`Benchmark/`) uses simulated data with known truth: narrow,
+The benchmark ([results](benchmark.md)) uses simulated data with known truth: narrow,
 broad, mixed, low-quality, sparse and null datasets. Metrics are base-pair
 precision, recall, F1 and Jaccard; region-level recall; a fragmentation
 index (share of true domains covered by more than one call); a fusion index

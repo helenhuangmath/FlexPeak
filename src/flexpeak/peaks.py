@@ -95,7 +95,10 @@ class Region:
     def summit(self) -> int:
         """Best summit: the highest-scoring sub-peak, else the interval midpoint."""
         if self.subpeaks:
-            return max(self.subpeaks, key=lambda s: s.score).summit
+            # score is not stored in the nested TSV (it reads back as 0), so
+            # ties fall through to the significance and the fold, which are.
+            return max(self.subpeaks, key=lambda s: (s.score, s.neg_log10_p,
+                                                     s.fold_enrichment)).summit
         return (self.start + self.end) // 2
 
     def __post_init__(self):
@@ -274,19 +277,24 @@ class NestedPeakSet:
         return self._emit(buf.getvalue(), path)
 
     def to_bed12(self, path=None) -> str:
-        """BED12 where each block is a sub-peak -- renders the nesting in IGV/UCSC."""
+        """BED12 where each block is a sub-peak -- renders the nesting in IGV/UCSC.
+
+        BED12 requires the blocks to be sorted, not to overlap, and to span the
+        record: the first starts at ``chromStart`` and the last ends at
+        ``chromEnd``.  Where the sub-peaks do not reach an edge of the region a
+        1 bp anchor block is added there, so the record is valid (bedToBigBed
+        accepts it) and the sub-peaks still draw as the thick blocks.
+        """
         buf = io.StringIO()
         for r in self.regions:
-            subs = r.subpeaks or [
-                SubPeak(r.chrom, r.start, r.end, r.summit, r.score)
-            ]
-            sizes = ",".join(str(s.width) for s in subs)
-            starts = ",".join(str(s.start - r.start) for s in subs)
+            blocks = _bed12_blocks(r.start, r.end, [(s.start, s.end) for s in r.subpeaks])
+            sizes = ",".join(str(e - s) for s, e in blocks)
+            starts = ",".join(str(s - r.start) for s, _ in blocks)
             buf.write(
                 f"{r.chrom}\t{r.start}\t{r.end}\t{r.name or '.'}\t"
                 f"{int(min(1000, 10 * r.neg_log10_q))}\t.\t{r.start}\t{r.end}\t"
                 f"{'150,50,50' if r.kind == 'domain' else '50,50,150'}\t"
-                f"{len(subs)}\t{sizes}\t{starts}\n"
+                f"{len(blocks)}\t{sizes}\t{starts}\n"
             )
         return self._emit(buf.getvalue(), path)
 
@@ -355,6 +363,26 @@ class NestedPeakSet:
             "chrom_sizes": self.chrom_sizes,
             "regions": [asdict(r) for r in self.regions],
         }
+
+
+def _bed12_blocks(start: int, end: int, subs: Sequence[tuple]) -> List[tuple]:
+    """Blocks of one BED12 record: the sub-peaks clipped to the region, sorted
+    and merged where they touch, with 1 bp anchors at an uncovered edge."""
+    blocks: List[tuple] = []
+    for s, e in sorted((max(s, start), min(e, end)) for s, e in subs):
+        if e <= s:
+            continue
+        if blocks and s <= blocks[-1][1]:
+            blocks[-1] = (blocks[-1][0], max(blocks[-1][1], e))
+        else:
+            blocks.append((s, e))
+    if not blocks:
+        return [(start, end)]
+    if blocks[0][0] > start:
+        blocks.insert(0, (start, start + 1))
+    if blocks[-1][1] < end:
+        blocks.append((end - 1, end))
+    return blocks
 
 
 def _merge_sorted(intervals: Sequence[tuple]) -> Dict[str, List[tuple]]:
@@ -482,7 +510,7 @@ def read_bed_intervals(path) -> List[tuple]:
         for line in fh:
             if line.startswith(("#", "track", "browser")) or not line.strip():
                 continue
-            f = line.split("\t")
+            f = line.split("\t") if "\t" in line else line.split()
             if len(f) < 3:
                 raise ValueError(f"{path}: expected at least 3 BED columns")
             out.append((f[0], int(f[1]), int(f[2])))
