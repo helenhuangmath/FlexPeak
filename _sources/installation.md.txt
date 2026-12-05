@@ -19,8 +19,8 @@ pip install -e ".[bam,bigwig,fast,figures]"
 | `bigwig` | pyBigWig | bigWig input |
 | `fast` | numba | compiled HMM kernels (a NumPy implementation with matching results is used otherwise) |
 | `figures` | matplotlib | `--figures` and `flexpeak stats` |
-| `all` | all of the above, plus pandas and jinja2 | everything |
-| `dev` | pytest, ruff | the test suite |
+| `all` | all of the above | everything |
+| `dev` | pytest, pytest-cov, ruff | the test suite |
 
 ## Conda environment
 

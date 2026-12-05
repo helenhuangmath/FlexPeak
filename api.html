@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Python API &mdash; FlexPeak 1.1.0</title>
+  <title>Python API &mdash; FlexPeak 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=abce92b8" />
@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/documentation_options.js?v=6efca38a"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -68,6 +68,7 @@
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#inspect-qc">Inspect QC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#signal-tracks-with-calls">Signal Tracks With Calls</a></li>
 </ul>
 </li>
 </ul>
@@ -143,8 +144,14 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="benchmark.html">Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#results">Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#limitations">Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#peak-calling">Peak calling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#one-locus-every-caller">One locus, every caller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#precision-and-recall">Precision and recall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#calls-on-a-genome-with-no-signal">Calls on a genome with no signal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#differential-calling">Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#run-details">Run details</a></li>
 </ul>
 </li>
 </ul>
@@ -565,7 +572,8 @@ the windows and the plain fold rule exactly as given (ablation).</p></li>
 <dl class="py function">
 <dt class="sig sig-object py" id="flexpeak.tune">
 <span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">tune</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">treatment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_chroms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seeds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replicates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">search</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replicate_split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_largest</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/tune/sweep.html#tune"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.tune" title="Link to this definition"></a></dt>
-<dd><p>Sweep parameters on a chromosome subset and return the plateau setting.</p>
+<dd><p>Sweep parameters on a chromosome subset and return the selected setting
+(the plateau of a full grid, or the best point of a coordinate search).</p>
 <p><code class="docutils literal notranslate"><span class="pre">seeds</span></code> gives one random read split per seed; more splits average out the
 split’s own noise at a cost of two calls per split per grid point.</p>
 <p>With two or more <code class="docutils literal notranslate"><span class="pre">replicates</span></code> and <code class="docutils literal notranslate"><span class="pre">replicate_split</span></code> the halves are
@@ -606,7 +614,7 @@ the old 4-point grid.  <code class="docutils literal notranslate"><span class="p
 
 <dl class="py class">
 <dt class="sig sig-object py" id="flexpeak.TuneResult">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">TuneResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params:</span> <span class="pre">'CallParams'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score:</span> <span class="pre">'ObjectiveScore'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">curve:</span> <span class="pre">'List[Tuple[Dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ObjectiveScore]]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroms:</span> <span class="pre">'List[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stable:</span> <span class="pre">'bool'</span> <span class="pre">=</span> <span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notes:</span> <span class="pre">'List[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/tune/sweep.html#TuneResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.TuneResult" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">flexpeak.</span></span><span class="sig-name descname"><span class="pre">TuneResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params:</span> <span class="pre">'CallParams'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score:</span> <span class="pre">'ObjectiveScore'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">curve:</span> <span class="pre">'List[Tuple[Dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ObjectiveScore]]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroms:</span> <span class="pre">'List[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stable:</span> <span class="pre">'bool'</span> <span class="pre">=</span> <span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notes:</span> <span class="pre">'List[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">has_replicates:</span> <span class="pre">'bool'</span> <span class="pre">=</span> <span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/tune/sweep.html#TuneResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.TuneResult" title="Link to this definition"></a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -616,9 +624,16 @@ the old 4-point grid.  <code class="docutils literal notranslate"><span class="p
 <li><p><strong>chroms</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>)</p></li>
 <li><p><strong>stable</strong> (<em>bool</em>)</p></li>
 <li><p><strong>notes</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>has_replicates</strong> (<em>bool</em>)</p></li>
 </ul>
 </dd>
 </dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="flexpeak.TuneResult.has_replicates">
+<span class="sig-name descname"><span class="pre">has_replicates</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#flexpeak.TuneResult.has_replicates" title="Link to this definition"></a></dt>
+<dd><p>Whether the reproducibility term was computed (two or more replicates).</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="flexpeak.TuneResult.report">
 <span class="sig-name descname"><span class="pre">report</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/tune/sweep.html#TuneResult.report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.TuneResult.report" title="Link to this definition"></a></dt>
@@ -828,6 +843,11 @@ peak is not worth trying to rescue by trimming.</p>
 <dt class="sig sig-object py" id="flexpeak.NestedPeakSet.to_bed12">
 <span class="sig-name descname"><span class="pre">to_bed12</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/flexpeak/peaks.html#NestedPeakSet.to_bed12"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#flexpeak.NestedPeakSet.to_bed12" title="Link to this definition"></a></dt>
 <dd><p>BED12 where each block is a sub-peak – renders the nesting in IGV/UCSC.</p>
+<p>BED12 requires the blocks to be sorted, not to overlap, and to span the
+record: the first starts at <code class="docutils literal notranslate"><span class="pre">chromStart</span></code> and the last ends at
+<code class="docutils literal notranslate"><span class="pre">chromEnd</span></code>.  Where the sub-peaks do not reach an edge of the region a
+1 bp anchor block is added there, so the record is valid (bedToBigBed
+accepts it) and the sub-peaks still draw as the thick blocks.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>

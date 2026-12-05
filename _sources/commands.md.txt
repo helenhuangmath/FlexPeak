@@ -19,7 +19,9 @@ the {doc}`cli`.
 flexpeak callpeak -t chip.bam [-c input.bam] -n sample --outdir out/ [options]
 ```
 
-The main command. Several treatment or control files are pooled. By default
+The main command. It takes one treatment file and at most one control file;
+replicates of the treatment are given to `--replicates` and used for tuning.
+By default
 the parameters are chosen by the self-tuning sweep; `--preset` with
 `--no-tune` gives a fixed, reproducible parameter set. The options are
 described in {doc}`parameters`.
@@ -54,8 +56,8 @@ See {doc}`differential`.
 flexpeak tune -t chip.bam -c input.bam
 ```
 
-Runs the tuning sweep alone and prints the objective curve, the plateau and
-the selected parameters, without writing a call set.
+Runs the tuning sweep alone and prints the settings evaluated with their
+objective and the selected parameters, without writing a call set.
 
 ## qc
 
@@ -63,8 +65,9 @@ the selected parameters, without writing a call set.
 flexpeak qc -t chip.bam [-c input.bam] [-p sample_peaks.nested.tsv]
 ```
 
-Reports the library metrics and quality grade for a sample. When a call set
-is given, it also reports FRiP and the call-set statistics.
+Reports the library metrics, the quality grade, FRiP and the call-set
+statistics for a sample. With `-p` an existing call set is used; otherwise
+peaks are called first.
 
 ## stats
 

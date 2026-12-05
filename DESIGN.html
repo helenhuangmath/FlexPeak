@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FlexPeak — Methods &mdash; FlexPeak 1.1.0</title>
+  <title>FlexPeak — Methods &mdash; FlexPeak 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=abce92b8" />
@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/documentation_options.js?v=6efca38a"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -68,6 +68,7 @@
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#inspect-qc">Inspect QC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#signal-tracks-with-calls">Signal Tracks With Calls</a></li>
 </ul>
 </li>
 </ul>
@@ -143,8 +144,14 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="benchmark.html">Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#results">Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#limitations">Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#peak-calling">Peak calling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#one-locus-every-caller">One locus, every caller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#precision-and-recall">Precision and recall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#calls-on-a-genome-with-no-signal">Calls on a genome with no signal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#differential-calling">Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#run-details">Run details</a></li>
 </ul>
 </li>
 </ul>
@@ -223,7 +230,7 @@
 <p>This document describes the statistical method implemented in FlexPeak and
 the reasoning behind its main design choices. Usage is described in the
 <a class="reference external" href="https://github.com/helenhuangmath/FlexPeak#readme">README</a> and a worked example in <a class="reference internal" href="TUTORIAL.html"><span class="std std-doc">tutorial</span></a>;
-the benchmark protocol is in <a class="reference external" href="https://github.com/helenhuangmath/FlexPeak/blob/main/Benchmark/README.md">Benchmark/README.md</a>.
+the benchmark results are in <a class="reference internal" href="benchmark.html"><span class="std std-doc">benchmark.md</span></a>.
 Every default in <code class="docutils literal notranslate"><span class="pre">flexpeak.caller.CallParams</span></code> is documented in the source
 with the measurement on which it is based.</p>
 <section id="overview">
@@ -319,10 +326,13 @@ on empty bins.</p></li>
 whole genome. A Poisson background, which assumes the variance equals the
 mean, gives inflated significance on overdispersed libraries: on the
 simulated null genome of the benchmark, FlexPeak reports 2 regions with the
-negative binomial and 39 with a Poisson background (<code class="docutils literal notranslate"><span class="pre">--poisson</span></code>).</p>
+negative binomial and 23 with a Poisson background (<code class="docutils literal notranslate"><span class="pre">--poisson</span></code>).</p>
 <p>Coverage is autocorrelated, because one fragment spans several bins. The
 lag-1 correlation <code class="docutils literal notranslate"><span class="pre">rho</span></code> of background residuals is estimated once per
-sample, and the variance of a sum of <code class="docutils literal notranslate"><span class="pre">n</span></code> bins is inflated by the exact
+sample, from pairs of adjacent bins outside signal (signal is masked where
+the 41-bin local mean of the fold over background exceeds its median by
+three robust standard deviations, so that whole features are removed and
+the upper tail of the background itself is kept), and the variance of a sum of <code class="docutils literal notranslate"><span class="pre">n</span></code> bins is inflated by the exact
 finite-length AR(1) factor</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>f(n) = 1 + 2 rho / (1 - rho) * (1 - (1 - rho^n) / (n (1 - rho))).
 </pre></div>
@@ -348,7 +358,8 @@ callers over-merge.</p>
 mostly empty bins; segmented bin by bin, a domain is cut at every run of
 zeros. The HMM therefore runs on coarsened bins of <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">/</span> <span class="pre">8</span></code>, where <code class="docutils literal notranslate"><span class="pre">L</span></code> is the
 autocorrelation length of the sample (75th percentile over chromosomes,
-since sparsity biases the estimate downward), floored at 100 bp. The
+since sparsity biases the estimate downward), floored at 100 bp and capped
+at a quarter of <code class="docutils literal notranslate"><span class="pre">domain_min_width</span></code>. The
 dispersion of a coarsened bin is fitted on the coarsened sums directly; the
 per-bin trend evaluated at the summed mean would overstate it by the
 coarsening factor and make the states indistinguishable.</p>
@@ -400,8 +411,9 @@ not uniform under the null; a pooled outlier gate is applied in addition
 to the FDR: the log fold over the domain level must exceed the median of
 all candidates by <code class="docutils literal notranslate"><span class="pre">subpeak_domain_z</span></code> (default 4) robust standard
 deviations.</p>
-<p><strong>Focal pass</strong> (domain and mixed marks, whose background windows are much
-wider than a focal peak). Sliding window sums at one or more focal scales
+<p><strong>Focal pass</strong> (domain and mixed marks, whose background windows are at
+least as wide as the widest focal window, 10 kb; this includes the
+<code class="docutils literal notranslate"><span class="pre">h3k27ac</span></code> preset). Sliding window sums at one or more focal scales
 are tested against a local background: the mean of flanking windows with
 the tested window left out, floored at a fraction of the robust background
 level. The dispersion of the window sums is measured on the sums
@@ -443,8 +455,11 @@ territory is required.</p></li>
 tuning halves are then replicate groups, and the share of calls supported
 by the replicates enters the objective.</p></li>
 </ol>
-<p>The setting is taken from the plateau of the objective curve, not from its
-maximum. The background is fitted once per half and the HMM once per half
+<p>A grid of up to 8 settings is evaluated in full and the setting taken from
+the plateau of the objective curve, not from its maximum. A larger grid,
+including the default 27-point one, is searched one parameter at a time
+(two passes) and the best setting evaluated is returned; the tuning report
+states how many grid points were evaluated. The background is fitted once per half and the HMM once per half
 and segmentation setting, since the other parameters only threshold its
 output. <code class="docutils literal notranslate"><span class="pre">--no-tune</span></code> with a <code class="docutils literal notranslate"><span class="pre">--preset</span></code> gives fixed, bit-identical runs.</p>
 <p><strong>Quick scan.</strong> <code class="docutils literal notranslate"><span class="pre">flexpeak</span> <span class="pre">scan</span></code> (and <code class="docutils literal notranslate"><span class="pre">callpeak</span> <span class="pre">--quick</span></code>) profiles six 10 Mb
@@ -510,7 +525,7 @@ end unless <code class="docutils literal notranslate"><span class="pre">--keep-c
 </section>
 <section id="evaluation">
 <h2>11. Evaluation<a class="headerlink" href="#evaluation" title="Link to this heading"></a></h2>
-<p>The benchmark (<code class="docutils literal notranslate"><span class="pre">Benchmark/</span></code>) uses simulated data with known truth: narrow,
+<p>The benchmark (<a class="reference internal" href="benchmark.html"><span class="std std-doc">results</span></a>) uses simulated data with known truth: narrow,
 broad, mixed, low-quality, sparse and null datasets. Metrics are base-pair
 precision, recall, F1 and Jaccard; region-level recall; a fragmentation
 index (share of true domains covered by more than one call); a fusion index

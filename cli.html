@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Command-line reference &mdash; FlexPeak 1.1.0</title>
+  <title>Command-line reference &mdash; FlexPeak 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=abce92b8" />
@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/documentation_options.js?v=6efca38a"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -68,6 +68,7 @@
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#inspect-qc">Inspect QC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#signal-tracks-with-calls">Signal Tracks With Calls</a></li>
 </ul>
 </li>
 </ul>
@@ -143,8 +144,14 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="benchmark.html">Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#results">Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#limitations">Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#peak-calling">Peak calling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#one-locus-every-caller">One locus, every caller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#precision-and-recall">Precision and recall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#calls-on-a-genome-with-no-signal">Calls on a genome with no signal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#differential-calling">Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#run-details">Run details</a></li>
 </ul>
 </li>
 </ul>
@@ -328,10 +335,10 @@
 <p>Default: <code class="docutils literal notranslate"><span class="pre">0.05</span></code></p>
 </dd>
 <dt><kbd>--min-width</kbd></dt>
-<dd><p>minimum region width (bp)</p>
+<dd><p>minimum region width in bp (default 100; 200-500 with a histone preset; 100-500 from –quick)</p>
 </dd>
 <dt><kbd>--min-fold</kbd></dt>
-<dd><p>minimum fold enrichment</p>
+<dd><p>minimum fold enrichment (default 1.2; 2.0 with –preset tf or atac; 1.5 from –quick on narrow samples)</p>
 </dd>
 <dt><kbd>--no-subpeaks</kbd></dt>
 <dd><p>skip sub-peak detection (domains only)</p>
@@ -368,7 +375,7 @@
 <p>focal background per window: ‘flank’ (default; local mean of the flanks with the window left out, floored at the median background) or ‘plain’ (previous: 10 kb mean incl. the peak, maxed with the wide background)</p>
 </dd>
 <dt><kbd>--segment-bin-size</kbd></dt>
-<dd><p>bin size the HMM segments at, independent of –bin-size (default: the mark’s autocorrelation length / 8; set equal to –bin-size to segment at reporting resolution)</p>
+<dd><p>bin size the HMM segments at, independent of –bin-size (default: the mark’s autocorrelation length / 8, at least 100 bp and at most a quarter of the domain width threshold; set equal to –bin-size to segment at reporting resolution)</p>
 </dd>
 <dt><kbd>--hmm-fit-fraction</kbd></dt>
 <dd><p>share of each chromosome the HMM’s EM iterations run on (evenly spaced blocks); the posterior is always computed on the whole chromosome (default 1.0; 0.25 with –preset atac)</p>
@@ -378,13 +385,13 @@
 <p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--tune-chroms</kbd></dt>
-<dd><p>number of whole chromosomes for the tuning sweep (default 3; with –quick the sweep runs on four stratified 25 Mb windows instead, unless this is given)</p>
+<dd><p>number of whole chromosomes for the tuning sweep, &gt;= 1 (default 3; with –quick the sweep runs on four stratified 25 Mb windows instead, unless this is given)</p>
 </dd>
 <dt><kbd>--replicates</kbd></dt>
 <dd><p>replicate BAM/bigWig files of the treatment.  The tuning halves become replicate groups (1,3,.. vs 2,4,..) instead of read splits, so settings are scored on agreement between independent replicates; loaded on the tuning chromosomes only</p>
 </dd>
 <dt><kbd>--quick</kbd></dt>
-<dd><p>run the quick scan first (stratified windows over several chromosomes, several bin sizes) and let it choose the bin size, windows, scale and a small one-axis-at-a-time tuning sweep instead of the full 27-point grid; –preset/–bin-size still win where given</p>
+<dd><p>run the quick scan first (stratified windows over several chromosomes, several bin sizes) and let it choose the bin size, windows, scale and a small tuning grid in place of the default 27-point one; –preset/–bin-size still win where given</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--scan-chrom</kbd></dt>
@@ -577,7 +584,7 @@
 </section>
 <section id="flexpeak-scan">
 <span id="scan"></span><h3>scan<a class="headerlink" href="#flexpeak-scan" title="Link to this heading"></a></h3>
-<p>quick quantification of one chromosome at several bin sizes: distributions, clipped background, recommended settings</p>
+<p>quick quantification of stratified windows at several bin sizes: distributions, clipped background, recommended settings</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">flexpeak</span> <span class="n">scan</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">t</span> <span class="n">TREATMENT</span> <span class="p">[</span><span class="o">-</span><span class="n">c</span> <span class="n">CONTROL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">chroms</span> <span class="n">CHROMS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="nb">all</span><span class="o">-</span><span class="n">contigs</span><span class="p">]</span>
               <span class="p">[</span><span class="o">--</span><span class="nb">bin</span><span class="o">-</span><span class="n">size</span> <span class="n">BIN_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">mapq</span> <span class="n">MAPQ</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">threads</span> <span class="n">THREADS</span><span class="p">]</span>
               <span class="p">[</span><span class="o">--</span><span class="n">blacklist</span> <span class="n">BLACKLIST</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">tss</span> <span class="n">GTF</span><span class="o">|</span><span class="n">BED</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">cache</span><span class="p">]</span>
@@ -751,7 +758,7 @@
 flexpeak callpeak -t chip.bam -c input.bam -n H3K9me3_sample</p>
 <p># bigWig input with a preset, no tuning sweep
 flexpeak callpeak -t signal.bw –preset h3k27me3 –no-tune -n K27</p>
-<p># quick scan of chr1 at 10/25/50 bp: distributions, background, recommended settings
+<p># quick scan (stratified windows on up to six chromosomes, 10/25/50 bp bins)
 flexpeak scan -t chip.bam</p>
 <p># scan first, then tune a small grid from its recommendation (fastest path)
 flexpeak callpeak -t chip.bam -c input.bam -n sample –quick</p>

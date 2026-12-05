@@ -6,7 +6,7 @@ If you use FlexPeak in published work, please cite the software:
 
 ```text
 Huang H. FlexPeak: flexible, adaptive peak calling for ChIP-seq, CUT&RUN,
-CUT&Tag and ATAC-seq. Version 1.1.0. https://github.com/helenhuangmath/FlexPeak
+CUT&Tag and ATAC-seq. Version 1.2.0. https://github.com/helenhuangmath/FlexPeak
 ```
 
 ## Support
@@ -24,7 +24,7 @@ FlexPeak is released under the MIT License.
 
 | | |
 |---|---|
-| **Version** | 1.1.0 |
+| **Version** | 1.2.0 |
 | **Author and maintainer** | Hua Huang |
 | **Language** | Python (≥ 3.9) |
 | **Depends** | numpy (≥ 1.21), scipy (≥ 1.7) |

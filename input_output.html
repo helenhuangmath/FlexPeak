@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Input and output &mdash; FlexPeak 1.1.0</title>
+  <title>Input and output &mdash; FlexPeak 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=abce92b8" />
@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/documentation_options.js?v=6efca38a"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -68,6 +68,7 @@
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#inspect-qc">Inspect QC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#signal-tracks-with-calls">Signal Tracks With Calls</a></li>
 </ul>
 </li>
 </ul>
@@ -143,8 +144,14 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="benchmark.html">Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#results">Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#limitations">Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#peak-calling">Peak calling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#one-locus-every-caller">One locus, every caller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#precision-and-recall">Precision and recall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#calls-on-a-genome-with-no-signal">Calls on a genome with no signal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#differential-calling">Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#run-details">Run details</a></li>
 </ul>
 </li>
 </ul>
@@ -234,7 +241,9 @@ p- and q-values are approximate, and the output header says so.</p>
 </dd>
 <dt>Chromosomes</dt><dd><p>By default only assembled chromosomes are analysed. Unplaced, random and
 alternate contigs, the mitochondrial genome and EBV are excluded.
-<code class="docutils literal notranslate"><span class="pre">--chroms</span></code> selects a subset and <code class="docutils literal notranslate"><span class="pre">--all-contigs</span></code> includes every sequence.</p>
+<code class="docutils literal notranslate"><span class="pre">--chroms</span></code> selects a subset and <code class="docutils literal notranslate"><span class="pre">--all-contigs</span></code> adds the unplaced,
+random and alternate contigs (everything except the mitochondrial genome
+and EBV).</p>
 </dd>
 <dt>Exclusion list</dt><dd><p><code class="docutils literal notranslate"><span class="pre">--blacklist</span></code> takes a BED file (optionally gzipped); calls inside it are
 discarded.</p>
@@ -245,7 +254,9 @@ stages of the run do not re-read the alignments. When <code class="docutils lite
 successfully or not, the caches of its inputs are deleted, and the default
 <code class="docutils literal notranslate"><span class="pre">.flexpeak_cache/</span></code> directory with them once it is empty. <code class="docutils literal notranslate"><span class="pre">--keep-cache</span></code>
 keeps them, so a repeated call on the same input skips reading it;
-<code class="docutils literal notranslate"><span class="pre">--no-cache</span></code> writes none.</p>
+<code class="docutils literal notranslate"><span class="pre">--no-cache</span></code> writes none. <code class="docutils literal notranslate"><span class="pre">tune</span></code>, <code class="docutils literal notranslate"><span class="pre">scan</span></code>, <code class="docutils literal notranslate"><span class="pre">qc</span></code> and <code class="docutils literal notranslate"><span class="pre">diff</span></code> keep their
+caches; run them with <code class="docutils literal notranslate"><span class="pre">--no-cache</span></code> or delete <code class="docutils literal notranslate"><span class="pre">.flexpeak_cache/</span></code> to remove
+them.</p>
 </dd>
 </dl>
 </section>
@@ -262,7 +273,7 @@ keeps them, so a repeated call on the same input skips reading it;
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_peaks.narrowPeak</span></code></p></td>
 <td><p>ENCODE narrowPeak</p></td>
-<td><p>sub-peaks and isolated narrow peaks, with summits</p></td>
+<td><p>sub-peaks, and every region that has no sub-peaks, with summits</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_peaks.broadPeak</span></code></p></td>
 <td><p>ENCODE broadPeak</p></td>
@@ -270,7 +281,7 @@ keeps them, so a repeated call on the same input skips reading it;
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_nested.bed</span></code></p></td>
 <td><p>BED12</p></td>
-<td><p>each region as one record with its sub-peaks as blocks; for genome browsers</p></td>
+<td><p>each region as one record with its sub-peaks as blocks (1 bp anchor blocks mark the region edges where no sub-peak reaches them); for genome browsers</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_peaks.nested.tsv</span></code></p></td>
 <td><p>tab-separated</p></td>
@@ -282,7 +293,8 @@ keeps them, so a repeated call on the same input skips reading it;
 which domain, so use it when you rerun <code class="docutils literal notranslate"><span class="pre">qc</span></code> or <code class="docutils literal notranslate"><span class="pre">stats</span></code> later.</p>
 <p>Each region carries a fold enrichment, a −log10 p-value and a −log10 q-value
 from a negative binomial test on its aggregate counts, using the dispersion of
-the sum. Regions of at least 2 kb are labelled <code class="docutils literal notranslate"><span class="pre">domain</span></code> and shorter ones
+the sum. Regions of at least the domain width threshold (2 kb by default,
+1.5–5 kb with a preset or <code class="docutils literal notranslate"><span class="pre">--quick</span></code>) are labelled <code class="docutils literal notranslate"><span class="pre">domain</span></code> and shorter ones
 <code class="docutils literal notranslate"><span class="pre">peak</span></code>; the label is descriptive only. The statistics of a sub-peak inside a
 domain are computed relative to the level of that domain.</p>
 </section>

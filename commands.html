@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commands &mdash; FlexPeak 1.1.0</title>
+  <title>Commands &mdash; FlexPeak 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=abce92b8" />
@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/documentation_options.js?v=6efca38a"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -68,6 +68,7 @@
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#inspect-qc">Inspect QC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TUTORIAL.html#signal-tracks-with-calls">Signal Tracks With Calls</a></li>
 </ul>
 </li>
 </ul>
@@ -143,8 +144,14 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="benchmark.html">Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#results">Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="benchmark.html#limitations">Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#peak-calling">Peak calling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#one-locus-every-caller">One locus, every caller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#precision-and-recall">Precision and recall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="benchmark.html#calls-on-a-genome-with-no-signal">Calls on a genome with no signal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#differential-calling">Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark.html#run-details">Run details</a></li>
 </ul>
 </li>
 </ul>
@@ -255,7 +262,9 @@ the <a class="reference internal" href="cli.html"><span class="doc">Command-line
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>flexpeak<span class="w"> </span>callpeak<span class="w"> </span>-t<span class="w"> </span>chip.bam<span class="w"> </span><span class="o">[</span>-c<span class="w"> </span>input.bam<span class="o">]</span><span class="w"> </span>-n<span class="w"> </span>sample<span class="w"> </span>--outdir<span class="w"> </span>out/<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
 </pre></div>
 </div>
-<p>The main command. Several treatment or control files are pooled. By default
+<p>The main command. It takes one treatment file and at most one control file;
+replicates of the treatment are given to <code class="docutils literal notranslate"><span class="pre">--replicates</span></code> and used for tuning.
+By default
 the parameters are chosen by the self-tuning sweep; <code class="docutils literal notranslate"><span class="pre">--preset</span></code> with
 <code class="docutils literal notranslate"><span class="pre">--no-tune</span></code> gives a fixed, reproducible parameter set. The options are
 described in <a class="reference internal" href="parameters.html"><span class="doc">Parameters and presets</span></a>.</p>
@@ -287,16 +296,17 @@ command line override the scan.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>flexpeak<span class="w"> </span>tune<span class="w"> </span>-t<span class="w"> </span>chip.bam<span class="w"> </span>-c<span class="w"> </span>input.bam
 </pre></div>
 </div>
-<p>Runs the tuning sweep alone and prints the objective curve, the plateau and
-the selected parameters, without writing a call set.</p>
+<p>Runs the tuning sweep alone and prints the settings evaluated with their
+objective and the selected parameters, without writing a call set.</p>
 </section>
 <section id="qc">
 <h2>qc<a class="headerlink" href="#qc" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>flexpeak<span class="w"> </span>qc<span class="w"> </span>-t<span class="w"> </span>chip.bam<span class="w"> </span><span class="o">[</span>-c<span class="w"> </span>input.bam<span class="o">]</span><span class="w"> </span><span class="o">[</span>-p<span class="w"> </span>sample_peaks.nested.tsv<span class="o">]</span>
 </pre></div>
 </div>
-<p>Reports the library metrics and quality grade for a sample. When a call set
-is given, it also reports FRiP and the call-set statistics.</p>
+<p>Reports the library metrics, the quality grade, FRiP and the call-set
+statistics for a sample. With <code class="docutils literal notranslate"><span class="pre">-p</span></code> an existing call set is used; otherwise
+peaks are called first.</p>
 </section>
 <section id="stats">
 <h2>stats<a class="headerlink" href="#stats" title="Link to this heading"></a></h2>

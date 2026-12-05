@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>flexpeak.tune.sweep &mdash; FlexPeak 1.1.0</title>
+  <title>flexpeak.tune.sweep &mdash; FlexPeak 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=abce92b8" />
@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../../_static/documentation_options.js?v=6efca38a"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -65,6 +65,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#inspect-qc">Inspect QC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#signal-tracks-with-calls">Signal Tracks With Calls</a></li>
 </ul>
 </li>
 </ul>
@@ -140,8 +141,14 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../benchmark.html">Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#results">Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#limitations">Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#peak-calling">Peak calling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../benchmark.html#one-locus-every-caller">One locus, every caller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../benchmark.html#precision-and-recall">Precision and recall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../benchmark.html#calls-on-a-genome-with-no-signal">Calls on a genome with no signal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#differential-calling">Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#run-details">Run details</a></li>
 </ul>
 </li>
 </ul>
@@ -226,7 +233,9 @@
 <span class="sd">  3. sweep the parameter grid, calling on each half</span>
 <span class="sd">  4. score each half's calls against the *other* half's reads, plus the</span>
 <span class="sd">     agreement between the halves (section 3.4 objective, tune.objective)</span>
-<span class="sd">  5. take the plateau, not the argmax</span>
+<span class="sd">  5. a grid of up to 8 points is evaluated in full and the plateau taken, not</span>
+<span class="sd">     the argmax; a larger grid (the default has 27 points) is searched one</span>
+<span class="sd">     axis at a time and the best point evaluated is returned</span>
 
 <span class="sd">Splitting replaced depth-thinning (calls at full depth compared with calls on</span>
 <span class="sd">a 50% subsample).  Thinning is biased toward conservative settings: the</span>
@@ -238,8 +247,8 @@
 
 <span class="sd">Because coverage is parsed once, the background is fitted once per half, and</span>
 <span class="sd">the HMM is fitted once per half per segmentation setting (the posterior cutoff</span>
-<span class="sd">and fold floor only threshold its output), a 27-point sweep costs a few</span>
-<span class="sd">seconds on the benchmark genome.</span>
+<span class="sd">and fold floor only threshold its output), the sweep of the 27-point grid</span>
+<span class="sd">(about a dozen points evaluated) costs a few seconds on the benchmark genome.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -285,6 +294,10 @@
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">picks</span><span class="p">))[:</span><span class="n">n</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">ordered</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="c1"># More than the three archetypes: spread evenly over the size ranking.</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="nb">round</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)})</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">ordered</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">idx</span><span class="p">]</span>
     <span class="n">picks</span> <span class="o">=</span> <span class="p">[</span><span class="n">ordered</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ordered</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">],</span> <span class="n">ordered</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
     <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">picks</span><span class="p">))[:</span><span class="n">n</span><span class="p">]</span>
 
@@ -460,6 +473,8 @@
     <span class="n">chroms</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
     <span class="n">stable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">notes</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">has_replicates</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Whether the reproducibility term was computed (two or more replicates)."""</span>
 
 <div class="viewcode-block" id="TuneResult.report">
 <a class="viewcode-back" href="../../../api.html#flexpeak.TuneResult.report">[docs]</a>
@@ -475,7 +490,9 @@
             <span class="sa">f</span><span class="s2">"(held-out fit </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">heldout</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
             <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">" [</span><span class="si">{</span><span class="n">gain</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2"> nats]"</span> <span class="k">if</span> <span class="n">gain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
             <span class="o">+</span> <span class="sa">f</span><span class="s2">", stability </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">stability</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span>
-            <span class="sa">f</span><span class="s2">"reproducibility </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">reproducibility</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"reproducibility </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">reproducibility</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_replicates</span>
+               <span class="k">else</span> <span class="s2">"reproducibility n/a (no replicates), "</span><span class="p">)</span>
+            <span class="o">+</span>
             <span class="sa">f</span><span class="s2">"territory </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">territory</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, penalty </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">penalty</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
             <span class="sa">f</span><span class="s2">"  regions (half depth): </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">n_regions</span><span class="si">}</span><span class="s2"> "</span>
             <span class="sa">f</span><span class="s2">"(median width </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="o">.</span><span class="n">median_width</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> bp, "</span>
@@ -543,7 +560,8 @@
     <span class="n">skip_largest</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">windows</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TuneResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Sweep parameters on a chromosome subset and return the plateau setting.</span>
+<span class="w">    </span><span class="sd">"""Sweep parameters on a chromosome subset and return the selected setting</span>
+<span class="sd">    (the plateau of a full grid, or the best point of a coordinate search).</span>
 
 <span class="sd">    ``seeds`` gives one random read split per seed; more splits average out the</span>
 <span class="sd">    split's own noise at a cost of two calls per split per grid point.</span>
@@ -738,6 +756,7 @@
         <span class="n">chroms</span><span class="o">=</span><span class="n">chroms</span><span class="p">,</span>
         <span class="n">stable</span><span class="o">=</span><span class="n">stable</span><span class="p">,</span>
         <span class="n">notes</span><span class="o">=</span><span class="n">notes</span><span class="p">,</span>
+        <span class="n">has_replicates</span><span class="o">=</span><span class="n">support</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">bool</span><span class="p">(</span><span class="n">rep_subsets</span><span class="p">),</span>
     <span class="p">)</span></div>
 
 

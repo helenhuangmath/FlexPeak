@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>flexpeak.io.load &mdash; FlexPeak 1.1.0</title>
+  <title>flexpeak.io.load &mdash; FlexPeak 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=abce92b8" />
@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../../_static/documentation_options.js?v=6efca38a"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -65,6 +65,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#inspect-qc">Inspect QC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#signal-tracks-with-calls">Signal Tracks With Calls</a></li>
 </ul>
 </li>
 </ul>
@@ -140,8 +141,14 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../benchmark.html">Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#results">Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#limitations">Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#peak-calling">Peak calling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../benchmark.html#one-locus-every-caller">One locus, every caller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../benchmark.html#precision-and-recall">Precision and recall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../benchmark.html#calls-on-a-genome-with-no-signal">Calls on a genome with no signal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#differential-calling">Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#run-details">Run details</a></li>
 </ul>
 </li>
 </ul>
@@ -250,14 +257,29 @@
     <span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">cache_path</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">chroms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Deterministic cache filename keyed on source, mtime, bin size, chroms."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_opts_key</span><span class="p">(</span><span class="n">opts</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The load options that change the coverage (MAPQ, duplicate handling,</span>
+<span class="sd">    fragment length, bigWig scaling ...), as a stable string.  ``n_jobs``</span>
+<span class="sd">    only changes how fast the file is read."""</span>
+    <span class="n">items</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="n">opts</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                   <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"n_jobs"</span> <span class="ow">and</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">items</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cache_path</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">chroms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+               <span class="n">opts</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Deterministic cache filename keyed on source, mtime, bin size, chroms</span>
+<span class="sd">    and the load options (``opts``), so that a load with another MAPQ cutoff</span>
+<span class="sd">    is never served from this cache."""</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">stamp</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
         <span class="n">stamp</span> <span class="o">=</span> <span class="s2">"0:0"</span>
     <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">stamp</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">bin_size</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="s1">','</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">chroms</span><span class="p">))</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">chroms</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'all'</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">okey</span> <span class="o">=</span> <span class="n">_opts_key</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">okey</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">+=</span> <span class="s2">"|"</span> <span class="o">+</span> <span class="n">okey</span>
     <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha1</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()[:</span><span class="mi">16</span><span class="p">]</span>
     <span class="n">base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">cache_dir</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">".flexpeak_cache"</span>
     <span class="k">return</span> <span class="n">base</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">bin_size</span><span class="si">}</span><span class="s2">bp.</span><span class="si">{</span><span class="n">digest</span><span class="si">}</span><span class="s2">.npz"</span>
@@ -269,6 +291,11 @@
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">|0:0"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_same_source</span><span class="p">(</span><span class="n">cache_stamp</span><span class="p">,</span> <span class="n">stamp</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether two stamps name the same file (whatever its size and mtime)."""</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">cache_stamp</span><span class="p">)</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"|"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">stamp</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"|"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_siblings</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -285,15 +312,18 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_superset_cache</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">chroms</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-                    <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]:</span>
+                    <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">opts</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""This file's coverage for ``chroms`` out of a cache that holds more</span>
 <span class="sd">    chromosomes (typically the whole-genome one), instead of reading the</span>
 <span class="sd">    source again and leaving a second cache beside the first.  Count data</span>
-<span class="sd">    only: a bigWig is rescaled over the chromosomes it was loaded on."""</span>
-    <span class="n">want</span><span class="p">,</span> <span class="n">stamp</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">chroms</span><span class="p">),</span> <span class="n">_stamp</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<span class="sd">    only: a bigWig is rescaled over the chromosomes it was loaded on.  Only a</span>
+<span class="sd">    cache read with the same load options qualifies."""</span>
+    <span class="n">want</span><span class="p">,</span> <span class="n">stamp</span><span class="p">,</span> <span class="n">okey</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">chroms</span><span class="p">),</span> <span class="n">_stamp</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">_opts_key</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">_siblings</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">):</span>
         <span class="n">inner</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"meta"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
         <span class="k">if</span> <span class="n">inner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cache_stamp"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">stamp</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"is_count"</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">inner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cache_opts"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="o">!=</span> <span class="n">okey</span><span class="p">:</span>
             <span class="k">continue</span>
         <span class="k">if</span> <span class="n">want</span> <span class="o">&lt;</span> <span class="nb">set</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"chroms"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]):</span>
             <span class="k">try</span><span class="p">:</span>
@@ -304,19 +334,24 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_prune_caches</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">keep</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">chroms</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-                  <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                  <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">opts</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Drop this source's caches that ``keep`` makes redundant: ones written</span>
 <span class="sd">    from an older version of the file, and ones holding a subset of the</span>
-<span class="sd">    chromosomes ``keep`` holds.  One cache per input is the steady state."""</span>
-    <span class="n">have</span><span class="p">,</span> <span class="n">stamp</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">chroms</span><span class="p">),</span> <span class="n">_stamp</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<span class="sd">    chromosomes ``keep`` holds (read with the same options).  One cache per</span>
+<span class="sd">    input is the steady state.  Caches of another file that shares the file</span>
+<span class="sd">    name and the cache directory are not this source's and are left alone."""</span>
+    <span class="n">have</span><span class="p">,</span> <span class="n">stamp</span><span class="p">,</span> <span class="n">okey</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">chroms</span><span class="p">),</span> <span class="n">_stamp</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">_opts_key</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">_siblings</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">f</span> <span class="o">==</span> <span class="n">keep</span><span class="p">:</span>
             <span class="k">continue</span>
         <span class="n">inner</span> <span class="o">=</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"meta"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
         <span class="k">if</span> <span class="n">inner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cache_stamp"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">continue</span>  <span class="c1"># not written by load_signal (a scan-window cache): leave it</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_same_source</span><span class="p">(</span><span class="n">inner</span><span class="p">[</span><span class="s2">"cache_stamp"</span><span class="p">],</span> <span class="n">stamp</span><span class="p">):</span>
+            <span class="k">continue</span>  <span class="c1"># another input with the same file name</span>
         <span class="n">stale</span> <span class="o">=</span> <span class="n">inner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cache_stamp"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">stamp</span>
-        <span class="n">subset</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"chroms"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span> <span class="o">&lt;=</span> <span class="n">have</span>
+        <span class="n">subset</span> <span class="o">=</span> <span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"chroms"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span> <span class="o">&lt;=</span> <span class="n">have</span>
+                  <span class="ow">and</span> <span class="n">inner</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cache_opts"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="o">==</span> <span class="n">okey</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">stale</span> <span class="ow">or</span> <span class="n">subset</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
@@ -362,11 +397,12 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_finer_cache</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">chroms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-                 <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]:</span>
+                 <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">opts</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Coverage</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""The largest cached bin size that divides ``bin_size``, for this exact</span>
-<span class="sd">    source file (same stamp) and chromosome set; None if there is none."""</span>
+<span class="sd">    source file (same stamp), chromosome set and load options; None if there</span>
+<span class="sd">    is none."""</span>
     <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">)</span> <span class="k">if</span> <span class="n">bin_size</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">},</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="n">want</span> <span class="o">=</span> <span class="n">cache_path</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">chroms</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">)</span>
+        <span class="n">want</span> <span class="o">=</span> <span class="n">cache_path</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">chroms</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">,</span> <span class="n">opts</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">want</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">Coverage</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">want</span><span class="p">)</span>
@@ -456,7 +492,7 @@
         <span class="k">if</span> <span class="n">prim</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">prim</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sizes</span><span class="p">):</span>
             <span class="n">chroms</span> <span class="o">=</span> <span class="n">prim</span>
 
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">cache_path</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">chroms</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">cache</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">cache_path</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">chroms</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span> <span class="k">if</span> <span class="n">cache</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">cp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cp</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">Coverage</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">cp</span><span class="p">)</span>
@@ -466,16 +502,27 @@
             <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
                 <span class="k">pass</span>
     <span class="k">if</span> <span class="n">cp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="c1"># A finer cache of the same file and chromosomes can be coarsened</span>
-        <span class="c1"># instead of re-reading the source: the quick scan and a preset often</span>
-        <span class="c1"># ask for different bins of one file, and the read is the slow part.</span>
-        <span class="c1"># Rebinned in memory and not written back: coarsening a cache takes</span>
-        <span class="c1"># about a second, and saving it left one more file per bin size.</span>
-        <span class="n">finer</span> <span class="o">=</span> <span class="n">_finer_cache</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">chroms</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">finer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">finer</span><span class="o">.</span><span class="n">rebin</span><span class="p">(</span><span class="n">bin_size</span><span class="p">)</span>
+        <span class="c1"># A finer cache of the same bigWig and chromosomes can be coarsened</span>
+        <span class="c1"># instead of re-reading the source.  The bins of a bigWig are means</span>
+        <span class="c1"># of the signal, so the mean of the k finer bins is the coarser bin</span>
+        <span class="c1"># and the result is what a fresh load returns (the last, partial bin</span>
+        <span class="c1"># of a chromosome aside).  Rebinned in memory and not written back:</span>
+        <span class="c1"># coarsening takes about a second, and saving it left one more file</span>
+        <span class="c1"># per bin size.</span>
+        <span class="c1"># A BAM is always read again: its bins count the fragments touching</span>
+        <span class="c1"># them, and the sum of k finer bins counts a fragment once per finer</span>
+        <span class="c1"># bin it spans, so a coarsened cache would differ from a fresh load</span>
+        <span class="c1"># and the result of a run would depend on what happened to be cached.</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"bigwig"</span><span class="p">:</span>
+            <span class="n">finer</span> <span class="o">=</span> <span class="n">_finer_cache</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">chroms</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">finer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="n">bin_size</span> <span class="o">//</span> <span class="n">finer</span><span class="o">.</span><span class="n">bin_size</span>
+                <span class="n">out</span> <span class="o">=</span> <span class="n">finer</span><span class="o">.</span><span class="n">rebin</span><span class="p">(</span><span class="n">bin_size</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">bins</span><span class="p">:</span>
+                    <span class="n">out</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">/</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">out</span>
         <span class="k">if</span> <span class="n">chroms</span> <span class="ow">and</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s2">"bam"</span><span class="p">:</span>
-            <span class="n">sup</span> <span class="o">=</span> <span class="n">_superset_cache</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">chroms</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">)</span>
+            <span class="n">sup</span> <span class="o">=</span> <span class="n">_superset_cache</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">chroms</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">sup</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">sup</span>
 
@@ -494,9 +541,10 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">cp</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="n">cov</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s2">"cache_stamp"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_stamp</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="n">cov</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s2">"cache_opts"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_opts_key</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
             <span class="n">cov</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s2">"chrom_signal"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
             <span class="n">cov</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">cp</span><span class="p">)</span>
-            <span class="n">_prune_caches</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">cp</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">),</span> <span class="n">cache_dir</span><span class="p">)</span>
+            <span class="n">_prune_caches</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">cp</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">cov</span><span class="o">.</span><span class="n">bins</span><span class="p">),</span> <span class="n">cache_dir</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
             <span class="k">pass</span>  <span class="c1"># a read-only input directory must not break peak calling</span>
     <span class="k">return</span> <span class="n">cov</span></div>

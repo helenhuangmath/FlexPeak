@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>flexpeak.background.nb &mdash; FlexPeak 1.1.0</title>
+  <title>flexpeak.background.nb &mdash; FlexPeak 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=abce92b8" />
@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../../_static/documentation_options.js?v=6efca38a"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -65,6 +65,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#inspect-qc">Inspect QC</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#redraw-figures">Redraw Figures</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#figures-from-real-data">Figures From Real Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../TUTORIAL.html#signal-tracks-with-calls">Signal Tracks With Calls</a></li>
 </ul>
 </li>
 </ul>
@@ -140,8 +141,14 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../benchmark.html">Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#results">Results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#limitations">Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#peak-calling">Peak calling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../benchmark.html#one-locus-every-caller">One locus, every caller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../benchmark.html#precision-and-recall">Precision and recall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../benchmark.html#calls-on-a-genome-with-no-signal">Calls on a genome with no signal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#differential-calling">Differential calling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../benchmark.html#run-details">Run details</a></li>
 </ul>
 </li>
 </ul>
@@ -941,10 +948,19 @@
     <span class="n">st</span> <span class="o">=</span> <span class="n">_FIT_STATE</span>
     <span class="n">treatment</span><span class="p">,</span> <span class="n">ctrl</span> <span class="o">=</span> <span class="n">st</span><span class="p">[</span><span class="s2">"treatment"</span><span class="p">],</span> <span class="n">st</span><span class="p">[</span><span class="s2">"ctrl"</span><span class="p">]</span>
     <span class="n">arr</span> <span class="o">=</span> <span class="n">treatment</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">ctrl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">chrom</span> <span class="ow">in</span> <span class="n">ctrl</span><span class="o">.</span><span class="n">bins</span><span class="p">:</span>
+    <span class="c1"># A control with no signal at all on this chromosome (chrY of a female</span>
+    <span class="c1"># input, a contig the input never covered) says nothing about its</span>
+    <span class="c1"># background: the floor would fall to ``min_mu`` and every treatment bin</span>
+    <span class="c1"># holding a read would be called.  The treatment's own local background</span>
+    <span class="c1"># is used there, as in no-control mode.</span>
+    <span class="k">if</span> <span class="n">ctrl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">chrom</span> <span class="ow">in</span> <span class="n">ctrl</span><span class="o">.</span><span class="n">bins</span> <span class="ow">and</span> <span class="n">ctrl</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
         <span class="n">src</span> <span class="o">=</span> <span class="n">ctrl</span><span class="o">.</span><span class="n">bins</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">src</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>  <span class="c1"># defensive: differing chrom lengths</span>
-            <span class="n">src</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+            <span class="c1"># Truncate, or extend with the last value: np.resize would wrap</span>
+            <span class="c1"># around and give the chromosome end the background of its start.</span>
+            <span class="n">src</span> <span class="o">=</span> <span class="n">src</span><span class="p">[:</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">src</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                <span class="n">src</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="n">src</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">src</span> <span class="o">=</span> <span class="n">arr</span>
     <span class="n">info</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
@@ -1018,6 +1034,9 @@
         <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cov_c</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)[:</span> <span class="n">m</span><span class="o">.</span><span class="n">size</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
         <span class="n">Xc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">size</span><span class="p">)]</span> <span class="o">+</span> <span class="n">cols</span><span class="p">)</span>
         <span class="n">adj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">Xc</span> <span class="o">@</span> <span class="n">coef</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+        <span class="c1"># A covariate undefined in a bin (mappability or GC over an N gap)</span>
+        <span class="c1"># leaves the background of that bin as fitted, not NaN.</span>
+        <span class="n">adj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">adj</span><span class="p">),</span> <span class="n">adj</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
         <span class="n">out</span><span class="p">[</span><span class="n">chrom</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">m</span> <span class="o">*</span> <span class="n">adj</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">out</span><span class="p">,</span> <span class="n">coef</span>
 </pre></div>
