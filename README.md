@@ -27,7 +27,7 @@ pip install -e ".[bam,bigwig,fast,figures]"
 
 | Extra | Installs | Required for |
 |---|---|---|
-| `bam` | pysam | BAM and CRAM input |
+| `bam` | pysam | BAM input |
 | `bigwig` | pyBigWig | bigWig input |
 | `fast` | numba | compiled HMM kernels (a NumPy implementation with matching results is used otherwise) |
 | `figures` | matplotlib | `--figures` and `flexpeak stats` |
@@ -98,7 +98,7 @@ headers.
 
 ## Input
 
-- **BAM or CRAM**, coordinate-sorted and indexed. Paired-end reads are
+- **BAM**, coordinate-sorted and indexed. Paired-end reads are
   converted to fragments (one per proper pair, template length ≤ 1 kb).
   Single-end reads are extended by a fragment length estimated from strand
   cross-correlation. Duplicate, secondary, supplementary, QC-fail and unmapped

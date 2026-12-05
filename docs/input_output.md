@@ -2,7 +2,7 @@
 
 ## Input
 
-BAM or CRAM
+BAM
 : Coordinate-sorted and indexed. Paired-end reads are converted to fragments
   (one per proper pair, template length ≤ 1 kb). Single-end reads are extended
   by a fragment length estimated from strand cross-correlation. Duplicate,

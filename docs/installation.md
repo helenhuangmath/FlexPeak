@@ -15,7 +15,7 @@ pip install -e ".[bam,bigwig,fast,figures]"
 
 | Extra | Installs | Required for |
 |---|---|---|
-| `bam` | pysam | BAM and CRAM input |
+| `bam` | pysam | BAM input |
 | `bigwig` | pyBigWig | bigWig input |
 | `fast` | numba | compiled HMM kernels (a NumPy implementation with matching results is used otherwise) |
 | `figures` | matplotlib | `--figures` and `flexpeak stats` |

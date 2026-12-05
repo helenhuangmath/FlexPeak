@@ -43,7 +43,7 @@ Main features
 Supported input
 ---------------
 
-Coordinate-sorted, indexed **BAM** or **CRAM** files (single- or paired-end)
+Coordinate-sorted, indexed **BAM** files (single- or paired-end)
 and **bigWig** signal tracks. Output is written as ENCODE narrowPeak and
 broadPeak, BED12 and a native nested table. See :doc:`input_output`.
 
