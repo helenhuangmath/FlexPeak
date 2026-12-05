@@ -1,0 +1,13 @@
+{% extends "!breadcrumbs.html" %}
+
+{% block breadcrumbs_aside %}
+  {% if pagename == master_doc %}
+    <li class="wy-breadcrumbs-aside homepage-github">
+      <a href="https://{{ github_host|default('github.com') }}/{{ github_user }}/{{ github_repo }}">
+        <span class="fa fa-github" aria-hidden="true"></span> GitHub
+      </a>
+    </li>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

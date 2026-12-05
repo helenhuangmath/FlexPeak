@@ -2,6 +2,7 @@
 
 import os
 import sys
+from html import escape
 
 sys.path.insert(0, os.path.abspath("../src"))
 
@@ -38,6 +39,7 @@ autosummary_generate = False
 
 html_theme = "sphinx_rtd_theme"
 html_title = f"FlexPeak {release}"
+templates_path = ["_templates"]
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
 html_theme_options = {
@@ -55,7 +57,7 @@ html_context = {
 
 
 def prepare_homepage_readme(app, relative_path, parent_docname, content):
-    """Adapt README links for the Sphinx homepage and keep its old Input anchor."""
+    """Reuse the README heading as a subtitle and adapt its links for Sphinx."""
     if parent_docname != "index" or relative_path.as_posix() != "../README.md":
         return
 
@@ -64,8 +66,10 @@ def prepare_homepage_readme(app, relative_path, parent_docname, content):
         f"https://github.com/{context['github_user']}/{context['github_repo']}"
         f"/blob/{context['github_version']}"
     )
-    content[0] = (
-        content[0].replace('src="docs/', 'src="')
+    heading, _, body = content[0].partition("\n")
+    subtitle = escape(heading.removeprefix("# ").strip())
+    content[0] = f'<p class="homepage-subtitle">{subtitle}</p>\n\n' + (
+        body.replace('src="docs/', 'src="')
         .replace("](examples/", f"]({repository_files}/examples/")
         .replace("](LICENSE)", f"]({repository_files}/LICENSE)")
         .replace("\n## Input\n", "\n(supported-input)=\n## Input\n")
