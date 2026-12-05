@@ -52,3 +52,25 @@ html_context = {
     "github_version": "main",
     "conf_py_path": "/docs/",
 }
+
+
+def prepare_homepage_readme(app, relative_path, parent_docname, content):
+    """Adapt README links for the Sphinx homepage and keep its old Input anchor."""
+    if parent_docname != "index" or relative_path.as_posix() != "../README.md":
+        return
+
+    context = app.config.html_context
+    repository_files = (
+        f"https://github.com/{context['github_user']}/{context['github_repo']}"
+        f"/blob/{context['github_version']}"
+    )
+    content[0] = (
+        content[0].replace('src="docs/', 'src="')
+        .replace("](examples/", f"]({repository_files}/examples/")
+        .replace("](LICENSE)", f"]({repository_files}/LICENSE)")
+        .replace("\n## Input\n", "\n(supported-input)=\n## Input\n")
+    )
+
+
+def setup(app):
+    app.connect("include-read", prepare_homepage_readme)
